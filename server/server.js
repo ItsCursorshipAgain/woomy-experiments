@@ -32,9 +32,10 @@ const SERVER_PROTOCOL_VERSION = 2;
 
 // MULTIPLAYER //
 const userSockets = new Map();
+const mutedPlayers = [];
 const bannedPlayers = [];
 
-worker.onmessage = function(msg) {
+worker.onmessage = function (msg) {
     const data = msg.data
     switch (data.type) {
         case "startServer":
@@ -50,14 +51,14 @@ worker.onmessage = function(msg) {
             })
             break;
         case "serverMessage":
-            userSockets.get(data.data[0]).onmessage(data.data[1])
+            userSockets.get(data.data[0]).onmessage(data.data[1]);
             break;
         case "playerJoin":
-            global.sockets.connect(data.playerId)
+            global.sockets.connect(data.playerId);
             break;
         case "playerDc":
-            userSockets.get(data.playerId).close()
-            userSockets.delete(data.playerId)
+            userSockets.get(data.playerId).close();
+            userSockets.delete(data.playerId);
             break;
         case "roomId":
             for (let [k, v] of userSockets) {
@@ -128,17 +129,17 @@ function oddify(number, multiplier = 1) {
     return number + ((number % 2) * multiplier);
 }
 global.mapConfig = {
-    getBaseShuffling: function(teams, max = 5) {
+    getBaseShuffling: function (teams, max = 5) {
         const output = [];
         for (let i = 1; i < max; i++) {
             output.push(i > teams ? 0 : i);
         }
-        return output.sort(function() {
+        return output.sort(function () {
             return .5 - Math.random();
         });
     },
 
-    id: function(i, level = true, norm = false) {
+    id: function (i, level = true, norm = false) {
         if (i) {
             return !!level ? `n_b${i}` : `bas${i}`;
         } else if (norm) {
@@ -151,7 +152,7 @@ global.mapConfig = {
 
     oddify: oddify,
 
-    setup: function(options = {}) {
+    setup: function (options = {}) {
         if (options.width == null) options.width = 18;
         if (options.height == null) options.height = 18;
         nestList[0].forEach(n => {
@@ -193,13 +194,13 @@ global.mapConfig = {
     }
 }
 
-global.require = function(thing) {
+global.require = function (thing) {
     switch (thing) {
         case "../../lib/util.js":
         case "./util.js":
         case "./lib/util":
             let angleDifference = (() => {
-                let mod = function(a, n) {
+                let mod = function (a, n) {
                     return (a % n + n) % n;
                 };
                 return (sourceA, targetA) => {
@@ -233,7 +234,7 @@ global.require = function(thing) {
             let formatTime = x => Math.floor(x / (1000 * 60 * 60)) + " hours, " + Math.floor(x / (1000 * 60)) % 60 + " minutes and " + Math.floor(x / 1000) % 60 + " seconds"
             let getLogTime = () => (time() / 1000).toFixed(3)
             let serverStartTime = Date.now();
-            let formatDate = function(date = new Date()) {
+            let formatDate = function (date = new Date()) {
                 function pad2(n) {
                     return (n < 10 ? '0' : '') + n;
                 }
@@ -243,7 +244,7 @@ global.require = function(thing) {
                 return [month, day, year].join("/");
             }
             return {
-                addArticle: function(string, cap = false) {
+                addArticle: function (string, cap = false) {
                     let output = (/[aeiouAEIOU]/.test(string[0])) ? 'an ' + string : 'a ' + string;
                     if (cap) {
                         output = output.split("");
@@ -252,7 +253,7 @@ global.require = function(thing) {
                     }
                     return output;
                 },
-                addBelonging: function(string) {
+                addBelonging: function (string) {
                     let output = (/[sS]/.test(string.slice(-1))) ? string + "'" : string + "'s";
                     return output;
                 },
@@ -261,15 +262,15 @@ global.require = function(thing) {
                         diffY = Math.abs(y2 - y1);
                     return diffX > diffY ? diffX : diffY;
                 },
-                getDistance: function(vec1, vec2) {
+                getDistance: function (vec1, vec2) {
                     const x = vec2.x - vec1.x;
                     const y = vec2.y - vec1.y;
                     return Math.sqrt(x * x + y * y);
                 },
-                getDirection: function(p1, p2) {
+                getDirection: function (p1, p2) {
                     return Math.atan2(p2.y - p1.y, p2.x - p1.x);
                 },
-                clamp: function(value, min, max) {
+                clamp: function (value, min, max) {
                     return value > max ? max : value < min ? min : value;
                 },
                 lerp: (a, b, x) => a + x * (b - a),
@@ -303,19 +304,19 @@ global.require = function(thing) {
                 formatTime: formatTime,
                 getLogTime: getLogTime,
                 log: text => {
-                    console.log('[' + getLogTime() + ']: ' + text);
+                    console.log(`[${getLogTime()}]: ` + text);
                 },
                 info: text => {
-                    console.log('[' + getLogTime() + ']: ' + text);
+                    console.log(`[${getLogTime()}]: [INFO] ` + text);
                 },
                 spawn: text => {
-                    console.log('[' + getLogTime() + ']: ' + '[SPAWN] ' + text);
+                    console.log(`[${getLogTime()}]: [SPAWN] ` + text);
                 },
                 warn: text => {
-                    console.log('[' + getLogTime() + ']: ' + '[WARNING] ' + text);
+                    console.log(`[${getLogTime()}]: [WARNING] ` + text);
                 },
                 error: text => {
-                    console.log('[' + getLogTime() + ']: ' + '[ERROR] ' + text);
+                    console.log(`[${getLogTime()}]: [ERROR] ` + text);
                 },
                 remove: (array, index) => {
                     // there is more than one object in the container
@@ -340,7 +341,7 @@ global.require = function(thing) {
                 formatLargeNumber: x => {
                     return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
                 },
-                timeForHumans: function(x, abbv = false) {
+                timeForHumans: function (x, abbv = false) {
                     let seconds = x % 60;
                     x /= 60;
                     x = Math.floor(x);
@@ -369,7 +370,7 @@ global.require = function(thing) {
 
                 formatDate: formatDate,
 
-                constructDateWithYear: function(month = (new Date()).getMonth() + 1, day = (new Date()).getDate(), year = (new Date()).getFullYear()) {
+                constructDateWithYear: function (month = (new Date()).getMonth() + 1, day = (new Date()).getDate(), year = (new Date()).getFullYear()) {
                     function pad2(n) {
                         return (n < 10 ? '0' : '') + n;
                     }
@@ -379,7 +380,7 @@ global.require = function(thing) {
                     return [month, day, year].join("/");
                 },
 
-                dateCheck: function(from, to, check = formatDate()) {
+                dateCheck: function (from, to, check = formatDate()) {
                     var fDate, lDate, cDate;
                     fDate = Date.parse(from);
                     lDate = Date.parse(to);
@@ -388,17 +389,13 @@ global.require = function(thing) {
                 },
 
                 cleanString: (string, length = -1) => {
-                    if (typeof string !== "string") {
-                        return "";
-                    }
+                    if (typeof string !== "string") return "";
                     string = string.replace(/[\u0000\uFDFD\u202E\uD809\uDC2B\x00\x01\u200b\u200e\u200f\u202a-\u202e\ufdfd\ufffd-\uffff]/g, "").trim();
-                    if (length > -1) {
-                        string = string.slice(0, length);
-                    }
+                    if (length > -1) string = string.slice(0, length);
                     return string;
                 },
 
-                handleSpecialName: function(name, label) {
+                handleSpecialName: function (name, label) {
                     switch (name) {
                         case "GIGA ":
                         case "John ":
@@ -420,7 +417,7 @@ global.require = function(thing) {
                     return name;
                 },
 
-                colorFromName: function(name) {
+                colorFromName: function (name) {
                     switch (name) {
                         case "4NAX": return "#FF9999";
                         case "Silvy": return "#99F6FF";
@@ -540,7 +537,7 @@ global.require = function(thing) {
 
                 chooseChance: (...arg) => {
                     let totalProb = 0;
-                    arg.forEach(function(value) { totalProb += value; });
+                    arg.forEach(function (value) { totalProb += value; });
                     let answer = random(totalProb);
                     for (let i = 0; i < arg.length; i++) {
                         if (answer < arg[i]) return i;
@@ -550,7 +547,7 @@ global.require = function(thing) {
 
                 fy: fy,
 
-                chooseBotName: (function() {
+                chooseBotName: (function () {
                     let q = [];
                     return () => {
                         if (!q.length) {
@@ -830,7 +827,6 @@ global.require = function(thing) {
                                 "Nyan",
                                 "Pewdiepie",
                                 "Shrek",
-                                "Trump",
                                 "Wart",
                                 // Memes
                                 "Alpha",
@@ -1330,7 +1326,6 @@ global.require = function(thing) {
                                 "Nyan",
                                 "Pewdiepie",
                                 "Shrek",
-                                "Trump",
                                 "Wart",
                                 "Alpha",
                                 "Baddie",
@@ -1392,7 +1387,7 @@ global.require = function(thing) {
                     }
                 },
 
-                randomLore: function() {
+                randomLore: function () {
                     return choose([
                         //"3 + 9 = 4 * 3 = 12",
                         //"You are inside of a time loop.",
@@ -1421,7 +1416,7 @@ global.require = function(thing) {
                 f32 = new Float32Array(u32.buffer),
                 u16 = new Uint16Array(1),
                 c16 = new Uint8Array(u16.buffer);
-            let encode = function(message) {
+            let encode = function (message) {
                 let headers = [],
                     headerCodes = [],
                     contentSize = 0,
@@ -1576,7 +1571,7 @@ global.require = function(thing) {
                 }
                 return output;
             };
-            let decode = function(packet) {
+            let decode = function (packet) {
                 let data = new Uint8Array(packet);
                 if (data[0] >> 4 !== 0b1111) return null;
                 let headers = [],
@@ -1728,7 +1723,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
     }
 
     // Modify "Map" to improve it for our needs.
-    Map.prototype.filter = function(callback) {
+    Map.prototype.filter = function (callback) {
         let output = [];
         this.forEach((object, index) => {
             if (callback(object, index)) {
@@ -1738,7 +1733,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
         return output;
     }
 
-    Map.prototype.find = function(callback) {
+    Map.prototype.find = function (callback) {
         let output;
         for (let [key, value] of this) {
             if (callback(value, key)) {
@@ -1875,7 +1870,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
 
     let tokendata = {};
 
-    const webhooks = (function() {
+    const webhooks = (function () {
         const https = require("https");
         let private_ = {
             keys: {
@@ -1978,12 +1973,12 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
     }
 
     Object.defineProperty(Chainf.prototype, 'length', {
-        get: function() { return this._entries.length; },
+        get: function () { return this._entries.length; },
         enumerable: true,
         configurable: true
     });
 
-    Chainf.prototype.set = function(key, value) {
+    Chainf.prototype.set = function (key, value) {
         const index = this._keyToIndex.get(key);
         if (index !== undefined) {
             // Key already exists, just update the value. O(1)
@@ -1997,7 +1992,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
         return this;
     }
 
-    Chainf.prototype.get = function(key) {
+    Chainf.prototype.get = function (key) {
         const index = this._keyToIndex.get(key);
         if (index !== undefined) {
             return this._entries[index][1];
@@ -2005,12 +2000,12 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
         return undefined;
     }
 
-    Chainf.prototype.has = function(key) {
+    Chainf.prototype.has = function (key) {
         return this._keyToIndex.has(key);
     }
 
     // THE CROWN JEWEL: O(1) DELETION
-    Chainf.prototype.delete = function(key) {
+    Chainf.prototype.delete = function (key) {
         const indexToDelete = this._keyToIndex.get(key);
 
         // Key not found, nothing to do.
@@ -2037,7 +2032,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
         return true;
     }
 
-    Chainf.prototype.clear = function() {
+    Chainf.prototype.clear = function () {
         this._entries = [];
         this._keyToIndex.clear();
         return this;
@@ -2046,7 +2041,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
     // Iteration methods now benefit from the dense array structure.
     // They are as fast as they can possibly be.
 
-    Chainf.prototype.forEach = function(callback) {
+    Chainf.prototype.forEach = function (callback) {
         const entries = this._entries;
         for (let i = 0, len = entries.length; i < len; i++) {
             const entry = entries[i];
@@ -2055,7 +2050,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
         return this;
     }
 
-    Chainf.prototype.map = function(callback) {
+    Chainf.prototype.map = function (callback) {
         const results = [];
         const entries = this._entries;
         for (let i = 0, len = entries.length; i < len; i++) {
@@ -2065,7 +2060,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
         return results;
     }
 
-    Chainf.prototype.filterToChain = function(callback) {
+    Chainf.prototype.filterToChain = function (callback) {
         const entries = this._entries;
         const keyToIndex = this._keyToIndex;
         // Iterate backwards when deleting to avoid index-shifting issues
@@ -2089,11 +2084,11 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
         return this;
     }
 
-    Chainf.prototype[Symbol.iterator] = function() {
+    Chainf.prototype[Symbol.iterator] = function () {
         let index = 0;
         const entries = this._entries;
         return {
-            next: function() {
+            next: function () {
                 if (index < entries.length) {
                     // Return just the value, as is standard for collection iterators
                     return { value: entries[index++][1], done: false };
@@ -2106,7 +2101,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
     const Chain = Chainf;
     for (let key of ["log", "warn", "info", "spawn", "error"]) {
         const _oldUtilLog = util[key];
-        util[key] = function(text, force) {
+        util[key] = function (text, force) {
             webhooks.log(text, force);
             return _oldUtilLog(text);
         }
@@ -2202,7 +2197,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
             "socketWarningLimit": 5,
             "tabLimit": 2,
             "strictSingleTab": true,
-            "maxPlayers": 999,
+            "maxPlayers": maxPlayersOverride,
             "BETA": 0,
             "IS_DEV_SERVER": false,
             "networkFrontlog": 1,
@@ -2328,7 +2323,8 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
             "HAS_PLEXUS": false,
             "ELIMINATION_MODE": false,
             "KILL_RACE": false,
-            "SURVIVAL": false
+            "SURVIVAL": false,
+            "HEALTH_FROM_SCORE": true
         }
 
         let sterilize = file => {
@@ -2386,7 +2382,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                 let maxDefLength = defs.length
                 for (let arr of defs) {
                     arr[1].MAX_CHILDREN = CONFIG.maxChildren
-                    arr[1].ON_TICK = function(me) {
+                    arr[1].ON_TICK = function (me) {
                         let children = 0;
                         if (me.childrenMap.size) {
                             let entries = [...me.childrenMap.entries()].reverse()
@@ -2409,7 +2405,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                     }
                 }
 
-                return function() {
+                return function () {
                     let label = ""
                     let finalTank = defs[Math.random() * defs.length | 0][1]
                     finalTank.GUNS = []
@@ -2832,8 +2828,8 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                             let reason = room.bossRush ? `Reason: The tanks could only defeat ${this.bossRushWave}/75 waves.` : `Reason: Uptime has reached ${util.timeForHumans(this.timeUntilShutdown)}.`;
                             util.warn("Automatic server shutdown initialized! Closing arena…");
                             let toAdd = room.bossRush ? "Tanks have run out of time to kill the bosses! " :
-                                        c.SPAWN_DOMINATORS ? "No team has managed to capture all of the Dominators! " :
-                                        c.serverName.includes("Mothership") ? "No team's Mothership has managed to become the last Mothership standing! " :
+                                c.SPAWN_DOMINATORS ? "No team has managed to capture all of the Dominators! " :
+                                    c.serverName.includes("Mothership") ? "No team's Mothership has managed to become the last Mothership standing! " :
                                         "";
                             sockets.broadcast(toAdd + "Automatic room shutdown initializing…", "#FFE46B");
                             setTimeout(() => closeArena(), 3000);
@@ -3336,7 +3332,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
 
             // Return the API
             return {
-                getMockup: function(entityIndex, skipCacheCheck) {
+                getMockup: function (entityIndex, skipCacheCheck) {
                     // Check cache first unless explicitly skipping
                     if (!skipCacheCheck) {
                         const cachedValue = cachedMockups.get(entityIndex);
@@ -3482,7 +3478,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                 type: "record",
                 data: {
                     gamemode: c.serverName,
-                    tank: data.tank,
+                    tank: Class[data.currentClass],
                     score: data.score,
                     timeAlive: data.timeAlive,
                     totalKills: data.totalKills,
@@ -3492,9 +3488,9 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
         };
 
         const teamNames = ["BLUE", "RED", "GREEN", "PURPLE", "YELLOW", "ORANGE", "PINK", "TEAL"],
-              teamColors = [10, 12, 11, 15, 3, 35, 36, 0],
-              teamBodyColors = ["#3CA4CB", "#E03E41", "#8ABC3F", "#CC669C", "#FDF380", "#F37C20", "#E85DDF", "#7ADBBC"],
-              teamBroadcastColors = ["#00B0E1", "#F04F54", "#00E06C", "#BE7FF5", "#FFEB8E", "#F37C20", "#E85DDF", "#8EFFFB"];
+            teamColors = [10, 12, 11, 15, 3, 35, 36, 0],
+            teamBodyColors = ["#3CA4CB", "#E03E41", "#8ABC3F", "#CC669C", "#FDF380", "#F37C20", "#E85DDF", "#7ADBBC"],
+            teamBroadcastColors = ["#00B0E1", "#F04F54", "#00E06C", "#BE7FF5", "#FFEB8E", "#F37C20", "#E85DDF", "#8EFFFB"];
 
         function getTeamColor(team, fallback = 13) {
             if (Math.abs(team) - 1 >= teamColors.length || Math.abs(team) - 1 < -1) return fallback;
@@ -3528,7 +3524,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
             return toSort.length === 0 ? ((Math.random() * room.teamAmount | 0) + 1) : toSort[0][0];
         }
 
-        let botTanks = (function() {
+        let botTanks = (function () {
             let output = [];
             function add(my, skipAdding = false) {
                 if (output.includes(my)) {
@@ -3548,6 +3544,22 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
             if (room.bossRush) add(Class.healer);
             return output;
         })();
+
+        function getBranches(desiredClass) {
+            let output = [];
+            function search(query) {
+                if (output.includes(exportNames[query.index])) return;
+                for (let key in query)
+                    if (key.startsWith("UPGRADES_TIER")) {
+                        if (query[key].includes(desiredClass)) output.push(exportNames[query.index]);
+                        query[key].forEach(search);
+                    }
+            };
+            if (c.serverName === "Squidward's Tiki Land") search(Class.playableAC);
+            else search(Class.basic);
+            if (room.bossRush) search(Class.healer);
+            return output;
+        };
 
         let chooseBotSkill = (tank) => {
             return tank.IS_LANCER ? ran.choose([
@@ -3609,7 +3621,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
             } else if (room.gameMode === "tdm") {
                 o.team = -team;
                 o.color = getTeamColor(team, 17);
-            } else if (room.randomColors) o.color = ran.randomHexColor(); 
+            } else if (room.randomColors) o.color = ran.randomHexColor();
             else o.color = 'FFA_RED';
             // Reload, Pen, Bullet Health, Bullet Damage, Bullet Speed, Capacity, Body Damage, Max Health, Regen, Speed
             let tank = (type) ? Class[type] : (c.serverName === "Infiltration") ? Class[ran.choose(["infiltrator", "infiltratorFortress", "infiltratorTurrates"])] : (room.survivalMode) ? Class.basic : ran.choose(botTanks),
@@ -3618,8 +3630,9 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
             o.isBot = true;
             o.desiredSkillSet = skillSet;
             o.define(Class[botType]);
-            o.tank = tank;
             o.define((tank === Class.basic && !room.survivalMode) ? Class.basic2 : tank, { isShiny: (ran.chance(c.SHINY_CHANCE) && room.gameMode === "ffa") });
+            o.currentClass = exportNames[o.index];
+            o.previousClass = ran.choose(getBranches(Class[o.currentClass]));
             if (room.survivalMode) o.skill.reset();
             o.name = "[AI] " + ran.chooseBotName().replaceAll("%t", o.label);
             o.nameColor = o.name.includes("Bee") ? "#FFF782" : o.name.includes("Honey Bee") ? "#FCCF3B" : o.name.includes("Fallen") ? "#DBDBDB" : "#C1CAFF";
@@ -3890,7 +3903,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                             // If the dominator is taken, make it contested
                             if (dominator.team !== -100) {
                                 killPlayer = null,
-                                name = null;
+                                    name = null;
                                 sockets.broadcast(`The ${room.cardinals[Math.floor(3 * location.y / room.height)][Math.floor(3 * location.x / room.height)]} Dominator is being contested!`, "#FFE46B");
                             } else { // If a contested dominator is taken...
                                 entities.forEach(body => {
@@ -3900,7 +3913,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
 
                             // Set area type based off of team
                             if (room.randomColors) room.setType(`${killPlayer != null ? killPlayer.color : 'domi'}`, location);
-                            else room.setType(`dom${killPlayer != null ? 'P'+killPlayer.team : 'i'}`, location);
+                            else room.setType(`dom${killPlayer != null ? 'P' + killPlayer.team : 'i'}`, location);
 
                             // Set dominator team
                             dominator.team = killPlayer != null ? killPlayer.team : -100;
@@ -3991,7 +4004,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
         let soccer = {
             scoreboard: [0, 0],
             timer: 60,
-            spawnBall: function() {
+            spawnBall: function () {
                 let o = new Entity({
                     x: room.width / 2,
                     y: room.height / 2
@@ -4015,7 +4028,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                     setTimeout(soccer.spawnBall, 1500);
                 }
             },
-            update: function() {
+            update: function () {
                 soccer.timer--;
                 if (soccer.timer <= 0) {
                     if (soccer.scoreboard[0] > soccer.scoreboard[1]) {
@@ -4035,12 +4048,12 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                 if (soccer.timer % 2 === 0) sockets.broadcast(soccer.timer + " minutes until the match is over!");
                 setTimeout(soccer.update, 60000);
             },
-            init: function() {
+            init: function () {
                 soccer.spawnBall();
                 setTimeout(soccer.update, 60000);
             }
         };
-        const bossRushLoop = (function() {
+        const bossRushLoop = (function () {
             const bosses = [
                 Class.alphaSentryAI,
                 Class.anniversaryDefenderAI,
@@ -4092,7 +4105,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                 Class.cometAI,
                 Class.confidentialAI,
                 Class.conquistadorAI,
-                Class.constAI,
+                Class.constellationAI,
                 Class.constructionistAI,
                 Class.crimsonGuardianAI,
                 Class.curveplexAI,
@@ -4102,6 +4115,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                 Class.deltrabladeAI,
                 Class.demolisherAI,
                 Class.derogatorAI,
+                Class.dirtyDefenderAI,
                 Class.disrupterBossAI,
                 Class.dropshipAI,
                 Class.eggBossTier1AI,
@@ -4137,77 +4151,6 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                 Class.erisAI,
                 Class.exorcistorAI,
                 Class.ezekielAI,
-                Class.fallenAkaAI31,
-                Class.fallenAnnihilatorAI,
-                Class.fallenAuto5AI,
-                Class.fallenAutoTankAI,
-                Class.fallenBansheeAI,
-                Class.fallenBarAI,
-                Class.fallenBatteryAI,
-                Class.fallenBoomerAI,
-                Class.fallenBoosterAI,
-                Class.fallenCavalcadeAI,
-                Class.fallenCompetitorAI,
-                Class.fallenDirigibleAI,
-                Class.fallenDreadnoughtAI,
-                Class.fallenDrifterAI,
-                Class.fallenEngineerAI,
-                Class.fallenExcaliburAI,
-                Class.fallenFighterAI,
-                Class.fallenFlailAI,
-                Class.fallenFlamegunAI,
-                Class.fallenFlamethrowerAI,
-                Class.fallenFlaregunAI,
-                Class.fallenFortressAI,
-                Class.fallenFumeAI,
-                Class.fallenGuitarAI,
-                Class.fallenGunShipAI,
-                Class.fallenHarpAI,
-                Class.fallenHivemindAI,
-                Class.fallenHurricaneAI,
-                Class.fallenHybridAI,
-                Class.fallenInvariantAI,
-                Class.fallenJumpSmasherAI,
-                Class.fallenLaserAI,
-                Class.fallenMachineGunnerAI,
-                Class.fallenMechaAI,
-                Class.fallenMegaSmasherAI,
-                Class.fallenMortarAI,
-                Class.fallenOctoAI,
-                Class.fallenOpticAI,
-                Class.fallenOrbitalStrikeAI,
-                Class.fallenOverlordAI,
-                Class.fallenPentaAI,
-                Class.fallenPistolAI,
-                Class.fallenPistonAI,
-                Class.fallenPredatorAI,
-                Class.fallenRainmakerAI,
-                Class.fallenRangerAI,
-                Class.fallenRocketeerAI,
-                Class.fallenRotaryShieldAI,
-                Class.fallenScalerAI,
-                Class.fallenShatterAI,
-                Class.fallenShifterAI,
-                Class.fallenShotgunAI,
-                Class.fallenShrapnelAI,
-                Class.fallenSkimmerAI,
-                Class.fallenSlayerAI,
-                Class.fallenSmashceptionAI,
-                Class.fallenSpikeAI,
-                Class.fallenSpreadshotAI,
-                Class.fallenSteamrollerAI,
-                Class.fallenStreamlinerAI,
-                Class.fallenSubverterAI,
-                Class.fallenSurferAI,
-                Class.fallenSurgeonAI,
-                Class.fallenSwarmerAI,
-                Class.fallenSwordAI,
-                Class.fallenTripletAI,
-                Class.fallenTwisterAI,
-                Class.fallenUziAI,
-                Class.fallenVulcanAI,
-                Class.fallenWhirlwindAI,
-                Class.fallenZeppelinAI,
                 Class.fantaShopAI,
                 Class.fueronAI,
                 Class.gegenscheinAI,
@@ -4242,8 +4185,8 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                 Class.hyperionAI,
                 Class.hypervesselAI,
                 Class.hzAI0,
-                Class.icecolliderAI,
-                Class.icemessengerAI,
+                Class.iceColliderAI,
+                Class.iceMessengerAI,
                 Class.icePalisadeAI,
                 Class.iconsagonaAI,
                 Class.invokeAI,
@@ -4284,7 +4227,6 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                 Class.octogeddonAI,
                 Class.orangicusAI,
                 Class.orbitalspaceAI,
-                Class.orthoAI,
                 Class.palisadeAI,
                 Class.pentafrasAI,
                 Class.pentagonBossTier1AI,
@@ -4294,23 +4236,6 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                 Class.pulsarAI,
                 Class.puzzlePieceBossAI,
                 Class.quasarAI,
-                Class.reanimArsonistAI,
-                Class.reanimBent3AI,
-                Class.reanimBiohazardAI,
-                Class.reanimCacheAI,
-                Class.reanimChevronAI,
-                Class.reanimCorpsAI,
-                Class.reanimFabricatorAI,
-                Class.reanimFarmerAI,
-                Class.reanimGasserAI,
-                Class.reanimHeptaTrapAI,
-                Class.reanimKnightAI,
-                Class.reanimMegafortAI,
-                Class.reanimOverfireAI,
-                Class.reanimPentaBlasterAI,
-                Class.reanimPrizefighterAI,
-                Class.reanimSixShotAI,
-                Class.reanimWildfireAI,
                 Class.reversedGuardianAI,
                 Class.RK_1AI,
                 Class.RK_2AI,
@@ -4330,63 +4255,6 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                 Class.sliderAI,
                 Class.snowflakeAI,
                 Class.sorcererAI,
-                Class.specAirplaneAI,
-                Class.specAstraAI,
-                Class.specAuto8AI,
-                Class.specAuto15AI,
-                Class.specAutoOverSHunterGuardAI,
-                Class.specAutoTwinMachine2AI,
-                Class.specAutoTwoHalfAI,
-                Class.specAutunistAI0,
-                Class.specCapsLoccAI,
-                Class.specCommanderAI,
-                Class.specCommanderArrasAI,
-                Class.specCuttingBoardAI,
-                Class.specDivinePunishmentAI,
-                Class.specDodecaAI,
-                Class.specDrifterTransAI31,
-                Class.specFlankLinerAI,
-                Class.specFronthrowerAI,
-                Class.specHalfilatorAI,
-                Class.specInviso4AI,
-                Class.specLettuceAI,
-                Class.specLibAI,
-                Class.specLigmaAI,
-                Class.specMartyrdomAI,
-                Class.specMegatrioAI0,
-                Class.specMindCeptionAI,
-                Class.specMultitoolAI,
-                Class.specOffenseShroomAI,
-                Class.specPneumaAI,
-                Class.specPortalShooterAI,
-                Class.specPShooterAI,
-                Class.specQuadraletAI,
-                Class.specQuarkAI,
-                Class.specQuintMechAI,
-                Class.specRadiantAI,
-                Class.specRitoparnAI,
-                Class.specSeraphAI,
-                Class.specSgtPepperAI31,
-                Class.specShieldceptionAI,
-                Class.specShields4AI,
-                Class.specSmash3AI,
-                Class.specSolidagoAI,
-                Class.specSpreadlockAI,
-                Class.specSupremeAnniAI,
-                Class.specTasteTheFlamesAI,
-                Class.specTerrierAI,
-                Class.specThiccPelletAI,
-                Class.specThiccRangerAI,
-                Class.specThiccVulcanAI,
-                Class.specThrusterAI,
-                Class.specTriredAI0,
-                Class.specTwinRainbowBoiAI,
-                Class.specTwinRandomColorsAI,
-                Class.specTwinTriAuto4AI,
-                Class.specTwipropaAI,
-                Class.specWatchtrapAI,
-                Class.specYaniseerAI,
-                Class.specYottamindAI,
                 Class.spellbindAI,
                 Class.splitterSummonerAI,
                 Class.spritementAI,
@@ -4418,6 +4286,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                 Class.triangleBossTier2AI,
                 Class.triangleBossTier3AI,
                 Class.triangleNestKeeperAI,
+                Class.tridrillAI,
                 Class.triguardianAI,
                 Class.triSeekerAI,
                 Class.ultimateDestroyerAI,
@@ -4519,10 +4388,6 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                     Class.meteorKingTier3AI,
                     Class.pentaguardianAI,
                     Class.soulless1AI,
-                    Class.specBigBangGunAI,
-                    Class.specGigaHunterAI,
-                    Class.specHexaTwinBuilderAI,
-                    Class.specCircleAI,
                     Class.vulcanShipAI
                 ],
                 20: [
@@ -4546,19 +4411,13 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                     Class.rod1AI,
                     Class.shiningVesselAI,
                     Class.soulless2AI,
-                    Class.specCatO9TailsAI,
-                    Class.specGoretrapAI,
-                    Class.specGungnirAI,
-                    Class.specRedistlinerAI,
-                    Class.specShortFlailAI,
-                    Class.specStarCoreAI,
-                    Class.specVindimaceAI0,
                     Class.theiaAI,
                     Class.zaphkielAI
                 ],
                 30: [
                     Class.aussterbenAI,
                     Class.AWPOrchestra4AI,
+                    Class.chk4AI,
                     Class.eliteXyvAI,
                     Class.grudgeAIWeaker,
                     Class.heptadecagonBossAI,
@@ -4567,15 +4426,11 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                     Class.minioneerAI,
                     Class.neutronStarAIWeak,
                     Class.nk4AI,
+                    Class.obp4AI,
                     Class.polyamorousAI,
                     Class.RK_4AI,
                     Class.rs4AIWeaker,
                     Class.soulless3AI,
-                    Class.specHomingSandmanAI,
-                    Class.specNossleAI,
-                    Class.specOpRedistributorAI,
-                    Class.specTechnoAI,
-                    Class.specVortexAI,
                     Class.superSplitterSummonerAI
                 ],
                 40: [
@@ -4632,7 +4487,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                     Class.awpWadafaAI,
                     Class.bigVoidPentaAI,
                     Class.cometbetterAI,
-                    Class.es5AI,
+                    Class.eggSpiritTier5AI,
                     Class.missilusAI,
                     Class.ultimatebetterAI,
                     Class.worldDestroyerAI
@@ -4682,6 +4537,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                     Class.heptadecagonBossAI,
                     Class.LQMAI,
                     Class.oppressorAI,
+                    Class.orthoAI,
                     Class.polyamorousAI,
                     Class.purifierBossAI,
                     Class.quintetAI,
@@ -4702,12 +4558,15 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                 ]],
                 40: [[
                     Class.AWPOrchestra5AI,
+                    Class.chk5AI,
                     Class.cometbetterAI,
                     Class.eggBossTier5AI,
                     Class.eggQueenTier5AI,
                     Class.mariahCareyAI,
                     Class.missilusAI,
                     Class.nk5AI,
+                    Class.obp5AI,
+                    Class.orthoAI,
                     Class.polyamorousMarkTwoAI,
                     Class.squareBossTier5AI,
                     Class.tetraplexAI,
@@ -4728,7 +4587,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                     [Class.awpWadafaAI],
                     [Class.bigVoidPentaAI],
                     [Class.boreasAI],
-                    [Class.es5AI],
+                    [Class.eggSpiritTier5AI],
                     [Class.fuckahedronAI]
                 ]),
                 60: [[
@@ -4784,11 +4643,12 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                     [Class.squarefortAI, Class.heptahedronAI, Class.RK_3AI]
                 ],
                 75: [[
-                    //Class.eggBossTier6AI,
+                    Class.eggBossTier6AI,
                     Class.eggQueenTier6AI,
-                    //Class.moonAI,
-                    Class.nk6AI//,
-                    //Class.overTitanAI
+                    Class.moonAI,
+                    Class.nk6AltAI,
+                    Class.overTitanAI,
+                    Class.soulless6AI
                 ]]
             }
             for (let i = 0; i < bosses.length; i++) {
@@ -4872,13 +4732,10 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                 }
             };
             function spawnBoss(class_) {
-                const o = new Entity(
-                    (!room.killRace && room.bas2?.length) ? room.randomType("bas2") :
-                    room.randomType("nest")
-                );
+                const o = new Entity((!room.killRace && room.bas2?.length) ? room.randomType("bas2") : room.randomType("nest"));
+                o.name = util.handleSpecialName(ran.chooseBossName("all", 1)[0], o.label);
                 o.team = -100;
-                o.define(class_);
-                o.name ||= util.handleSpecialName(ran.chooseBossName("all", 1)[0], o.label);
+                o.define(class_, { isShiny: ran.chance(c.SHINY_CHANCE) });
                 if (room.bas2?.length) {
                     o.addController(new ioTypes.bossRushAI(o));
                     o.controllers = o.controllers.filter(entry => !(entry instanceof ioTypes['fleeAtLowHealth']) && !(entry instanceof ioTypes['fleeAtLowHealth2']));
@@ -4933,13 +4790,17 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                 o.modeDead = entityModeDead;
                 bossesAlive++;
             }
-            return function() {
+            return function () {
                 room.bossRushWave++;
                 if (room.bossRushWave % (c.MIN_BOSS_INCREMENT_INTERVAL ?? 5) === 0 && room.bossRushWave > 0) room.bossRushMinIncrement += (c.MIN_BOSS_INCREMENT ?? 0);
                 if (room.bossRushWave % (c.MAX_BOSS_INCREMENT_INTERVAL ?? 5) === 0 && room.bossRushWave > 0) room.bossRushMaxIncrement += (c.MAX_BOSS_INCREMENT ?? 0);
                 let minBosses = Math.min((c.MINBOSSES + room.bossRushMinIncrement), (c.MIN_BOSS_CAP ?? 10)),
                     maxBosses = Math.min((c.MAXBOSSES + room.bossRushMaxIncrement), (c.MAX_BOSS_CAP ?? 20)),
-                    amount = maxBosses ? (Math.round(Math.random() * (maxBosses - minBosses) + minBosses)) : Math.round(Math.random() * 8 + 4 /*20 + 20*/);
+                    amount = maxBosses ? (Math.round(Math.random() * (maxBosses - minBosses) + minBosses)) : Math.round(Math.random() * 8 + 4 /*20 + 20*/),
+                    bossesToChoose = [...bosses],
+                    fallenChance = ran.chance(.4),
+                    reanimChance = ran.chance(.7),
+                    specChance = ran.chance(.3);
                 if (room.hasPlexus) {
                     switch (room.bossRushWave) {
                         case 10:
@@ -4970,15 +4831,188 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                     }
                 }
                 bossesAlive = 0;
+                if (reanimChance) bossesToChoose.push(
+                    Class.reanimArsonistAI,
+                    Class.reanimBent3AI,
+                    Class.reanimBiohazardAI,
+                    Class.reanimCacheAI,
+                    Class.reanimChevronAI,
+                    Class.reanimCorpsAI,
+                    Class.reanimFabricatorAI,
+                    Class.reanimFarmerAI,
+                    Class.reanimGasserAI,
+                    Class.reanimHeptaTrapAI,
+                    Class.reanimKnightAI,
+                    Class.reanimMegafortAI,
+                    Class.reanimOverfireAI,
+                    Class.reanimPentaBlasterAI,
+                    Class.reanimPrizefighterAI,
+                    Class.reanimSixShotAI,
+                    Class.reanimWildfireAI
+                );
+                if (fallenChance) bossesToChoose.push(
+                    Class.fallenAkaAI31,
+                    Class.fallenAnnihilatorAI,
+                    Class.fallenAuto5AI,
+                    Class.fallenAutoTankAI,
+                    Class.fallenBansheeAI,
+                    Class.fallenBarAI,
+                    Class.fallenBatteryAI,
+                    Class.fallenBoomerAI,
+                    Class.fallenBoosterAI,
+                    Class.fallenCavalcadeAI,
+                    Class.fallenCompetitorAI,
+                    Class.fallenDirigibleAI,
+                    Class.fallenDreadnoughtAI,
+                    Class.fallenDrifterAI,
+                    Class.fallenEngineerAI,
+                    Class.fallenExcaliburAI,
+                    Class.fallenFighterAI,
+                    Class.fallenFlailAI,
+                    Class.fallenFlamegunAI,
+                    Class.fallenFlamethrowerAI,
+                    Class.fallenFlaregunAI,
+                    Class.fallenFortressAI,
+                    Class.fallenFumeAI,
+                    Class.fallenGuitarAI,
+                    Class.fallenGunShipAI,
+                    Class.fallenHarpAI,
+                    Class.fallenHivemindAI,
+                    Class.fallenHurricaneAI,
+                    Class.fallenHybridAI,
+                    Class.fallenInvariantAI,
+                    Class.fallenJumpSmasherAI,
+                    Class.fallenLaserAI,
+                    Class.fallenMachineGunnerAI,
+                    Class.fallenMechaAI,
+                    Class.fallenMegaSmasherAI,
+                    Class.fallenMortarAI,
+                    Class.fallenOctoAI,
+                    Class.fallenOpticAI,
+                    Class.fallenOrbitalStrikeAI,
+                    Class.fallenOverlordAI,
+                    Class.fallenPentaAI,
+                    Class.fallenPistolAI,
+                    Class.fallenPistonAI,
+                    Class.fallenPredatorAI,
+                    Class.fallenRainmakerAI,
+                    Class.fallenRangerAI,
+                    Class.fallenRocketeerAI,
+                    Class.fallenRotaryShieldAI,
+                    Class.fallenScalerAI,
+                    Class.fallenShatterAI,
+                    Class.fallenShifterAI,
+                    Class.fallenShotgunAI,
+                    Class.fallenShrapnelAI,
+                    Class.fallenSkimmerAI,
+                    Class.fallenSlayerAI,
+                    Class.fallenSmashceptionAI,
+                    Class.fallenSpikeAI,
+                    Class.fallenSpreadshotAI,
+                    Class.fallenSteamrollerAI,
+                    Class.fallenStreamlinerAI,
+                    Class.fallenSubverterAI,
+                    Class.fallenSurferAI,
+                    Class.fallenSurgeonAI,
+                    Class.fallenSwarmerAI,
+                    Class.fallenSwordAI,
+                    Class.fallenTripletAI,
+                    Class.fallenTwisterAI,
+                    Class.fallenUziAI,
+                    Class.fallenVulcanAI,
+                    Class.fallenWhirlwindAI,
+                    Class.fallenZeppelinAI
+                );
+                if (specChance) {
+                    bossesToChoose.push(
+                        Class.specAirplaneAI,
+                        Class.specAstraAI,
+                        Class.specAuto8AI,
+                        Class.specAuto15AI,
+                        Class.specAutoOverSHunterGuardAI,
+                        Class.specAutoTwinMachine2AI,
+                        Class.specAutoTwoHalfAI,
+                        Class.specAutunistAI0,
+                        Class.specCapsLoccAI,
+                        Class.specCommanderAI,
+                        Class.specCommanderArrasAI,
+                        Class.specCuttingBoardAI,
+                        Class.specDivinePunishmentAI,
+                        Class.specDodecaAI,
+                        Class.specDrifterTransAI31,
+                        Class.specFlankLinerAI,
+                        Class.specFronthrowerAI,
+                        Class.specHalfilatorAI,
+                        Class.specInviso4AI,
+                        Class.specLettuceAI,
+                        Class.specLibAI,
+                        Class.specLigmaAI,
+                        Class.specMartyrdomAI,
+                        Class.specMegatrioAI0,
+                        Class.specMindCeptionAI,
+                        Class.specMultitoolAI,
+                        Class.specOffenseShroomAI,
+                        Class.specPneumaAI,
+                        Class.specPortalShooterAI,
+                        Class.specPShooterAI,
+                        Class.specQuadraletAI,
+                        Class.specQuarkAI,
+                        Class.specQuintMechAI,
+                        Class.specRadiantAI,
+                        Class.specRitoparnAI,
+                        Class.specSeraphAI,
+                        Class.specSgtPepperAI31,
+                        Class.specShieldceptionAI,
+                        Class.specShields4AI,
+                        Class.specSmash3AI,
+                        Class.specSolidagoAI,
+                        Class.specSpreadlockAI,
+                        Class.specSupremeAnniAI,
+                        Class.specTasteTheFlamesAI,
+                        Class.specTerrierAI,
+                        Class.specThiccPelletAI,
+                        Class.specThiccRangerAI,
+                        Class.specThiccVulcanAI,
+                        Class.specThrusterAI,
+                        Class.specTriredAI0,
+                        Class.specTwinRainbowBoiAI,
+                        Class.specTwinRandomColorsAI,
+                        Class.specTwinTriAuto4AI,
+                        Class.specTwipropaAI,
+                        Class.specWatchtrapAI,
+                        Class.specYaniseerAI,
+                        Class.specYottamindAI
+                    );
+                    if (room.bossRushWave > 10) bossesToChoose.push(
+                        Class.specBigBangGunAI,
+                        Class.specGigaHunterAI,
+                        Class.specHexaTwinBuilderAI,
+                        Class.specCircleAI
+                    );
+                    if (room.bossRushWave > 20) bossesToChoose.push(
+                        Class.specCatO9TailsAI,
+                        Class.specGoretrapAI,
+                        Class.specGungnirAI,
+                        Class.specRedistlinerAI,
+                        Class.specShortFlailAI,
+                        Class.specStarCoreAI,
+                        Class.specVindimaceAI0
+                    );
+                    if (room.bossRushWave > 30) bossesToChoose.push(
+                        Class.specHomingSandmanAI,
+                        Class.specNossleAI,
+                        Class.specOpRedistributorAI,
+                        Class.specTechnoAI,
+                        Class.specVortexAI
+                    );
+                }
                 if (waveAss[room.bossRushWave] != null) {
                     const assertion = waveAss[room.bossRushWave];
-                    for (let i = 0; i < assertion.length; i++) bosses.push(assertion[i]);
+                    for (let i = 0; i < assertion.length; i++) bossesToChoose.push(assertion[i]);
                 }
-                bosses.sort(() => 0.5 - Math.random());
+                bossesToChoose.sort(() => .5 - Math.random());
                 if (waveOverrides[room.bossRushWave] == null) {
-                    for (let i = 0; i < amount; i++) {
-                        spawnBoss(bosses[i % bosses.length]);
-                    }
+                    for (let i = 0; i < amount; i++) spawnBoss(bossesToChoose[i % bosses.length]);
                 } else {
                     const override = waveOverrides[room.bossRushWave];
                     for (let i = 0; i < override.length; i++) {
@@ -4999,7 +5033,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
             }
         })();
 
-        const voidwalkers = (function() {
+        const voidwalkers = (function () {
             // MAP SET UP //
             const doors = [];
             let buttons = [];
@@ -5013,7 +5047,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                 door.color = 45;
                 doors.push(door);
                 const doorID = doors.indexOf(door);
-                door.onDead = function() {
+                door.onDead = function () {
                     for (const button of buttons) {
                         if (button.doorID === doorID) {
                             button.ignoreButtonKill = 2;
@@ -5029,7 +5063,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                 button.team = -101;
                 button.doorID = doorID;
                 button.color = (open ? 12 : 11);
-                button.onDead = function() {
+                button.onDead = function () {
                     buttons = buttons.filter(instance => instance.id !== button.id);
                     if (!button.ignoreButtonKill) {
                         const door = doors[button.doorID];
@@ -5435,7 +5469,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
         const trimName = name => (name || "").replace("‮", "").trim() || "An unnamed player";
 
         room.init();
-    
+
         class Elimination {
             constructor() {
                 this.currentRound = 0;
@@ -5516,7 +5550,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                     }
                 }
             }
-            
+
             determineLast() {
                 let scores = [],
                     deceasedPlayers = [],
@@ -5610,7 +5644,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                     this.roomUpdate--;
                 }
             }
-            
+
             tick() {
                 if (room.eliminationsEnded) return;
                 if (room.eliminationsStarted) {
@@ -5621,7 +5655,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
         }
         let eliminationMode;
         if (room.eliminationMode) eliminationMode = new Elimination();
-        
+
         class IO {
             constructor(b) {
                 this.body = b;
@@ -5810,8 +5844,12 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                     x: this.player.target.x,
                     y: this.player.target.y
                 };
+                if (this.player.command.reversed) targ = {
+                    x: -this.player.target.x,
+                    y: -this.player.target.y
+                };
                 if (this.player.command.autospin) {
-                    let kk = Math.atan2(this.body.control.target.y, this.body.control.target.x) + .02;
+                    let kk = Math.atan2(this.body.control.target.y, this.body.control.target.x) + ((this.player.command.reversed) ? -this.body.spinSpeed : this.body.spinSpeed);
                     targ = {
                         x: 275 * Math.cos(kk),
                         y: 275 * Math.sin(kk)
@@ -5828,14 +5866,14 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
             }
         }
         ioTypes.mapTargetToGoal = class extends IO {
-            constructor(b) {
+            constructor(b, o = {}) {
                 super(b);
             }
             think(input) {
-                if (input.main || input.alt) return {
+                if ((input.main || input.alt) && !this.body.effects.paralysis) return {
                     goal: {
-                        x: input.target.x * !this.body.effects.paralysis + this.body.x,
-                        y: input.target.y * !this.body.effects.paralysis + this.body.y
+                        x: input.target.x + this.body.x,
+                        y: input.target.y + this.body.y
                     },
                     power: 1
                 };
@@ -5894,21 +5932,23 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                 };
             }
             think(input) {
-                if (this.b.range > this.r) this.r = this.b.range;
-                let t = 1;
-                if (!this.turnover) {
-                    if (this.r && this.b.range < this.r * .5) this.turnover = true;
-                    return {
-                        goal: this.myGoal,
+                if (!this.body.effects.paralysis) {
+                    if (this.b.range > this.r) this.r = this.b.range;
+                    let t = 1;
+                    if (!this.turnover) {
+                        if (this.r && this.b.range < this.r * .5) this.turnover = true;
+                        return {
+                            goal: this.myGoal,
+                            power: t
+                        };
+                    } else return {
+                        goal: {
+                            x: this.m.x,
+                            y: this.m.y
+                        },
                         power: t
                     };
-                } else return {
-                    goal: {
-                        x: this.m.x,
-                        y: this.m.y
-                    },
-                    power: t
-                };
+                }
             }
         }
         ioTypes.goToMasterTarget = class extends IO {
@@ -5984,11 +6024,12 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
         }
         ioTypes.portal2 = class extends IO {
             constructor(body) {
-                super(body); this.portalAngle = Math.atan2(body.y - body.master.y, body.x - body.master.x) - Math.atan2(body.master.control.target.y, body.master.control.target.x);
+                super(body);
+                this.portalAngle = Math.atan2(body.y - body.source.y, body.x - body.source.x) - Math.atan2(body.source.control.target.y, body.source.control.target.x);
                 if (Math.abs(this.portalAngle) === Infinity) this.portalAngle = 0;
                 this.myGoal = {
-                    x: body.master.control.target.x * Math.cos(this.portalAngle) - body.master.control.target.y * Math.sin(this.portalAngle) + body.master.x,
-                    y: body.master.control.target.x * Math.sin(this.portalAngle) + body.master.control.target.y * Math.cos(this.portalAngle) + body.master.y
+                    x: body.source.control.target.x * Math.cos(this.portalAngle) - body.source.control.target.y * Math.sin(this.portalAngle) + body.source.x,
+                    y: body.source.control.target.x * Math.sin(this.portalAngle) + body.source.control.target.y * Math.cos(this.portalAngle) + body.source.y
                 }
             };
             think() {
@@ -6017,21 +6058,23 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                 };
             }
             think(input) {
-                if (this.b.range > this.r) this.r = this.b.range;
-                let t = 1;
-                if (!this.turnover) {
-                    if (this.r && this.b.range < this.r * .5) this.turnover = true;
-                    return {
-                        goal: this.myGoal,
+                if (!this.body.effects.paralysis) {
+                    if (this.b.range > this.r) this.r = this.b.range;
+                    let t = 1;
+                    if (!this.turnover) {
+                        if (this.r && this.b.range < this.r * .5) this.turnover = true;
+                        return {
+                            goal: this.myGoal,
+                            power: t
+                        };
+                    } else return {
+                        goal: {
+                            x: this.m.x,
+                            y: this.m.y
+                        },
                         power: t
                     };
-                } else return {
-                    goal: {
-                        x: this.m.x,
-                        y: this.m.y
-                    },
-                    power: t
-                };
+                }
             }
         }
         ioTypes.canRepel = class extends IO {
@@ -6039,7 +6082,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                 super(b);
             }
             think(input) {
-                if (input.alt && input.target && (util.getDistance(this.body, this.body.master) < this.body.master.fov / 1.5)) return {
+                if (input.alt && input.target && (util.getDistance(this.body, this.body.source) < this.body.source.fov / 1.5)) return {
                     target: {
                         x: -input.target.x,
                         y: -input.target.y
@@ -6196,15 +6239,15 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                 };
             }
 
-			findTarget(range) {
-				// Hoist properties to local variables for faster access in the hot loop.
-				const body = this.body;
-				const master = body.master.master;
-				const pos = body.aiSettings.SKYNET ? body : master;
-				const myTeam = master.team;
-				const { FARMER, IGNORE_SHAPES, FULL_VIEW, TARGET_EVERYTHING, IGNORE_WEAPONS, ONLY_TARGETS_TEAM } = body.aiSettings;
-				const { seeInvisible, isArenaCloser, firingArc } = body;
-				const canSeeInvis = seeInvisible || isArenaCloser;
+            findTarget(range) {
+                // Hoist properties to local variables for faster access in the hot loop.
+                const body = this.body;
+                const master = body.master.master;
+                const pos = body.aiSettings.SKYNET ? body : master;
+                const myTeam = master.team;
+                const { FARMER, IGNORE_SHAPES, FULL_VIEW, TARGET_EVERYTHING, IGNORE_WEAPONS, ONLY_TARGETS_TEAM } = body.aiSettings;
+                const { seeInvisible, isArenaCloser, firingArc } = body;
+                const canSeeInvis = seeInvisible || isArenaCloser;
 
                 // Bounding box for the spatial hashgrid query.
                 const searchAABB = {
@@ -6224,13 +6267,13 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                 grid.getCollisions(searchAABB, (entity) => {
                     if (foundLockedTarget) return;
 
-					// Filter chain ordered from cheapest to most expensive checks to fail fast.
+                    // Filter chain ordered from cheapest to most expensive checks to fail fast.
                     if (entity === body || entity === master) return;
-					if ((entity.master.master.team === myTeam && !ONLY_TARGETS_TEAM) || (entity.master.master.team !== myTeam && ONLY_TARGETS_TEAM) || entity.team === -101) return;
-					if (entity.isDead() || entity.passive || (entity.invuln && !entity.grantedInvuln)) return;
-					if (!FARMER && !entity.dangerValue) return;
-					if (entity.alpha < .5 && !canSeeInvis) return;
-					if (c.SANDBOX && entity.sandboxId !== body.sandboxId) return;
+                    if ((entity.master.master.team === myTeam && !ONLY_TARGETS_TEAM) || (entity.master.master.team !== myTeam && ONLY_TARGETS_TEAM) || entity.team === -101) return;
+                    if (entity.isDead() || entity.passive || (entity.invuln && !entity.grantedInvuln)) return;
+                    if (!FARMER && !entity.dangerValue) return;
+                    if (entity.alpha < .5 && !canSeeInvis) return;
+                    if (c.SANDBOX && entity.sandboxId !== body.sandboxId) return;
                     if ((master.variables.isHnoss || master.isTephania) && ["Freyja", "Fuzz"].includes(entity.socket?.betaData.globalName)) return;
 
                     if (ONLY_TARGETS_TEAM) {
@@ -6239,7 +6282,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                             case 'tank':
                                 if (entity.isDominator) return;
                                 break;
-                            default: 
+                            default:
                                 return;
                         }
                     } else {
@@ -6257,7 +6300,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                             case 'food':
                                 if (IGNORE_SHAPES) return;
                                 break;
-                            default: 
+                            default:
                                 if (!TARGET_EVERYTHING) return;
                         }
                     }
@@ -6304,15 +6347,15 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                 }
             }
 
-			think(input) {
-				// Cede control to the player by returning an empty object.
-				if (input.main || input.alt ||
+            think(input) {
+                // Cede control to the player by returning an empty object.
+                if (input.main || input.alt ||
                     (this.body.master.master.isRogue && this.body.master.caretaker?.autoOverride) ||
                     this.body.master.autoOverride ||
-					this.body.master.master.passive ||
-					(this.body.master.master.invuln && !this.body.master.master.grantedInvuln)) {
-					return {};
-				}
+                    this.body.master.master.passive ||
+                    (this.body.master.master.invuln && !this.body.master.master.grantedInvuln)) {
+                    return {};
+                }
 
                 // Bot-specific logic to retaliate on damage.
                 if ((this.body.bond?.isBot || this.body.isBot) && !(this.body.bond?.settings.isHealer || this.body.settings.isHealer)) {
@@ -6349,9 +6392,9 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                 const diffX = target.x - this.body.x;
                 const diffY = target.y - this.body.y;
 
-				const tracking = this.body.topSpeed;
-				this.lead = timeOfImpact({ x: diffX, y: diffY }, target.velocity, tracking);
-				if (this.lead === Infinity || this.body.aiSettings.NO_LEAD) this.lead = 0;
+                const tracking = this.body.topSpeed;
+                this.lead = timeOfImpact({ x: diffX, y: diffY }, target.velocity, tracking);
+                if (this.lead === Infinity || this.body.aiSettings.NO_LEAD) this.lead = 0;
 
                 // Mutate and return the pre-allocated output object.
                 this.output.target.x = diffX + this.lead * target.velocity.x;
@@ -6373,17 +6416,17 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                     this.tick = 0;
                     return {};
                 }
-				if (++this.tick > room.cycleSpeed) {
-		            while (util.getDistance(this.goal, this.body) < this.body.SIZE * ((room.bossRush && room[`bas${-this.body.team}`]?.length) ? (room.hasPlexus) ? 20 : 7 : 2)) {
-                    	this.goal = room.randomType(
+                if (++this.tick > room.cycleSpeed) {
+                    while (util.getDistance(this.goal, this.body) < this.body.SIZE * ((room.bossRush && room[`bas${-this.body.team}`]?.length) ? (room.hasPlexus) ? 20 : 7 : 2)) {
+                        this.goal = room.randomType(
                             (room.bossRush && this.body.isBot && room[`bas${-this.body.team}`]?.length && ran.chance(.35)) ? `bas${-this.body.team}` :
-                            (room.isHell) ? ((ran.chance(.2)) ? "norm" : ran.choose(room.presentNests)) :
-                            (room.presentNests.length && ran.chance(.2)) ? ran.choose(room.presentNests) :
-                            "norm"
+                                (room.isHell) ? ((ran.chance(.2)) ? "norm" : ran.choose(room.presentNests)) :
+                                    (room.presentNests.length && ran.chance(.2)) ? ran.choose(room.presentNests) :
+                                        "norm"
                         );
-                	}
-				}
-               	return {
+                    }
+                }
+                return {
                     goal: this.goal,
                     target: {
                         x: -(this.body.x - this.goal.x),
@@ -6914,19 +6957,6 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                 };
             }
         }
-        ioTypes.sizething = class extends IO {
-            constructor(b) {
-                super(b);
-                this.div = 20;
-                this.origS = 230;
-                this.time = this.div;
-            }
-            think(input) {
-                this.body.SIZE = this.time * this.origS * (1 / this.div);
-                if (this.body.SIZE <= 0) this.body.kill();
-                this.time--;
-            }
-        }
         ioTypes.rlyfastspin2 = class extends IO {
             constructor(b) {
                 super(b);
@@ -7018,8 +7048,8 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
             constructor(body) {
                 super(body);
                 this.myGoal = {
-                    x: body.master.control.target.x + body.master.x,
-                    y: body.master.control.target.y + body.master.y
+                    x: body.source.control.target.x + body.source.x,
+                    y: body.source.control.target.y + body.source.y
                 };
             }
             think() {
@@ -7094,12 +7124,12 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
             mob: 9
         };
         const levelers = [
-            1,  2,  3,  4,  5,  6,  7,  8,  9,  10,
-            11, 12, 13, 14,     16, 17, 18, 19, 20,
+            1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+            11, 12, 13, 14, 16, 17, 18, 19, 20,
             21, 22, 23, 24, 25, 26, 27, 28, 29,
             31, 32, 33, 34, 35, 36, 37, 38, 39, 40,
-                42,     44,     46,     48,     50,
-                            55,                 60
+            42, 44, 46, 48, 50,
+            55, 60
         ];
         const curve = (() => {
             const make = x => Math.log(4 * x + 1) / Math.log(5);
@@ -7246,7 +7276,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
             for (let i = 3; i < 17; i++) o.push(Math.sqrt((2 * Math.PI / i) * (1 / Math.sin(2 * Math.PI / i))));
             return o;
         })();
-        const quickCombine = function(stats) { // Ported from OSA.
+        const quickCombine = function (stats) { // Ported from OSA.
             try {
                 let data = {
                     reload: 1,
@@ -7364,12 +7394,11 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                     if (PROPERTIES.ALPHA_OVERRIDE != null) this.alphaOverride = PROPERTIES.ALPHA_OVERRIDE;
                     if (PROPERTIES.CAN_SHOOT != null) this.canShoot = PROPERTIES.CAN_SHOOT;
                     this.alpha = PROPERTIES.ALPHA;
-					this.skipLabelChange = PROPERTIES.SKIP_LABEL_CHANGE == null ? false : PROPERTIES.SKIP_LABEL_CHANGE;
+                    this.skipLabelChange = PROPERTIES.SKIP_LABEL_CHANGE == null ? false : PROPERTIES.SKIP_LABEL_CHANGE;
                 }
                 if (PROPERTIES != null && PROPERTIES.COLOR != null) this.color = PROPERTIES.COLOR;
                 if (PROPERTIES != null && PROPERTIES.COLOR_UNMIX != null) this.color_unmix = PROPERTIES.COLOR_UNMIX;
                 if (PROPERTIES != null && PROPERTIES.SKIN != null) this.skin = PROPERTIES.SKIN;
-                if (PROPERTIES != null && PROPERTIES.FAKE != null) this.isFake = PROPERTIES.FAKE;
                 let position = info.POSITION;
                 this.length = position[0] / 10;
                 this.width = position[1] / 10;
@@ -7400,7 +7429,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                 }
             }
             newRecoil() {
-                if (this.body.settings.hasNoRecoil || this.isFake) return;
+                if (this.body.settings.hasNoRecoil) return;
                 let recoilForce = this.settings.recoil * 2 / room.speed,
                     recoilDivider = this.body.bond?.variables.recoilDivider ?? this.body.variables.recoilDivider ?? 1;
                 this.body.accel.x -= recoilForce / recoilDivider * Math.cos(this.recoilDir || 0);
@@ -7511,7 +7540,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
             fire(sk) {
                 if (this.shootOnce) this.canShoot = false;
                 this.lastShot.time = util.time();
-                this.lastShot.power = 3 * Math.log(Math.sqrt(sk.spd) + ((this.body.settings.hasNoRecoil || this.isFake) ? 0 : this.settings.recoil) + 1) + 1;
+                this.lastShot.power = 3 * Math.log(Math.sqrt(sk.spd) + ((this.body.settings.hasNoRecoil) ? 0 : this.settings.recoil) + 1) + 1;
                 this.motion += this.lastShot.power;
                 this.recoilDir = this.body.facing + this.angle;
                 this.newRecoil();
@@ -7571,29 +7600,27 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                 // Define label
                 if (!this.skipLabelChange) o.label = this.body.label + (this.body.label && (o.label || this.label) ? " " : "") + this.label + (this.label && o.label ? " " : "") + o.label;
 
-                if (o.type === "food") o.ACCELERATION = .015 / (o.size * 0.2);
+                if (o.type === "food") o.ACCELERATION = .015 / (o.size * .2);
                 if (this.onDealtDamage != null) o.onDealtDamage = this.onDealtDamage;
                 if (this.colorOverride != null) {
-                    if (this.colorOverride === "random") o.color = ran.randomHexColor();
-                    else o.color = this.colorOverride;
-                } else if (this.body.master.mainWeaponColor != null) {
-                    if (this.body.master.mainWeaponColor === "random") o.color = ran.randomHexColor();
-                    else o.color = this.body.master.mainWeaponColor;
-                } else if (this.body.source.mainWeaponColor != null) {
-                    if (this.body.source.mainWeaponColor === "random") o.color = ran.randomHexColor();
-                    else o.color = this.body.source.mainWeaponColor;
+                    if (this.colorOverride === "random") {
+                        o.mainWeaponColor = "random";
+                        o.color = ran.randomHexColor();
+                    } else o.color = o.mainWeaponColor = this.colorOverride;
                 } else if (this.body.mainWeaponColor != null) {
-                    if (this.body.mainWeaponColor === "random") o.color = ran.randomHexColor();
-                    else o.color = this.body.mainWeaponColor;
+                    if (this.body.mainWeaponColor === "random") {
+                        o.mainWeaponColor = "random";
+                        o.color = ran.randomHexColor();
+                    } else o.color = o.mainWeaponColor = this.body.mainWeaponColor;
                 } else o.color = this.body.master.color;
                 if (this.alphaOverride != null) o.alpha = this.alphaOverride;
                 else if (this.body.mainWeaponAlpha != null) o.alpha = this.body.mainWeaponAlpha;
                 if (this.countsOwnKids) {
                     o.parent = this;
-                    this.childrenMap.set(o.id, o)
+                    this.childrenMap.set(o.id, o);
                 } else if (this.body.maxChildren) {
                     o.parent = this.body;
-                    this.childrenMap.set(o.id, o)
+                    this.childrenMap.set(o.id, o);
                 }
                 this.body.childrenMap.set(o.id, o);
                 o.facing = o.velocity.direction;
@@ -7639,6 +7666,10 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                         out.PUSHABILITY = 1 / Math.pow(sk.pen, .5);
                         out.RANGE = shoot.range;
                         break;
+                    case 9:
+                    case "strike":
+                        out.RANGE = shoot.range / Math.pow(sk.spd, .75);
+                        break;
                 }
                 for (let property in out) {
                     if (this.natural[property] == null || !out.hasOwnProperty(property)) continue;
@@ -7681,7 +7712,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
             const obj = {
                 type: "updatePlayers",
                 players: clients.length,
-                maxPlayers: update.maxPlayers ?? maxPlayersOverride,
+                maxPlayers: update.maxPlayers ?? c.maxPlayers,
                 name: update.displayName ?? room.displayName,
                 desc: update.displayDesc ?? room.displayDesc
             };
@@ -8208,7 +8239,8 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                     lsd: false,
                     addition: false,
                     strength: false,
-                    vulnerability: false
+                    vulnerability: false,
+                    rejuvenation: false
                 };
                 this.blend = {
                     color: "#FFFFFF",
@@ -8225,7 +8257,6 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                 this.turrets = [];
                 this.props = [];
                 this.upgrades = [];
-                this.previousUpgrades = [];
                 this.childrenMap = new Map();
                 this.laserMap = new Map();
                 this.SIZE = 1;
@@ -8262,7 +8293,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                 this.keyFEntity = ['square', -100, false, 5];
                 this.isActive = true
                 this.deactivationTimer = -1;
-                this.deactivation = function() {
+                this.deactivation = function () {
                     this.deactivationTimer -= 1;
                     if (this.deactivationTimer < 0) {
                         this.deactivationTimer = 30;
@@ -8299,7 +8330,8 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                         check: () => true
                     }
                 })();*/
-                this.tank = "basic";
+                this.currentClass = '';
+                this.previousClass = '';
                 this.nameColor = "#FFFFFF";
                 this.rainbowSpeed = 30;
                 this.canUseQ = true;
@@ -8379,7 +8411,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                 this.underControl = false;
                 this.stealthMode = false;
                 this.miscIdentifier = "None";
-				this.necromizable = true;
+                this.necromizable = true;
                 this.gunIndex = undefined;
                 this.motionTypeSettings = {};
                 this.facingTypeSettings = {};
@@ -8569,26 +8601,22 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                 this.turrets = [];
                 this.props = [];
             }
-            minimalDefine(set) {
+            minimalDefine(set, extra) {
                 if (set.PARENT != null) {
                     for (let i = 0; i < set.PARENT.length; i++) {
-                        if (this.index === set.PARENT[i].index) {
-                            continue;
-                        }
+                        if (this.index === set.PARENT[i].index) continue;
                         this.minimalDefine(set.PARENT[i]);
                     }
                 }
-                this.mockupGuns = true
+                this.mockupGuns = true;
+                for (let thing in extra) this[thing] = extra[thing];
                 if (set.index != null) this.index = set.index;
                 if (set.NAME != null) this.name = set.NAME;
-                    else if (this.socket) this.name = this.socket.name;
+                else if (this.socket) this.name = this.socket.name;
                 if (set.LABEL != null) this.label = set.LABEL;
-                if (set.COLOR != null) {
-                    if (this.color === 'mirror' && this.isTurret) this.color = this.master.color;
-                    else this.color = set.COLOR;
-                }
+                if (set.COLOR != null) this.color = set.COLOR;
                 if (set.NAME_COLOR != null) this.nameColor = set.NAME_COLOR;
-                    else if (this.socket) this.nameColor = this.socket.betaData.nameColor;
+                else if (this.socket) this.nameColor = this.socket.betaData.nameColor;
                 if (set.PASSIVE != null) this.passive = set.PASSIVE;
                 if (set.SHAPE != null) {
                     this.shape = typeof set.SHAPE === 'number' ? set.SHAPE : 0
@@ -8656,7 +8684,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                     this.props = newProps;
                 }
             }
-            
+
             setEvolution(evolutionArray) {
                 if (this.evolutionTimeout) clearTimeout(this.evolutionTimeout);
                 if (evolutionArray?.length) {
@@ -8679,7 +8707,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                             if (choice === '' || (choice.endsWith('estKeeperAI') && room.census.nesters >= room.maxNesters)) this.setEvolution(evolutionArray);
                             else if (this.miscIdentifier === 'Rogue Egg') {
                                 const savedName = this.name,
-                                      savedColor = this.color;
+                                    savedColor = this.color;
                                 if (this.variables.savedMaster != null) this.caretaker = this.variables.savedMaster;
                                 this.define(Class.genericEntity);
                                 this.define(Class[choice]);
@@ -8693,8 +8721,10 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                                 Class[choice].ON_DEFINED(this, entities, sockets);
                             } else {
                                 const savedLabel = this.label,
-                                      savedType = this.type;
+                                    savedType = this.type;
+                                this.previousClass = exportNames[this.index];
                                 this.define(Class[choice]);
+                                this.currentClass = choice;
                                 if (this.type !== savedType) {
                                     const saveMe = this.index;
                                     this.define(Class.genericEntity);
@@ -8725,26 +8755,29 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                     if (set.TRAVERSE_SPEED != null) this.turretTraverseSpeed = set.TRAVERSE_SPEED;
                     if (set.RIGHT_CLICK_TURRET != null) this.turretRightClick = set.RIGHT_CLICK_TURRET;
                     if (set.NAME != null) this.name = set.NAME;
-                        else if (this.socket) this.name = this.socket.name;
+                    else if (this.socket) this.name = this.socket.name;
                     if (set.HITS_ONLY_TEAM != null) this.hitsOnlyTeam = set.HITS_ONLY_TEAM;
                     if (set.LABEL != null) this.label = set.LABEL;
                     this.labelOverride = "";
-                    if (set.CREDIT) {
-                        if (Array.isArray(set.CREDIT)) for (let credits of set.CREDIT) this.socket?.talk("m", `${credits}`, "#b58efd");
-                        this.socket?.talk("m", `${set.CREDIT}`, "#b58efd");
+                    if (set.CREDIT && !this.effects.rejuvenation) {
+                        if (Array.isArray(set.CREDIT))
+                            for (let credit of set.CREDIT) this.sendMessage(credit, "#B58EFD");
+                        else this.sendMessage(set.CREDIT, "#B58EFD");
                     }
                     this.upgradeCredit = set.UPGRADE_CREDIT || null;
                     this.changeCredit = set.CHANGE_CREDIT || null;
-                    if (set.QUOTE) {
-                        if (Array.isArray(set.QUOTE)) for (let quotes of set.QUOTE) this.socket?.talk("m", `${quotes}`, "#e7896d");
-                        this.socket?.talk("m", `${set.QUOTE}`, "#e7896d");
+                    if (set.QUOTE && !this.effects.rejuvenation) {
+                        if (Array.isArray(set.QUOTE))
+                            for (let quote of set.QUOTE) this.sendMessage(quote, "#E7896D");
+                        else this.sendMessage(set.QUOTE, "#E7896D");
                     }
                     this.upgradeQuote = set.UPGRADE_QUOTE || null;
                     this.changeQuote = set.CHANGE_QUOTE || null;
                     if (set.NO_TOOLTIPS != null) this.skipTooltip = set.NO_TOOLTIPS;
-                    if (set.TOOLTIP && !this.skipTooltip) {
-                        if (Array.isArray(set.TOOLTIP)) for (let tooltips of set.TOOLTIPS) this.socket?.talk("m", `${tooltips}`, "#8cff9f");
-                        this.socket?.talk("m", `${set.TOOLTIP}`, "#8cff9f");
+                    if (set.TOOLTIP && !this.skipTooltip && !this.effects.rejuvenation) {
+                        if (Array.isArray(set.TOOLTIP))
+                            for (let tooltip of set.TOOLTIP) this.sendMessage(tooltip, "#8CFF9F");
+                        else this.sendMessage(set.TOOLTIP, "#8CFF9F");
                     }
                     this.upgradeTooltip = set.UPGRADE_TOOLTIP || null;
                     this.changeTooltip = set.CHANGE_TOOLTIP || null;
@@ -8753,12 +8786,9 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                         this.shape = typeof set.SHAPE === 'number' ? set.SHAPE : 0;
                         this.shapeData = set.SHAPE;
                     }
-                    if (set.COLOR != null) {
-                        if (this.color === 'mirror' && this.isTurret) this.color = this.master.color;
-                        else this.color = set.COLOR;
-                    }
+                    if (set.COLOR != null) this.color = set.COLOR;
                     if (set.NAME_COLOR != null) this.nameColor = set.NAME_COLOR;
-                        else if (this.socket) this.nameColor = this.socket.betaData.nameColor;
+                    else if (this.socket) this.nameColor = this.socket.betaData.nameColor;
                     if (set.REMOVE_PREVIOUS_CONTROLLERS) {
                         if (Array.isArray(set.REMOVE_PREVIOUS_CONTROLLERS)) for (let ioName of set.REMOVE_PREVIOUS_CONTROLLERS) this.controllers = this.controllers.filter(entry => !(entry instanceof ioTypes[ioName]));
                         else this.controllers = [];
@@ -8768,11 +8798,11 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                         for (let ioName of set.CONTROLLERS) {
                             if (Array.isArray(ioName)) {
                                 switch (ioName[0]) {
-                                    default:
-                                        toAdd.push(new ioTypes[ioName[0]](this, ioName[1]));
-                                        break;
                                     case 'animateOnDistance':
                                         toAdd.push(new ioTypes[ioName[0]](this, ioName[1], ioName[2]));
+                                        break;
+                                    default:
+                                        toAdd.push(new ioTypes[ioName[0]](this, ioName[1]));
                                         break;
                                 }
                             } else toAdd.push(new ioTypes[ioName](this));
@@ -8835,6 +8865,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                     if (set.STAT_NAMES != null) this.settings.skillNames = set.STAT_NAMES;
                     if (set.HAS_ANIMATION != null) this.settings.hasAnimation = set.HAS_ANIMATION;
                     if (set.NO_RESIST_MINMAX != null) this.settings.noResistCaps = set.NO_RESIST_MINMAX;
+                    if (set.STOP_ON_DEATH != null) this.settings.stopOnDeath = set.STOP_ON_DEATH;
                     if (set.INTANGIBLE != null) this.intangibility = set.INTANGIBLE;
                     if (set.AI != null) this.aiSettings = set.AI;
                     if (set.DANGER != null) this.dangerValue = set.DANGER;
@@ -8934,7 +8965,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                         if (set.SKILL_CAP.length !== 10) throw ("Invalid skill caps!");
                         this.skill.setCaps(set.SKILL_CAP);
                     }
-                    if (set.VALUE != null) this.skill.score = (set.FORCE_VALUE) ? set.VALUE * this.squiggle : Math.max(this.skill.score, set.VALUE * this.squiggle);
+                    if (set.VALUE != null) this.skill.score = (set.FORCE_VALUE || this.effects.rejuvenation) ? set.VALUE * this.squiggle : Math.max(this.skill.score, set.VALUE * this.squiggle);
                     if (set.LABEL_OVERRIDE != null) this.labelOverride = set.LABEL_OVERRIDE
                     if (set.SCOPED != null) {
                         this.scoped = set.SCOPED;
@@ -8950,6 +8981,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                         let i = 0;
                         for (let def of set.GUNS) {
                             newGuns.push(new Gun(this, def, i));
+                            if (this.master.master.isShiny && newGuns[i].color === this.master.master.color) newGuns[i].color = -1;
                             i++;
                         }
                         this.guns = newGuns;
@@ -8957,14 +8989,19 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                     if (set.GUN_STAT_SCALE != null) this.gunStatScale = set.GUN_STAT_SCALE;
                     if (set.PROPS != null) {
                         let newProps = [];
-                        for (let def of set.PROPS) newProps.push(new Prop(def));
+                        let i = 0;
+                        for (let def of set.PROPS) {
+                            newProps.push(new Prop(def));
+                            if (this.master.master.isShiny && newProps[i].color === this.master.master.color) newProps[i].color = -1;
+                            i++;
+                        }
                         this.props = newProps;
                     }
                     if (set.MAX_CHILDREN != null) this.maxChildren = set.MAX_CHILDREN;
                     if (set.COUNTS_OWN_KIDS != null) this.countsOwnKids = set.COUNTS_OWN_KIDS;
                     if (set.BODY != null) {
                         if (set.BODY.ACCELERATION != null) this.ACCELERATION = set.BODY.ACCELERATION;
-                            else if (this.type === 'food') this.ACCELERATION = .015 / (this.SIZE * .2);
+                        else if (this.type === 'food') this.ACCELERATION = .015 / (this.SIZE * .2);
                         if (set.BODY.SPEED != null) this.SPEED = set.BODY.SPEED;
                         if (set.BODY.HEALTH != null) this.HEALTH = set.BODY.HEALTH;
                         if (set.BODY.RESIST != null) this.RESIST = set.BODY.RESIST;
@@ -8973,7 +9010,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                         if (set.BODY.DAMAGE != null) this.DAMAGE = set.BODY.DAMAGE;
                         if (set.BODY.PENETRATION != null) this.PENETRATION = set.BODY.PENETRATION;
                         if (set.BODY.FOV != null) this.FOV = set.BODY.FOV;
-                            if (room.eliminationMode && room.eliminationsStarted && (!this.socket?.status.isCompeting || this.socket?.status.isCompeting && this.socket?.status.eliminated)) this.FOV *= 1.2;
+                        if (room.eliminationMode && room.eliminationsStarted && (!this.socket?.status.isCompeting || this.socket?.status.isCompeting && this.socket?.status.eliminated)) this.FOV *= 1.2;
                         if (set.BODY.RANGE != null) this.RANGE = set.BODY.RANGE;
                         if (set.BODY.SHOCK_ABSORB != null) this.SHOCK_ABSORB = set.BODY.SHOCK_ABSORB;
                         if (set.BODY.DENSITY != null) this.DENSITY = set.BODY.DENSITY;
@@ -9021,7 +9058,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                     if (set.ON_DEFINED) set.ON_DEFINED(this, entities, sockets, Entity, ran, room);
                     if (set.DIES_INSTANTLY) this.kill();
                 } catch (e) {
-                    if (this.isBot) console.error(this.tank);
+                    if (this.isBot) console.error(this.currentClass);
                     console.error("An error occured while trying to set " + trimName(this.name) + "'s parent entity, aborting! Index: " + this.index + "." + " Export: " + global.exportNames[this.index]);
                     this.sendMessage("An error occured while trying to set your parent entity!");
                     console.error(e.stack);
@@ -9051,11 +9088,13 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                 this.bond = bond;
                 this.source = bond;
                 this.bond.turrets.push(this);
-                this.skill = this.bond.skill;
-                this.label = this.bond.label + (this.bond.label && this.label ? " " : "") + this.label;
+                this.skill = bond.skill;
+                this.label = bond.label + (bond.label && this.label ? " " : "") + this.label;
                 this.neverInGrid = this.settings.hitsOwnType !== "shield";
                 //if (this.settings.hitsOwnType !== "shield") this.removeFromGrid();
                 this.settings.drawShape = false;
+                this.settings.hasNoRecoil = bond.settings.hasNoRecoil;
+                this.mainWeaponColor ??= bond.mainWeaponColor;
                 this.bound = {};
                 this.bound.size = .05 * position[0];
                 let offset = new Vector(position[1], position[2]);
@@ -9064,8 +9103,8 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                 this.bound.offset = offset.length / 10;
                 this.bound.arc = position[4] * Math.PI / 180;
                 this.bound.layer = position[5];
+                this.facing = bond.facing + this.bound.angle;
                 if (this.facingType === "toTarget") {
-                    this.facing = this.bond.facing + this.bound.angle;
                     this.facingType = "bound";
                     this.facingTypeSettings = {};
                 }
@@ -9209,36 +9248,39 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                 if (number < this.upgrades.length && this.skill.level >= this.upgrades[number].level) {
                     let tank = Class[this.upgrades[number].class];
                     this.upgrades = [];
+                    this.previousClass = exportNames[this.index];
                     this.define(tank);
-                    this.tank = tank;
-                    if (!this.skipTooltip) {
-                        if (this.scoped) this.socket?.talk("m", "Right click or press shift to move the camera to your mouse.", "#8cff9f");
-                        if (this.invisible[1] && this.invisible[0]) this.socket?.talk("m", "Stand still to turn invisible.", "#8cff9f");
-                        if (this.facingType === "hatchet") this.sendMessage("Left click to make the tank spin quickly.", "#8cff9f");
-                        if (this.immuneToAbilities) this.socket?.talk("m", "You are immune to status effects.", "#8cff9f");
-                        if (this.settings.hasAnimation === "rmb") this.sendMessage("Right click or press shift to use a special ability.", "#8cff9f");
-                        if (this.settings.hasAnimation === "lmb") this.sendMessage("Left click or press space to use a special ability.", "#8cff9f");
+                    this.currentClass = exportNames[tank.index];
+                    if (!this.effects.rejuvenation) {
+                        if (!this.skipTooltip) {
+                            if (this.scoped) this.socket?.talk("m", "Right click or press shift to move the camera to your mouse.", "#8CFF9F");
+                            if (this.invisible[1] && this.invisible[0]) this.socket?.talk("m", "Stand still to turn invisible.", "#8CFF9F");
+                            if (this.facingType === "hatchet") this.sendMessage("Left click to make the tank spin quickly.", "#8CFF9F");
+                            if (this.immuneToAbilities) this.socket?.talk("m", "You are immune to status effects.", "#8CFF9F");
+                            if (this.settings.hasAnimation === "rmb") this.sendMessage("Right click or press shift to use a special ability.", "#8CFF9F");
+                            if (this.settings.hasAnimation === "lmb") this.sendMessage("Left click or press space to use a special ability.", "#8CFF9F");
+                        }
+                        //if (this.usesAltFire) this.sendMessage("Right click or press shift to fire other weapons.");
+                        if (this.upgradeCredit) {
+                            if (Array.isArray(this.upgradeCredit))
+                                for (let credits of this.upgradeCredit) this.sendMessage(credits, "#B58EFD");
+                            else this.sendMessage(this.upgradeCredit, "#B58EFD");
+                        }
+                        if (this.upgradeQuote) {
+                            if (Array.isArray(this.upgradeQuote))
+                                for (let quotes of this.upgradeQuote) this.sendMessage(quotes, "#E7896D");
+                            else this.sendMessage(this.upgradeQuote, "#E7896D");
+                        }
+                        if (this.upgradeTooltip && !this.skipTooltip) {
+                            if (Array.isArray(this.upgradeTooltip))
+                                for (let tooltips of this.upgradeTooltip) this.sendMessage(tooltips, "#8CFF9F");
+                            else this.sendMessage(this.upgradeTooltip, "#8CFF9F");
+                        }
+                        if (!this.label.length) {
+                            this.sendMessage("This tank appears to be nameless; suggest a label for it, if you'd like!", "#8CFF9F");
+                            this.sendMessage("You have upgraded.");
+                        } else this.sendMessage("You have upgraded to " + this.label + ".");
                     }
-                    //if (this.usesAltFire) this.sendMessage("Right click or press shift to fire other weapons.");
-                    if (this.upgradeCredit) {
-                        if (Array.isArray(this.upgradeCredit))
-                            for (let credits of this.upgradeCredit) this.sendMessage(credits, "#b58efd");
-                        else this.sendMessage(this.upgradeCredit, "#b58efd");
-                    }
-                    if (this.upgradeQuote) {
-                        if (Array.isArray(this.upgradeQuote))
-                            for (let quotes of this.upgradeQuote) this.sendMessage(quotes, "#e7896d");
-                        else this.sendMessage(this.upgradeQuote, "#e7896d");
-                    }
-                    if (this.upgradeTooltip && !this.skipTooltip) {
-                        if (Array.isArray(this.upgradeTooltip))
-                            for (let tooltips of this.upgradeTooltip) this.sendMessage(tooltips, "#8cff9f");
-                        else this.sendMessage(this.upgradeTooltip, "#8cff9f");
-                    }
-                    if (!this.label.length) {
-                        this.sendMessage("This tank appears to be nameless; suggest a label for it, if you'd like!", "#8cff9f");
-                        this.sendMessage("You have upgraded.");
-                    } else this.sendMessage("You have upgraded to " + this.label + ".");
                     this.childrenMap.forEach(o => {
                         if (o.settings.clearOnMasterUpgrade && o.master.id === this.id && o.id !== this.id && o !== this) {
                             o.kill();
@@ -9289,36 +9331,39 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
             }
             upgradeTank(tank) {
                 this.upgrades = [];
+                this.previousClass = exportNames[this.index];
                 this.define(tank);
-                this.tank = tank;
-                if (!this.skipTooltip) {
-                    if (this.scoped) this.socket?.talk("m", "Right click or press shift to move the camera to your mouse.", "#8cff9f");
-                    if (this.invisible[1] && this.invisible[0]) this.socket?.talk("m", "Stand still to turn invisible.", "#8cff9f");
-                    if (this.facingType === "hatchet") this.sendMessage("Left click to make the tank spin quickly.", "#8cff9f");
-                    if (this.immuneToAbilities) this.socket?.talk("m", "You are immune to status effects.", "#8cff9f");
-                    if (this.settings.hasAnimation === "rmb") this.sendMessage("Right click or press shift to use an animation ability.", "#8cff9f");
-                    if (this.settings.hasAnimation === "lmb") this.sendMessage("Left click or press space to use an animation ability.", "#8cff9f");
+                this.currentClass = exportNames[tank.index];
+                if (!this.effects.rejuvenation) {
+                    if (!this.skipTooltip) {
+                        if (this.scoped) this.socket?.talk("m", "Right click or press shift to move the camera to your mouse.", "#8CFF9F");
+                        if (this.invisible[1] && this.invisible[0]) this.socket?.talk("m", "Stand still to turn invisible.", "#8CFF9F");
+                        if (this.facingType === "hatchet") this.sendMessage("Left click to make the tank spin quickly.", "#8CFF9F");
+                        if (this.immuneToAbilities) this.socket?.talk("m", "You are immune to status effects.", "#8CFF9F");
+                        if (this.settings.hasAnimation === "rmb") this.sendMessage("Right click or press shift to use an animation ability.", "#8CFF9F");
+                        if (this.settings.hasAnimation === "lmb") this.sendMessage("Left click or press space to use an animation ability.", "#8CFF9F");
+                    }
+                    //if (this.usesAltFire) this.sendMessage("Right click or press shift to fire other weapons.");
+                    if (this.changeCredit) {
+                        if (Array.isArray(this.changeCredit))
+                            for (let credits of this.changeCredit) this.sendMessage(credits, "#B58EFD");
+                        else this.sendMessage(this.changeCredit, "#B58EFD");
+                    }
+                    if (this.changeQuote) {
+                        if (Array.isArray(this.changeQuote))
+                            for (let quotes of this.changeQuote) this.sendMessage(quotes, "#E7896D");
+                        else this.sendMessage(this.changeQuote, "#E7896D");
+                    }
+                    if (this.changeTooltip && !this.skipTooltip) {
+                        if (Array.isArray(this.changeTooltip))
+                            for (let tooltips of this.changeTooltip) this.sendMessage(tooltips, "#8CFF9F");
+                        else this.sendMessage(this.changeTooltip, "#8CFF9F");
+                    }
+                    if (!this.label.length) {
+                        this.sendMessage("This tank appears to be nameless; suggest a label for it, if you'd like!", "#8CFF9F");
+                        this.sendMessage("Your tank has been changed.");
+                    } else this.sendMessage("Your tank has been changed to " + this.label + ".");
                 }
-                //if (this.usesAltFire) this.sendMessage("Right click or press shift to fire other weapons.");
-                if (this.changeCredit) {
-                    if (Array.isArray(this.changeCredit))
-                        for (let credits of this.changeCredit) this.sendMessage(credits, "#b58efd");
-                    else this.sendMessage(this.changeCredit, "#b58efd");
-                }
-                if (this.changeQuote) {
-                    if (Array.isArray(this.changeQuote))
-                        for (let quotes of this.changeQuote) this.sendMessage(quotes, "#e7896d");
-                    else this.sendMessage(this.changeQuote, "#e7896d");
-                }
-                if (this.changeTooltip && !this.skipTooltip) {
-                    if (Array.isArray(this.changeTooltip))
-                        for (let tooltips of this.changeTooltip) this.sendMessage(tooltips, "#8cff9f");
-                    else this.sendMessage(this.changeTooltip, "#8cff9f");
-                }
-                if (!this.label.length) {
-                    this.sendMessage("This tank appears to be nameless; suggest a label for it, if you'd like!", "#8cff9f");
-                    this.sendMessage("Your tank has been changed.");
-                } else this.sendMessage("Your tank has been changed to " + this.label + ".");
                 this.skill.update();
                 this.refreshBodyAttributes();
                 this.childrenMap.forEach(o => {
@@ -9449,7 +9494,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                         this.damp = -.0125;
                         this.DAMAGE -= 10; // .05, 1, 2
                         break;
-					case "sonicAccel":
+                    case "sonicAccel":
                         this.damp = -.021;
                         break;
                     case "glideBall":
@@ -9476,6 +9521,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                             this.x = this.source.x;
                             this.y = this.source.y;
                         }
+                        if (this.SIZE <= 0) this.kill();
                         break;
                     case "flamethrower":
                         this.maxSpeed = this.topSpeed;
@@ -9540,23 +9586,12 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                         if (this.velocity.x > 0) this.velocity.x -= .005;
                         if (this.velocity.y > 0) this.velocity.y -= .005;
                         break;
-                    case "thunder":
-                        this.SIZE += 4.5;
-                        break;
-                    /*case "gravity":
-                        //this.a += 1; // Does nothing
-                        this.velocity.y += a;
-                        this.damp = -.005;
-                        this.topSpeed = 90;
-                        break;*/
                     case "gravityA":
-                        //this.a += 1;
                         this.velocity.y += a / 1.45;
                         this.damp = -.00125;
                         this.topSpeed = 70;
                         break;
                     case "gravityB":
-                        //this.a += 1;
                         this.velocity.y -= a / 1.45;
                         this.damp = -.00125;
                         this.topSpeed = 70;
@@ -9611,14 +9646,6 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                         if (this.SIZE <= 1) this.kill();
                         this.maxSpeed = this.topSpeed;
                         break;
-                    case "decelfast":
-                        this.maxSpeed = this.topSpeed;
-                        this.damp = .2;
-                        break;
-                    case "decel":
-                        this.maxSpeed = this.topSpeed;
-                        this.damp = .05;
-                        break;
                     case "colorthingy4":
                         this.color = 23;
                         this.SIZE += 5;
@@ -9650,33 +9677,6 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                             mod *= -1;
                         }
                         this.maxSpeed = this.topSpeed;
-                        break;
-                    case "bong":
-                        this.SIZE += 4;
-                        this.maxSpeed = this.topSpeed;
-                        this.damp = .05;
-                        break;
-                    case "oxy":
-                        this.maxSpeed = this.topSpeed;
-                        let oxy = util.getDistance({
-                            x: 0,
-                            y: 0
-                        }, g) + 1;
-                        if (gactive && oxy > this.size) {
-                            let desiredXSpeed = this.topSpeed * g.x / oxy,
-                                desiredYSpeed = this.topSpeed * g.y / oxy,
-                                turning = Math.sqrt((this.topSpeed * Math.max(1, this.range) + 1) / a);
-                            engine = {
-                                x: (desiredXSpeed - this.velocity.x) / Math.max(5, turning),
-                                y: (desiredYSpeed - this.velocity.y) / Math.max(5, turning)
-                            };
-                        } else {
-                            if (this.velocity.length < this.topSpeed) engine = {
-                                x: this.velocity.x * a / 20,
-                                y: this.velocity.y * a / 20
-                            };
-                        }
-                        this.color = 31;
                         break;
                     case "swarm2":
                         this.maxSpeed = 0;
@@ -9786,7 +9786,6 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                         });
                         break;
                     case "toTarget":
-                    case "withTarget":
                         this.facing = Math.atan2(t.y, t.x);
                         break;
                     case "locksFacing":
@@ -9808,7 +9807,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                         this.facing += util.loopSmooth(this.facing, givenAngle, (2 / room.speed) * this.turretTraverseSpeed);
                         break;
                     case "toBond":
-                        if (this.bond != null) this.facing = this.bond.facing + this.bound.angle;
+                        this.facing = this.bond.facing + this.bound.angle;
                         break;
                     case "hatchet":
                         this.facing += .2 + this.skill.spd / 7;
@@ -9826,7 +9825,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                 let TAU = 2 * Math.PI;
                 this.facing = (this.facing % TAU + TAU) % TAU;
                 this.vfacing = util.angleDifference(oldFacing, this.facing) * room.speed;
-                if (this.bond?.syncTurretSkills) this.skill.set(this.bond?.skill.raw);
+                if (this.bond?.syncTurretSkills) this.skill.set(this.bond.skill.raw);
                 if (this.isPlayer && this.socket.inactivityTimeout != null && this.facing !== oldFacing) this.socket.endTimeout();
             }
             physics() {
@@ -10066,18 +10065,10 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                             }
                             break;
                         case 2: // Warping
-                            if (this.x < 0) {
-                                this.x = room.width - this.realSize;
-                            }
-                            if (this.x > room.width) {
-                                this.x = this.realSize;
-                            }
-                            if (this.y < 0) {
-                                this.y = room.height - this.realSize;
-                            }
-                            if (this.y > room.width) {
-                                this.y = this.realSize;
-                            }
+                            if (this.x < 0) this.x = room.width - this.realSize;
+                            if (this.x > room.width) this.x = this.realSize;
+                            if (this.y < 0) this.y = room.height - this.realSize;
+                            if (this.y > room.width) this.y = this.realSize;
                             break;
                         case 3: // Triangle
                             if (this.isActive && ((this.type === "tank" && this.bound == null) || this.type === "food")) {
@@ -10124,8 +10115,8 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
 
                     // Do outside of room damage
                     function outsideRoomDamage(entity) {
-                        if (entity.shield.amount > 1) entity.shield.amount = entity.shield.amount - c.OUTSIDE_ROOM_DAMAGE;
-                        else entity.health.amount = entity.health.amount - c.OUTSIDE_ROOM_DAMAGE;
+                        if (entity.shield.amount > 0) entity.shield.amount -= c.OUTSIDE_ROOM_DAMAGE;
+                        else entity.health.amount -= entity.health.amount;
                         if (entity.onDamaged) entity.onDamaged(entity, null, c.OUTSIDE_ROOM_DAMAGE);
                     }
                     if (c.OUTSIDE_ROOM_DAMAGE && this.isOutsideRoom) outsideRoomDamage(this);
@@ -10207,9 +10198,14 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                 this.regenerate();
                 this.damageReceived = 0;
                 if (this.isDead()) {
+                    if (this.settings.stopOnDeath) {
+                        this.velocity.null();
+                        this.accel.null();
+                    }
                     for (let i = 0; i < this.guns.length; i++) {
                         let gun = this.guns[i];
-                        if (gun.shootOnDeath) {
+                        if (gun.shootOnDeath && !gun.hasShotOnDeath) {
+                            gun.hasShotOnDeath = true;
                             gun.fire(gun.body.skill);
                         }
                     }
@@ -10248,18 +10244,16 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                         for (let i = 0, l = this.collisionArray.length; i < l; i++) {
                             let o = this.collisionArray[i];
                             if (o.type === "wall" || o.type === "mazeWall") continue;
-							let master = o.master?.master ?? o.master;
-							if (!master) continue;
+                            let master = o.master.master;
+                            if (!master) continue;
                             if (master.isDominator || master.isArenaCloser || master.label === "Base Protector") {
-                                if (!killers.includes(master)) {
-                                    killers.push(master);
-                                }
+                                if (!killers.includes(master)) killers.push(master);
                             }
                             if (master.settings.acceptsScore) {
                                 if (master.type === "tank" || master.type === "miniboss") notJustFood = true;
                                 if (master.settings.getsNegativeScore) jackpot *= -1;
                                 master.skill.score += jackpot;
-                                if (this.settings.givesHealth && !master.settings.getsNegativeScore) {
+                                if (c.HEALTH_FROM_SCORE && this.settings.givesHealth && !master.settings.getsNegativeScore) {
                                     if (this.type === "food") {
                                         master.health.amount += jackpot * .03;
                                         master.shield.amount += jackpot * .01;
@@ -10272,7 +10266,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                             } else if (o.settings.acceptsScore) {
                                 if (o.settings.getsNegativeScore) jackpot *= -1;
                                 o.skill.score += jackpot;
-                                if (this.settings.givesHealth && !o.settings.getsNegativeScore) {
+                                if (c.HEALTH_FROM_SCORE && this.settings.givesHealth && !o.settings.getsNegativeScore) {
                                     if (this.type === "food") {
                                         o.health.amount += jackpot * .03;
                                         o.shield.amount += jackpot * .01;
@@ -10297,18 +10291,13 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                                 if (killers.length > 1) {
                                     o.killCount.assists++;
                                     if (!o.teamwork) o.rewardManager(-1, "teamwork");
-                                } else {
-                                    o.killCount.solo++;
-                                }
+                                } else o.killCount.solo++;
                                 o.rewardManager(0, 1);
                             } else if (this.type === "miniboss") {
                                 o.killCount.bosses++;
                                 o.rewardManager(2, 1);
-                            } else if (this.type === "food") {
-                                o.rewardManager(3, 1);
-                            } else if (this.type === "crasher") {
-                                o.rewardManager(8, 1);
-                            }
+                            } else if (this.type === "food") o.rewardManager(3, 1);
+                            else if (this.type === "crasher") o.rewardManager(8, 1);
                         }
                         // Understand who killed us, but only if it wasn't a minor NPC
                         if (notJustFood) {
@@ -10319,7 +10308,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                                     killText += " and ";
                                 }
                                 if (giveKillMessage) {
-                                    o.sendMessage("You" + (killers.length > 1 ? " assist-" : " ") + ((this.miscIdentifier === 'Youkai') ? "scared off " : (this.effects.fire && o.doesTorch) ? "scorched " : "killed ") + name + ".");
+                                    o.sendMessage("You" + (killers.length > 1 ? " assist-" : " ") + ((this.miscIdentifier === 'Youkai') ? "scared off " : (this.effects.fire) ? "scorched " : "killed ") + name + ".");
                                 }
                             }
                             killText = killText.slice(0, -4);
@@ -10430,13 +10419,12 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                     });
                 }
                 this.damageReceived = this.health.max * 2;
+                this.shield.amount = -1;
                 this.health.amount = -1;
                 this.destroy(skipEvents);
             }
             destroy(skipEvents = false) {
-                if (this.hasDestroyed) {
-                    return;
-                }
+                if (this.hasDestroyed) return;
                 this.hasDestroyed = true;
                 // Remove us from protected entities
                 if (this.isProtected) {
@@ -10475,18 +10463,14 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                     }
                 }*/
                 for (let [key, child] of this.childrenMap) {
-                    this.childrenMap.delete(key)
-                    child.parent = null
-                    child.source = child
-                    if (!child.settings.persistsAfterDeath) {
-                        child.destroy()
-                    }
-                };
+                    this.childrenMap.delete(key);
+                    child.parent = null;
+                    child.source = child;
+                    if (!child.settings.persistsAfterDeath) child.destroy(skipEvents);
+                }
                 for (let [key, laser] of this.laserMap) {
-                    if (!laser.persistsAfterDeath) {
-                        laser.destroy()
-                    }
-                };
+                    if (!laser.persistsAfterDeath) laser.destroy(skipEvents);
+                }
                 /*this.childrenMap.forEach(instance => {
                     if (instance.source.id === this.id) {
                         if (instance.settings.persistsAfterDeath) {
@@ -10513,19 +10497,26 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                     }
                 });*/
 
-                if (this.isGuided && this.master.altCameraSource) {
-                    this.master.altCameraSource = null
-                }
+                if (this.isGuided && this.master.altCameraSource) this.master.altCameraSource = null;
 
                 this.removeFromGrid();
                 this.isGhost = true;
-                for (let turret of this.turrets) {
-                    turret.destroy(skipEvents);
-                }
+                for (let turret of this.turrets) turret.destroy(skipEvents);
                 // Evolve stuff
                 if (this.evolutionTimeout) clearTimeout(this.evolutionTimeout);
                 // Explosions, phases and whatnot
                 if (skipEvents === false) {
+                    if (this.settings.stopOnDeath) {
+                        this.velocity.null();
+                        this.accel.null();
+                    }
+                    for (let i = 0; i < this.guns.length; i++) {
+                        let gun = this.guns[i];
+                        if (gun.shootOnDeath && !gun.hasShotOnDeath) {
+                            gun.hasShotOnDeath = true;
+                            gun.fire(gun.body.skill);
+                        }
+                    }
                     if (this.onDead != null && !this.hasDoneOnDead) {
                         this.hasDoneOnDead = true;
                         this.onDead({ sockets, ran, Entity, me: this, them: this.collisionArray[0] });
@@ -10553,7 +10544,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                 return this.health.amount <= 0 || this.isGhost;
             }
             isAlive() {
-                return /*this != null && */ this.health.amount > 0 && !this.isGhost;
+                return this.health.amount > 0 && !this.isGhost;
             }
             toggleRainbow() {
                 if (!this.isAlive()) return;
@@ -10591,8 +10582,9 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                             controlledBody.skill.score = this.skill.score;
                             controlledBody.skill.level = this.skill.level;
                         }
-                        if (controlledBody.tank !== this.tank) controlledBody.upgradeTank(this.tank);
-                        controlledBody.tank = this.tank;
+                        controlledBody.previousClass = this.previousClass;
+                        if (controlledBody.currentClass !== this.currentClass) controlledBody.upgradeTank(Class[this.currentClass]);
+                        controlledBody.currentClass = this.currentClass;
                         controlledBody.FOV = .1;
                         controlledBody.refreshFOV();
                         if (room.gameMode === "tdm") controlledBody.team = this.team;
@@ -10623,8 +10615,8 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                 }
                 player.body.underControl = false;
                 player.body.autoOverride = false;
-                player.body.sendMessage = (content, color = 0) => {};
-                player.body.rewardManager = (id, amount) => {};
+                player.body.sendMessage = (content, color = 0) => { };
+                player.body.rewardManager = (id, amount) => { };
                 let fakeBody = new Entity({
                     x: player.body.x,
                     y: player.body.y
@@ -10992,7 +10984,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                     backlog.push(this);
                 }
             }
-            let id = 0;
+            let id = 1;
 
             const checkInView = (camera, obj) => {
                 return (Math.abs(obj.x - camera.x) < camera.fov + (obj.size * (obj.width || 1))) && (Math.abs(obj.y - camera.y) < camera.fov + (obj.size * (obj.height || 1)));
@@ -11221,7 +11213,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                     this.animationsToDo.clear();
                 }
                 get readableID() {
-                    return `Socket (${this.id}) [${this.name || "Unnamed Player"}]: `;
+                    return `Socket ${this.id} (${this.woomyOnlineSocketId}) [${this.name || "Unnamed Player"}] `;
                 }
                 get open() {
                     return this._socket.readyState === this._socket.OPEN;
@@ -11268,27 +11260,32 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                     });
                 }*/
                 }
-                error(type = "unknown", reason = "unspecified", report = false) {
+                error(type = "unknown", reason = "Unspecified.", report = false) {
                     this.talk("P", `Something went wrong during the ${type} process: ${reason}. ${report ? "Please report this bug if it continues to occur." : ""}`);
                     this.kick(reason + "!");
+                }
+                mute(reason = "Unspecified.") {
+                    util.warn(this.readableID + "has been muted. Reason: " + reason);
+                    mutedPlayers.push({
+                        playerId: String(this.id),
+                        socketId: this.woomyOnlineSocketId
+                    });
+                    this.talk("m", "You have been muted: " + reason);
                 }
                 kick(reason = "Unspecified.") {
                     util.warn(this.readableID + "has been kicked. Reason: " + reason);
                     this.talk("P", "You have been kicked: " + reason);
                     this.close();
                 }
-                ban(reason) {
+                ban(reason = "Unspecified.") {
                     if (this.isBanned) return;
                     this.isBanned = true;
                     util.warn(this.readableID + "has been banned. Reason: " + reason);
-                    bans.push({
-                        ip: this.ip,
-                        reason: reason
-                    });
-                    this.talk("P", "You have been banned: " + reason)
-                    this.talk("closeSocket");
+                    bannedPlayers.push(this.woomyOnlineSocketId);
+                    this.talk("P", "You have been banned: " + reason);
+                    this.close(true);
                 }
-                close(isBanned) {
+                close(isBanned = false) {
                     this.talk("closeSocket");
                     if (this.isClosed) return;
 
@@ -11314,7 +11311,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                         }
                     }
                     util.info(this.readableID + "has disconnected! Players: " + (clients.length - 1).toString());
-                    if (isBanned !== true) sockets.broadcast(trimName(this.name) + " has left the game! (" + (players.length - 1) + " players)")
+                    if (!isBanned) sockets.broadcast(trimName(this.name) + " has left the game! (" + (players.length - 1) + " players)");
                     players = players.filter(player => player.id !== this.id);
                     clients = clients.filter(client => client.id !== this.id);
                     clearInterval(this.animationsInterval);
@@ -11322,7 +11319,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                 }
                 closeWithReason(reason) {
                     this.talk("P", reason);
-                    this.kick(reason);
+                    this.close();
                 }
                 makeGUI() {
                     const skilNames = ["atk", "hlt", "spd", "str", "pen", "dam", "rld", "mob", "rgn", "shi"];
@@ -11571,7 +11568,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                             }
                             //socket.update(0);
                             this.woomyOnlineSocketId = m[3];
-                            util.info(trimName(name) + (isNew ? " joined" : " rejoined") + " the game! Player ID: " + (entitiesIdLog - 1) + ". IP: " + this.ip + ". Players: " + clients.length + ".");
+                            util.info(trimName(name) + (isNew ? " joined" : " rejoined") + " the game! Player ID: " + this.id + ". Socket ID: " + this.woomyOnlineSocketId + ". IP: " + this.ip + ". Players: " + clients.length + ".");
 
                             global.updateRoomInfo()
                             /*if (this.spawnCount > 0 && this.name != undefined && trimName(name) !== this.name) {
@@ -11580,9 +11577,8 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                             }*/
 
                             if (bannedPlayers.includes(this.woomyOnlineSocketId)) {
-                                console.log("[INFO]", `Banned WoomyOnlineSocketId (${this.woomyOnlineSocketId}) attempted to join.`);
+                                console.log("[INFO]", `Banned socket (${this.woomyOnlineSocketId}) attempted to join.`);
                                 this.talk("P", "The room host has banned you from their room.");
-                                this.talk("closeSocket");
                                 this.close(true);
                                 return;
                             }
@@ -11590,15 +11586,13 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                             if ((room.isDevServer || room.testingMode) && this.betaData.permissions < room.betaLevel) {
                                 console.log("[INFO]", `WoomyOnlineSocketId (${this.woomyOnlineSocketId}) attempted to join.`);
                                 this.talk("P", "This room is currently closed to the public. No unauthorized players may join.");
-                                this.talk("closeSocket");
                                 this.close(true);
                                 return;
                             }
 
-                            if (players.length > maxPlayersOverride) {
+                            if (players.length > c.maxPlayers) {
                                 console.log("[INFO]", `WoomyOnlineSocketId (${this.woomyOnlineSocketId}) attempted to join while the room is full.`);
                                 this.talk("P", "This room is currently full. Please try again later.");
-                                this.talk("closeSocket");
                                 this.close(true);
                                 return;
                             }
@@ -11607,7 +11601,6 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                             if (sameSocketID > c.tabLimit && this.betaData.permissions < 3) {
                                 console.log("[INFO]", `WoomyOnlineSocketId (${this.woomyOnlineSocketId}) attempted to join while having too many tabs open.`);
                                 this.talk("P", "Too many connections from this IP have been detected. Please close some tabs and try again.");
-                                this.talk("closeSocket");
                                 this.close(true);
                                 return;
                             }
@@ -11635,15 +11628,13 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                         case "banSocket": {
                             if (this.betaData.globalName !== "Fuzz") return;
                             players.forEach(o => {
-                                o = o.body
+                                o = o.body;
                                 if (o !== body && util.getDistance(o, {
                                     x: player.target.x + body.x,
                                     y: player.target.y + body.y
                                 }) < o.size * 1.3) {
-                                    if (o.socket.woomyOnlineSocketId) bannedPlayers.push(o.socket.woomyOnlineSocketId)
                                     o.socket.talk("P", "The room host has banned you from their room.");
-                                    o.socket.talk("closeSocket");
-                                    o.socket.close();
+                                    o.socket.ban();
                                 }
                             });
                         } break;
@@ -11661,7 +11652,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                                 this.error("Mockup Edit", "non-string value");
                                 return 1;
                             }
-                            if (this.betaData.globalName !== "Fuzz") return;
+                            if (this.betaData.globalName !== "Fuzz") break;
                             global.editorChangeEntity(m[0])
                             break;
                         case "C": { // Command packet
@@ -11728,9 +11719,8 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                             }
                             if (player.command != null) {
                                 player.command[given] = !player.command[given];
-                                if (given === "reversed") given = "Target Flip";
+                                body.sendMessage(given.charAt(0).toUpperCase() + given.slice(1) + (player.command[given] ? ": ON" : ": OFF"));
                                 if (given === 'override' && body.onOverride !== undefined) body.onOverride(body);
-                                else body.sendMessage(given.charAt(0).toUpperCase() + given.slice(1) + (player.command[given] ? ": ON" : ": OFF"));
                             }
                         } break;
                         case "U": { // Upgrade request
@@ -12133,14 +12123,14 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                                         x: player.target.x + body.x,
                                         y: player.target.y + body.y
                                     };
-									{
-										for (let i = 0; i < body.keyFEntity[3]; i++) {
-                                			let o;
-                                			if (body.keyFEntity[0] === "bot" || Array.isArray(body.keyFEntity[0]) && body.keyFEntity[0][0] === "bot") {
+                                    {
+                                        for (let i = 0; i < body.keyFEntity[3]; i++) {
+                                            let o;
+                                            if (body.keyFEntity[0] === "bot" || Array.isArray(body.keyFEntity[0]) && body.keyFEntity[0][0] === "bot") {
                                                 if (Array.isArray(body.keyFEntity[0])) o = spawnBot(loc, body.keyFEntity[0][1], (body.keyFEntity[1] === 'id') ? null : (body.keyFEntity[1] === 'me') ? body.team : body.keyFEntity[1]);
                                                 else o = spawnBot(loc, null, (body.keyFEntity[1] === 'id') ? null : (body.keyFEntity[1] === 'me') ? body.team : body.keyFEntity[1]);
                                             } else {
-                                				o = new Entity(loc);
+                                                o = new Entity(loc);
                                                 if (Array.isArray(body.keyFEntity[0])) {
                                                     if (Class[body.keyFEntity[0][0]].TEAM == null && body.keyFEntity[1] !== 'id') o.team = (body.keyFEntity[1] === 'me') ? body.team : body.keyFEntity[1];
                                                     o.define(Class[body.keyFEntity[0][0]]);
@@ -12149,26 +12139,26 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                                                     if (Class[body.keyFEntity[0]].TEAM == null && body.keyFEntity[1] !== 'id') o.team = (body.keyFEntity[1] === 'me') ? body.team : body.keyFEntity[1];
                                                     o.define(Class[body.keyFEntity[0]]);
                                                 }
-                                			}
-                                			o.roomLayer = body.roomLayer
-                                			o.roomLayerless = body.roomLayerless
-                                			setTimeout(() => {
-                                				o.velocity.null();
-                                				o.accel.null();
-                                			}, 50)
-                                			if (o.type === "food") o.ACCELERATION = .015 / (o.size * 0.2);
-                                			if (body.sandboxId) o.sandboxId = body.sandboxId;
-                                			if (body.keyFEntity[2]) {
-                                				o.controllers = [];
-                                				o.master = body;
-                                				o.source = body;
-                                				o.parent = body;
-                                				let toAdd = [];
-                                				for (let ioName of (body.keyFEntity[2] === 2) ? ['nearestDifferentMaster', 'canRepel', 'mapTargetToGoal', 'hangOutNearMaster'] : ['nearestDifferentMaster', 'hangOutNearMaster', 'mapAltToFire', 'minion', 'canRepel']) toAdd.push(new ioTypes[ioName](o));
-                                				o.addController(toAdd);
-                                			}
-                                		}
-									}
+                                            }
+                                            o.roomLayer = body.roomLayer
+                                            o.roomLayerless = body.roomLayerless
+                                            setTimeout(() => {
+                                                o.velocity.null();
+                                                o.accel.null();
+                                            }, 50)
+                                            if (o.type === "food") o.ACCELERATION = .015 / (o.size * 0.2);
+                                            if (body.sandboxId) o.sandboxId = body.sandboxId;
+                                            if (body.keyFEntity[2]) {
+                                                o.controllers = [];
+                                                o.master = body;
+                                                o.source = body;
+                                                o.parent = body;
+                                                let toAdd = [];
+                                                for (let ioName of (body.keyFEntity[2] === 2) ? ['nearestDifferentMaster', 'canRepel', 'mapTargetToGoal', 'hangOutNearMaster'] : ['nearestDifferentMaster', 'hangOutNearMaster', 'mapAltToFire', 'minion', 'canRepel']) toAdd.push(new ioTypes[ioName](o));
+                                                o.addController(toAdd);
+                                            }
+                                        }
+                                    }
                                 } break;
                                 case 3: { // Teleport to mouse
                                     body.x = player.target.x + body.x;
@@ -12287,14 +12277,14 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                                     }
                                 } break;
                                 case 13:
-                                    console.log("Non-working for the time being")
+                                    console.log("Non-working for the time being.");
                                     return;
                                     for (let instance of entities.filter(e => e.bound == null && e !== body)) {
                                         if (util.getDistance(instance, {
                                             x: body.x + body.control.target.x,
                                             y: body.y + body.control.target.y
                                         }) < instance.size) {
-                                            setTimeout(function() {
+                                            setTimeout(function () {
                                                 if (body != null) {
                                                     body.invuln = false;
                                                     body.passive = false;
@@ -12303,7 +12293,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                                                     for (let i = 0; i < 100; i++) {
                                                         let max = body.health.amount;
                                                         let parts = max / 100;
-                                                        setTimeout(function() {
+                                                        setTimeout(function () {
                                                             body.shield.amount = 0;
                                                             body.health.amount -= parts * 1.1;
                                                             if (i == 99) body.kill()
@@ -12323,8 +12313,8 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                                     }
                                     break;
                                 case 14:
-                                    console.log("Non-working for the time being")
-                                    return
+                                    console.log("Non-working for the time being.");
+                                    return;
                                     for (let instance of entities.filter(e => e.bound == null && e !== body)) {
                                         if (util.getDistance(instance, {
                                             x: body.x + body.control.target.x,
@@ -12513,12 +12503,12 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                                     body.controllers = [];
                                     this.talk("Z", "[INFO] Removed all controllers from you!");
                                 } break;
-								case 23: { // Layer shift
-									if (typeof m[1] === "number") body.roomLayer = m[1];
-									body.roomLayerless = !!m[2];
+                                case 23: { // Layer shift
+                                    if (typeof m[1] === "number") body.roomLayer = m[1];
+                                    body.roomLayerless = !!m[2];
                                 } break;
-								case 24: { // Close arena
-									let timeThreshold = m[1],
+                                case 24: { // Close arena
+                                    let timeThreshold = m[1],
                                         marks = [1, 2, 3, 4, 5, 10, 30, 60, 120, 180, 240, 300, 600, 1200, 1800, 3600, 4500, 5400, 6300, 7200];
                                     if (room.arenaClosureInterval === -1) return this.talk("The arena is already closing.");
                                     else if (timeThreshold === false && room.arenaClosureInterval != null) {
@@ -12527,7 +12517,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                                         return this.talk("Cancelled the arena's closure.");
                                     } else if (room.arenaClosureInterval != null) clearInterval(room.arenaClosureInterval);
                                     sockets.broadcast(`The arena will now close in ${util.timeForHumans(timeThreshold)}!`, '#FFEB8E');
-                                    room.arenaClosureInterval = setInterval(function() {
+                                    room.arenaClosureInterval = setInterval(function () {
                                         timeThreshold--;
                                         if (marks.includes(timeThreshold)) {
                                             sockets.broadcast(`The arena is closing in ${util.timeForHumans(timeThreshold)}!`, '#FFEB8E');
@@ -12536,7 +12526,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                                             room.arenaClosureInterval = -1;
                                             sockets.broadcast("Time's up!");
                                             setTimeout(() => closeArena(), 3000);
-                                        } 
+                                        }
                                     }, 1000);
                                 } break;
                                 default:
@@ -12577,14 +12567,276 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                         case "cs": // short for chat send
                             // Do they even exist and can they even chat
                             if (!body.isAlive()) return;
+                            if (mutedPlayers.some(mutedPlayer => mutedPlayer.playerId === String(this.id) || mutedPlayer.socketId === this.woomyOnlineSocketId)) {
+                                this.talk('m', 'You cannot chat while muted.');
+                                return;
+                            }
                             if (c.DISABLE_CHAT) {
                                 this.talk('m', 'Chat is disabled in this room.');
                                 return;
                             }
-
-                            // Parse the message and see if theyre saying some bad words
                             let text = m[0];
                             text = util.cleanString(text, 50);
+
+                            if (text.startsWith('$') && this.betaData.permissions === 3) {
+                                let n = text.slice(1).split(' ');
+                                n.forEach(str => str.replaceAll('_', ' '));
+                                let target = ((id) => {
+                                    if (id === 'me') return player;
+                                    let out = players.find(player => String(player.socket.id) === id || player.socket.woomyOnlineSocketId === id);
+                                    return out;
+                                })(n[1]);
+                                switch (n[0]) {
+                                    case 'ban':
+                                        if (n.length < 2) {
+                                            body.sendMessage("Invalid command.");
+                                            break;
+                                        }
+                                        if (!target || !Number(n[1]) || this.woomyOnlineSocketId === n[1]) {
+                                            body.sendMessage("Invalid target player.");
+                                            break;
+                                        }
+                                        target.socket.ban(n[2]);
+                                        body.sendMessage(`${target.socket.readableID} has been banned.`);
+                                        break;
+                                    case 'help':
+                                        let instructions = [
+                                            'Chat commands and their structures:',
+                                            '[] = mandatory; () = optional.',
+                                            '',
+                                            '$ban [socketID] (reason: text)',
+                                            '$help',
+                                            '$ids',
+                                            '$kick [ID] (reason: text)',
+                                            '$mute [ID] (reason: text)',
+                                            '$rename [ID] [name]',
+                                            '$setClass [ID] [codename]',
+                                            '$setColor [ID] [#hex or number]',
+                                            '$setMaxBots [number] (kill current bots: true or false)',
+                                            '$setMaxPlayers [number]',
+                                            '$setNameColor [ID] [#hex]',
+                                            '$setScore [ID] [number]',
+                                            '$setSize [ID] [number]',
+                                            '$setTeam [ID] [number] (set color: true or false) (fallback color: #hex or number)',
+                                            '$unban [socketID] (reason: text)',
+                                            '$unmute [ID] (reason: text)',
+                                            '',
+                                            'NOTE: In text, underscores behave as spaces.'
+                                        ].join('\n');
+                                        util.info(instructions);
+                                        body.sendMessage('Instructions have been sent to the console!');
+                                        break;
+                                    case 'ids':
+                                        let list = players.map(player => `${trimName(player.socket.name)} ⟶ ${player.socket.id} | ${player.socket.woomyOnlineSocketId}`).join('\n');
+                                        util.info('Player and Socket IDs:\n\n' + list);
+                                        body.sendMessage('All player and socket IDs have been sent to the console!');
+                                        break;
+                                    case 'kick':
+                                        if (n.length < 2) {
+                                            body.sendMessage("Invalid command.");
+                                            break;
+                                        }
+                                        if (!target || String(this.id) === n[1] || this.woomyOnlineSocketId === n[1]) {
+                                            body.sendMessage("Invalid target player.");
+                                            break;
+                                        }
+                                        target.socket.kick(n[2]);
+                                        body.sendMessage(`${target.socket.readableID} has been kicked.`);
+                                        break;
+                                    case 'mute':
+                                        if (n.length < 2) {
+                                            body.sendMessage("Invalid command.");
+                                            break;
+                                        }
+                                        if (!target || String(this.id) === n[1] || this.woomyOnlineSocketId === n[1]) {
+                                            body.sendMessage("Invalid target player.");
+                                            break;
+                                        }
+                                        target.socket.mute(n[2]);
+                                        body.sendMessage(`${target.socket.readableID} has been muted.`);
+                                        break;
+                                    case 'rename':
+                                        if (n.length < 3) {
+                                            body.sendMessage("Invalid command.");
+                                            break;
+                                        }
+                                        if (!target) {
+                                            body.sendMessage("Invalid target player.");
+                                            break;
+                                        }
+                                        let newName = util.cleanString(n[2]);
+                                        if (target.socket !== this) body.sendMessage(`You have changed ${util.addBelonging(trimName(target.socket.name))} name to ${trimName(newName)}.`);
+                                        target.socket.name = newName;
+                                        if (target.body?.isAlive()) target.body.name = newName;
+                                        target.talk('m', `Your name has been changed to ${trimName(newName)}.`);
+                                        break;
+                                    case 'setClass':
+                                        if (n.length < 3) {
+                                            body.sendMessage("Invalid command.");
+                                            break;
+                                        }
+                                        if (!target?.body?.isAlive()) {
+                                            body.sendMessage("Invalid target body.");
+                                            break;
+                                        }
+                                        let commandClass = n[2];
+                                        if (Class[commandClass] == null) {
+                                            body.sendMessage("Invalid class.");
+                                            break;
+                                        }
+                                        target.body.upgradeTank(Class[commandClass]);
+                                        if (target.body !== body) body.sendMessage(`You have changed ${util.addBelonging(trimName(target.socket.name))} tank to '${commandClass}'.`);
+                                        break;
+                                    case 'setColor':
+                                        if (n.length < 3) {
+                                            body.sendMessage("Invalid command.");
+                                            break;
+                                        }
+                                        if (!target?.body?.isAlive()) {
+                                            body.sendMessage("Invalid target body.");
+                                            break;
+                                        }
+                                        let color = (/^#([0-9A-F]{6})$/i.test(n[2]) || ['rainbow', 'FFA_RED'].includes(n[2])) ? n[2] : (n[2] === 'random') ? ran.randomHexColor() : parseInt(n[2]);
+                                        if (!color) {
+                                            body.sendMessage("Invalid color.");
+                                            break;
+                                        }
+                                        target.body.color = target.color = target.socket.rememberedColor = color;
+                                        target.body.sendMessage(`Your color has been changed to ${color}.`);
+                                        if (target.body !== body) body.sendMessage(`You have changed ${util.addBelonging(trimName(target.socket.name))} color to '${color}'.`);
+                                        break;
+                                    case 'setMaxBots':
+                                        if (n.length < 2) {
+                                            body.sendMessage("Invalid command.");
+                                            break;
+                                        }
+                                        let maxBots = parseInt(n[1]);
+                                        if (!maxBots) {
+                                            body.sendMessage("Invalid bot count.");
+                                            break;
+                                        }
+                                        room.maxBots = maxBots;
+                                        if (n[2]) entities.forEach(e => { if (e.isBot) e.kill() });
+                                        body.sendMessage(`You have set the maximum amount of bots in this room to '${maxBots}'.`);
+                                        break;
+                                    case 'setMaxPlayers':
+                                        if (n.length < 2) {
+                                            body.sendMessage("Invalid command.");
+                                            break;
+                                        }
+                                        let maxPlayers = parseInt(n[1]);
+                                        if (!maxPlayers) {
+                                            body.sendMessage("Invalid player count.");
+                                            break;
+                                        }
+                                        c.maxPlayers = maxPlayers;
+                                        global.updateRoomInfo();
+                                        body.sendMessage(`You have set the maximum amount of players in this room to '${maxPlayers}'.`);
+                                        break;
+                                    case 'setNameColor':
+                                        if (n.length < 3) {
+                                            body.sendMessage("Invalid command.");
+                                            break;
+                                        }
+                                        if (!target) {
+                                            body.sendMessage("Invalid target player.");
+                                            break;
+                                        }
+                                        let hexCode = n[2];
+                                        if (!/^#([0-9A-F]{6})$/i.test(hexCode)) {
+                                            body.sendMessage("Invalid hex code.");
+                                            break;
+                                        }
+                                        target.socket.betaData.nameColor = hexCode;
+                                        if (target.body?.isAlive) body.nameColor = hexCode;
+                                        target.socket.talk('m', `Your name color has been changed to ${hexCode}.`);
+                                        if (target.socket !== this) body.sendMessage(`You have changed ${util.addBelonging(trimName(target.socket.name))} name color to '${hexCode}'.`);
+                                        break;
+                                    case 'setScore':
+                                        if (n.length < 3) {
+                                            body.sendMessage("Invalid command.");
+                                            break;
+                                        }
+                                        if (!target?.body?.isAlive()) {
+                                            body.sendMessage("Invalid target body.");
+                                            break;
+                                        }
+                                        let score = parseInt(n[2]);
+                                        if (!score) {
+                                            body.sendMessage("Invalid score.");
+                                            break;
+                                        }
+                                        target.body.skill.score = score;
+                                        target.body.sendMessage('m', `Your score has been set to ${score}.`);
+                                        if (target.body !== body) body.sendMessage(`You have set ${util.addBelonging(trimName(target.socket.name))} score to '${score}'.`);
+                                        break;
+                                    case 'setSize':
+                                        if (n.length < 3) {
+                                            body.sendMessage("Invalid command.");
+                                            break;
+                                        }
+                                        if (!target?.body?.isAlive()) {
+                                            body.sendMessage("Invalid target player.");
+                                            break;
+                                        }
+                                        let size = Number(n[2]);
+                                        if (!size) {
+                                            body.sendMessage("Invalid size.");
+                                            break;
+                                        }
+                                        target.body.SIZE = size;
+                                        target.body.sendMessage('m', `Your size has been set to ${size}.`);
+                                        if (target.body !== body) body.sendMessage(`You have set ${util.addBelonging(trimName(target.socket.name))} size to '${size}'.`);
+                                        break;
+                                    case 'setTeam':
+                                        if (n.length < 3) {
+                                            body.sendMessage("Invalid command.");
+                                            break;
+                                        }
+                                        if (!target) {
+                                            body.sendMessage("Invalid target player.");
+                                            break;
+                                        }
+                                        let teamId = n[2],
+                                            doColor = n[3] || false,
+                                            fallbackColor = n[4] || 13;
+                                        if (!Number(teamId)) {
+                                            body.sendMessage("Invalid team.");
+                                            break;
+                                        }
+                                        target.team = target.socket.rememberedTeam = teamId;
+                                        if (doColor) target.color = target.socket.rememberedColor = getTeamColor(teamId, fallbackColor);
+                                        if (target?.body?.isAlive()) {
+                                            target.body.team = teamId;
+                                            if (doColor) target.body.color = getTeamColor(teamId, fallbackColor);
+                                        }
+                                        target.socket.talk('m', `Your team has been set to ${teamId}.`);
+                                        if (target.socket !== this) body.sendMessage(`You have set ${util.addBelonging(trimName(target.socket.name))} team to ${teamId}.`);
+                                        break;
+                                    case 'unban':
+                                        if (n.length < 2) {
+                                            body.sendMessage("Invalid command.");
+                                            break;
+                                        }
+                                        sockets.unban(n[1], n[2]);
+                                        body.sendMessage('Check the console for results!');
+                                        break;
+                                    case 'unmute':
+                                        if (n.length < 2) {
+                                            body.sendMessage("Invalid command.");
+                                            break;
+                                        }
+                                        sockets.unmute(n[1], n[2]);
+                                        body.sendMessage('Check the console for results!');
+                                        break;
+                                    default:
+                                        body.sendMessage("Unknown command.");
+                                        break;
+                                }
+                                return 1;
+                            }
+
+                            // Parse the message and see if theyre saying some bad words
                             for (let Text of bannedPhrases) {
                                 if (text.toLowerCase().includes(Text)) {
                                     this.error("msg", "Inappropriate message (" + trimName(text) + ")");
@@ -12600,7 +12852,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                                 ":speaking_head:": "🗣️",
                             }
                             for (let key in replaces) text = text.replace(new RegExp(key, "g"), replaces[key]);
-							for (const socket of clients) socket.talk("cs", text, this.player.body.id);
+                            for (const socket of clients) socket.talk("cs", text, this.player.body.id);
                             break;
                         default:
                             this.error("initialization", `Unknown packet index (${index})`, true);
@@ -12654,7 +12906,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                                 while (dirtyCheck(loc, 50) && i--);
                             }
                         }
-                        break;
+                            break;
                         default:
                             // Chance to be a shiny player.
                             shinyChance = ran.chance(c.SHINY_CHANCE);
@@ -12689,7 +12941,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                                     if ((o.miscIdentifier === 'Rogue Egg' || o.isRogue) && o.team === player.team) {
                                         if (o.isRogue) loc = room.near(o, o.size * 3);
                                         if (room.randomColors) {
-                                            if (o.isRogue) o.childrenMap.forEach(function(c) {
+                                            if (o.isRogue) o.childrenMap.forEach(function (c) {
                                                 if (c.color === o.color) c.color = player.color;
                                             });
                                             o.color = player.color;
@@ -12729,6 +12981,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                             else if (room.eliminationMode && room.eliminationsStarted && (!this.status.isCompeting || this.status.isCompeting && this.status.eliminated)) body.define(Class.eliminationMenu);
                             else body.define(Class[c.STARTING_TANK] || Class[startingTank]);
                     }
+                    body.currentClass = exportNames[body.index];
                     body.name = name || this.betaData.globalName;
                     if (c.TANK_LOTTERY) {
                         setTimeout(() => {
@@ -12833,7 +13086,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                             return 11;
                     }
                 }
-                global.newBroadcasting = function() {
+                global.newBroadcasting = function () {
                     const counters = {
                         minimapAll: 0,
                         minimapTeams: {},
@@ -12861,7 +13114,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                     }
 
                     switch (true) {
-                        case room.tagMode:          
+                        case room.tagMode:
                             for (let i = 0; i < c.TEAM_AMOUNT; i++) {
                                 output.leaderboard.push({
                                     id: i,
@@ -13051,7 +13304,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                 setInterval(fastLoop, 1000);
             })();
             return {
-                talkToAll: function() {
+                talkToAll: function () {
                     for (let socket of clients) {
                         socket.talk(...arguments)
                     }
@@ -13081,20 +13334,25 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                     }
                     return false;
                 },
-                unban: id => {
-                    let client = backlog.find(r => r.id === id);
-                    if (client instanceof BacklogData) {
-                        let index = bans.findIndex(ban => ban.ip === client.ip);
-                        if (index > -1) {
-                            bans.splice(index, 1);
-                            return true;
-                        }
+                unmute: (id, reason = "Unspecified.") => {
+                    if (!mutedPlayers.some(mutedPlayer => mutedPlayer.playerId === id || mutedPlayer.socketId === id)) {
+                        util.error("Player/Socket '" + id + "' not found.");
+                        return;
                     }
-                    return false;
+                    util.info("Player/Socket " + id + "has been unmuted. Reason: " + reason);
+                    mutedPlayers = mutedPlayers.filter(mutedPlayer => mutedPlayer.playerId !== id || mutedPlayer.socketId !== id);
+                },
+                unban: (id, reason = "Unspecified.") => {
+                    if (!bannedPlayers.includes(id)) {
+                        util.error("Player/Socket '" + id + "' was not found.");
+                        return;
+                    }
+                    util.info("Player/Socket " + id + " has been unbanned. Reason: " + reason);
+                    bannedPlayers = bannedPlayers.filter(bannedId => bannedId !== id);
                 }
             }
         })();
-        global.sockets = sockets
+        global.sockets = sockets;
         const maxResistBuff = 2;
         const minResistBuff = 0.5;
         function speedToDamageFunction(value = 0, center = 15/*basic bullet velocity =20*/, minCap = 0.5 /* minimum multiplier */, maxCap = 2 /* max multiplier */, decayPower = 4 /* power for lower values < center*/, growthPower = 5/* power for higher value > center */, maxValue = 75/* f(maxValue) = maxCap*/) {
@@ -13500,7 +13758,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                                     n: damage._me * deathFactor._me * 2
                                 };
 
-								if (my.onDamaged) {
+                                if (my.onDamaged) {
                                     my.onDamaged(my, n, finalDmg.my);
                                 }
                                 if (my.onDealtDamage) {
@@ -13524,7 +13782,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                                 if (n.master && n.master.onDealtDamageUniv) {
                                     n.master.onDealtDamageUniv(n.master, my, finalDmg.my);
                                 }
-								
+
                                 if (n.hitsOnlyTeam) {
                                     if (n.type !== 'drone' && n.type !== 'minion') finalDmg.n = 0;
                                     finalDmg.my *= (n.team === my.team && !my.isDominator) ? -1 : 0;
@@ -13533,12 +13791,12 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                                     if (my.type !== 'drone' && my.type !== 'minion') finalDmg.my = 0;
                                     finalDmg.n *= (my.team === n.team && !n.isDominator) ? -1 : 0;
                                 }
-								if (n.invuln && my.type === n.type) finalDmg.my = 0;
-								if (my.invuln && n.type === my.type) finalDmg.n = 0;
-								if (n.bail || my.bail) {
-									finalDmg.my = 0;
-									finalDmg.n = 0;
-								}
+                                if (n.invuln && my.type === n.type) finalDmg.my = 0;
+                                if (my.invuln && n.type === my.type) finalDmg.n = 0;
+                                if (n.bail || my.bail) {
+                                    finalDmg.my = 0;
+                                    finalDmg.n = 0;
+                                }
                                 my.damageReceived += finalDmg.my;
                                 n.damageReceived += finalDmg.n;
                             }
@@ -14013,8 +14271,8 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                             (instance.hitsOnlyTeam || other.hitsOnlyTeam) &&
                             (instance.type === 'tank' || other.type === 'tank')
                         ): {
-                            advancedCollide(instance, other, true, false);
-                        } break;
+                                advancedCollide(instance, other, true, false);
+                            } break;
                         // Never collide
                         case (instance.settings.hitsOwnType === "never" || other.settings.hitsOwnType === "never"): { } break;
                         case (!isSameTeam && (instance.settings.hitsOwnType === "teamNever" || other.settings.hitsOwnType === "teamNever")): { } break;
@@ -14672,7 +14930,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                             Class.disrupterBossAI,
                             Class.fueronAI,
                             Class.gunshipAI,
-                            Class.icecolliderAI,
+                            Class.iceColliderAI,
                             Class.kioskAI,
                             Class.morningstarAIWeak,
                             Class.neutronStarAIWeak,
@@ -14722,7 +14980,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                         bosses: [
                             Class.armorboatBossAI,
                             Class.bowAI,
-                            Class.constAI,
+                            Class.constellationAI,
                             Class.eliteDustbowlAI,
                             Class.splitterSummonerAI,
                             Class.squareBossTier1AI,
@@ -14893,7 +15151,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                     [{
                         bosses: [
                             Class.bowAI,
-                            Class.constAI,
+                            Class.constellationAI,
                             Class.snowflakeAI,
                             Class.splitterSummonerAI,
                             Class.vivisectionAIWeak,
@@ -14906,7 +15164,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                     }, {
                         bosses: [
                             Class.colliderAI,
-                            Class.icecolliderAI,
+                            Class.iceColliderAI,
                             Class.neutronStarAIWeak,
                             Class.redBurstAI
                         ],
@@ -15054,7 +15312,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                 };
                 function buildArrival(names, amount, override) {
                     let message = "";
-                    
+
                     if (override.length) {
                         message = override;
                     } else {
@@ -15071,7 +15329,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                 if (c.BOSS_SPAWN_TIMER > 0) {
                     if (room.bossTimer > c.BOSS_SPAWN_TIMER && ran.dice(3 * c.BOSS_SPAWN_TIMER - room.bossTimer)) {
                         room.bossTimer = 0;
-                        
+
                         let chosen = chooseBossClass(bossClasses);
                         let bosses = chosen.bosses ?? [Class.genericTank],
                             amount = chosen.amount ?? 1,
@@ -15081,7 +15339,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                             arrival = chosen.arrival ?? '';
                         let bossNames = ran.chooseBossName(name_pool, amount),
                             arrivalNames = [];
-                        
+
                         if (broadcast.length) sockets.broadcast(broadcast, '#FFEB8E');
                         setTimeout(() => {
                             sockets.broadcast((amount < 2) ? 'A boss is coming…' : 'Bosses are coming…', '#F04F54');
@@ -15094,6 +15352,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                                     let boss = new Entity(spot);
                                     boss.team = -100;
                                     boss.define(ran.choose(bosses));
+                                    boss.currentClass = exportNames[boss.index];
                                     boss.name ||= util.handleSpecialName(bossNames[n], boss.label);
                                     if (boss.miscIdentifier === "None") boss.miscIdentifier = "Natural Miniboss";
                                     arrivalNames.push(boss.name);
@@ -15130,16 +15389,17 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                     o.team = -100;
                     o.name = "Sanctuary";
                     o.define(Class[sanc], { isShiny: ran.chance(c.SHINY_CHANCE) });
+                    o.currentClass = sanc;
                     o.facing = ran.randomAngle();
                     let ogOnDead = o.onDead;
-                    o.onDead = function(arg) {
+                    o.onDead = function (arg) {
                         sancCooldown = Date.now();
                         ogOnDead.apply(this, [arg]);
                     };
                     o.roomLayerless = true;
                     o.sandboxId = id;
-					o.miscIdentifier = "Sanctuary";
-					sockets.broadcast(`${util.addArticle(o.label, true)} has spawned!`);
+                    o.miscIdentifier = "Sanctuary";
+                    sockets.broadcast(`${util.addArticle(o.label, true)} has spawned!`);
                 }
             }
 
@@ -15156,7 +15416,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                             o.name = `${teamNames[-team - 1]}'s Sanctuary`;
                             o.nameColor = teamBodyColors[-team - 1];
                         }
-                        o.onDead = function() {
+                        o.onDead = function () {
                             if (room.hasPlexus) {
                                 spawn(loc, -100, "plexusAI");
                                 room.setType("domi", loc);
@@ -15184,7 +15444,6 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                                 } else {
                                     sanctuaries--;
                                     if (sanctuaries < 1 && !room.killRace) {
-                                        sockets.broadcast("The tanks will lose in 90 seconds!", '#FFE46B');
                                         function tick(i) {
                                             if (sanctuaries > 0) return;
                                             if (i <= 0) {
@@ -15206,26 +15465,26 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                                 }
                             }
                         },
-                        o.sanctuaryUpgrade = function() {
-                            if (room.hasPlexus) return;
-                            const od = o.onDead;
-                            if (o.team === -100) {
-                                let upgrades = (function() {
-                                    let output = [];
-                                    function add(my) { output.push(exportNames[my.index]) };
-                                    for (let key in Class[override]) {
-                                        if (key.startsWith("UPGRADES_TIER")) Class[override][key].forEach(add);
-                                    }
-                                    return output;
-                                })();
-                                if (upgrades.length) override = ran.choose(upgrades);
-                            } else if (o.upgrades.length) {
-                                o.controllers = [];
-                                o.upgrade(Math.floor(Math.random() * o.upgrades.length));
-                                o.onDead = od;
+                            o.sanctuaryUpgrade = function () {
+                                if (room.hasPlexus) return;
+                                const od = o.onDead;
+                                if (o.team === -100) {
+                                    let upgrades = (function () {
+                                        let output = [];
+                                        function add(my) { output.push(exportNames[my.index]) };
+                                        for (let key in Class[override]) {
+                                            if (key.startsWith("UPGRADES_TIER")) Class[override][key].forEach(add);
+                                        }
+                                        return output;
+                                    })();
+                                    if (upgrades.length) override = ran.choose(upgrades);
+                                } else if (o.upgrades.length) {
+                                    o.controllers = [];
+                                    o.upgrade(Math.floor(Math.random() * o.upgrades.length));
+                                    o.onDead = od;
+                                }
                             }
-                        }
-                        o.plexusShuffle = function() {
+                        o.plexusShuffle = function () {
                             if (!room.hasPlexus) return;
                             const od = o.onDead;
                             let plexuses = [
@@ -15402,9 +15661,8 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                                 if (room.survivalMode) {
                                     for (let o of bots) {
                                         if (o.upgrades.length && o.upgrades.some(up => o.skill.level >= up.level) && !o.doneUpgrading) {
-                                            const oldTank = o.tank;
                                             o.upgrade(Math.floor(Math.random() * o.upgrades.length));
-                                            if (oldTank.IS_LANCER != o.tank.IS_LANCER || oldTank.IS_SMASHER != o.tank.IS_SMASHER) o.desiredSkillSet = chooseBotSkill(o.tank);
+                                            if (Class[o.previousClass].IS_LANCER != Class[o.currentClass].IS_LANCER || Class[o.previousClass].IS_SMASHER != Class[o.currentClass].IS_SMASHER) o.desiredSkillSet = chooseBotSkill(Class[o.currentClass]);
                                             if (ran.chance(.2)) o.doneUpgrading = true;
                                         }
                                         if (o.skill.points) {
@@ -15436,9 +15694,10 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                     if (c.SANDBOX && global.sandboxRooms.length < 1) return {};
                     let o = new Entity(location);
                     o.define(Class[type], { isShiny: ran.chance(c.SHINY_CHANCE) });
+                    o.currentClass = type;
                     o.roomLayerless = true;
                     // o.ACCELERATION = .015 / (o.size * 0.2);
-                    o.facing = ran.randomAngle(); 
+                    o.facing = ran.randomAngle();
                     o.team = -100;
                     o.PUSHABILITY *= .5;
                     if (c.SANDBOX) o.sandboxId = id || ran.choose(global.sandboxRooms).id;
@@ -15464,7 +15723,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                     let x = location.x + Math.cos(angle) * (Math.random() * 50),
                         y = location.y + Math.sin(angle) * (Math.random() * 50);
 
-                    if (!ran.chance(1/150)) {
+                    if (!ran.chance(1 / 150)) {
                         // Spawn groups of food
                         for (let i = 0, amount = (Math.random() * 30) | 0; i < amount; i++) {
                             spawnSingle({ x: x, y: y }, FoodSpawner.getEntity(), id);
@@ -15703,7 +15962,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                 "hivemindCrasher",
                 "minesweepCrush",
                 "metalCrasher",
-            
+
                 // SENTRIES
                 "sentryAI",
                 "varpAI",
@@ -15740,10 +15999,11 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
 
                 let crasher = (crasherSpawners[nestList[0][type]] != undefined) ? crasherSpawners[nestList[0][type]].getEntity() : crasherSpawners.penta.getEntity(),
                     times = (room.isHell || Math.random() > .25) ? 1 : ran.randomRange(1, 5);
-                
+
                 for (let i = 0; i < times; i++) {
                     let o = new Entity(spot);
                     o.define(Class[crasher], { isShiny: (!room.isHell && ran.chance(c.SHINY_CHANCE)) });
+                    o.currentClass = crasher;
                     o.team = -100;
                     o[`${[nestList[0][type]]}NestCrasher`] = true;
                     o.roomLayerless = true;
@@ -15764,7 +16024,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                             for (let i = 0; i < nestList[0].length; i++)
                                 if (room[nestList[1][i]]?.length && room.census.crasher[nestList[0][i]] < Math.ceil(room.maxCrashers / room.presentNests.length)) spawnCrasher(i, room.id);
                         }
-                        
+
                         if (!room.didSetUp) {
                             room.didSetUp = true
 
@@ -15787,7 +16047,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                                 button.settings.leaderboardable = false;
                                 button.SIZE = 50;
                                 button.DAMAGE = 15;
-                                button.onDamaged = function(me, them, amount) {
+                                button.onDamaged = function (me, them, amount) {
                                     if (!amount) return;
                                     button.totalDamage += amount
                                 }
@@ -15836,7 +16096,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                                 button.name = status ? "Bots enabled" : "Bots disabled";
                                 if (status) room.botCap = 1;
                                 else room.botCap = 0;
-                                button.onDamaged = function(me, them) {
+                                button.onDamaged = function (me, them) {
                                     if (!them.isPlayer) return;
                                     me.kill();
                                 };
@@ -15866,7 +16126,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                                 button.name = status ? "Crashers enabled" : "Crashers disabled";
                                 if (status) room.spawnCrashers = true;
                                 else room.spawnCrashers = false;
-                                button.onDamaged = function(me, them) {
+                                button.onDamaged = function (me, them) {
                                     if (!them.isPlayer) return;
                                     me.kill();
                                 }
@@ -15896,7 +16156,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                                 button.name = status ? "Food enabled" : "Food disabled";
                                 if (status) room.spawnFood = true;
                                 else room.spawnFood = false;
-                                button.onDamaged = function(me, them) {
+                                button.onDamaged = function (me, them) {
                                     if (!them.isPlayer) return;
                                     me.kill();
                                 }
@@ -15936,7 +16196,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
         maintainLoop();
 
 
-        setInterval(function() {
+        setInterval(function () {
             for (let instance of clients) {
                 // Only process players who have successfully spawned and have a view
                 if (!instance.status.hasSpawned || !instance.open) continue;

@@ -190,6 +190,7 @@ let developer = (options = {}) => {
         "EVOLVE_TIME": 45_000,
         "EVOLVE_TIME_RAN_ADDER": 90_000,
         "EVOLVE_HALT_CHANCE": .35,
+        "HEALTH_FROM_SCORE": false,
         "tabLimit": 1
     }
 },
@@ -478,7 +479,8 @@ let developer = (options = {}) => {
     "BOSS_SPAWN_TIMER": 0,
     "EVOLVE_HALT_CHANCE": .3,
     "BORDER_FORCE": 0.075,
-    "tabLimit": 1
+    "tabLimit": 1,
+    "HEALTH_FROM_SCORE": false
 },
     minibossRush = {
     "MODE": "tdm",
@@ -1089,4 +1091,4 @@ function select(mode, options = {}) {
 
     return mode;
 };
-select(ffa());
+select(developer());

@@ -49,9 +49,9 @@ const g = {
     "dem_factory": [175, 0, .25, .315, .5, .5, .5, 2.45, 1, 1, 1, .5, 1],
     "drone": [66, .25, .1, .7, 10, .4, 1.85, 2.75, 1, 1, 1, .1, 1.25],
     "dropship": [42, 1, 0, 1, 2.25, .6, 1.25, 4.15, 0, 1, 1, 0, 1],
-    "explosion": [1, 0, 0, 1, 30, .175, 2, 0, 0, 1, 1, 0, 1],
+    "explosion": [1, 0, 0, 1, 30, .175, 2, 0, 0, 1.075, 1, 0, 1],
     "factory": [72, 1, .1, .7, 5, .2, 1, 3, 1, 1, 1, .1, 1],
-    "lance": [6, 0, .1, 1, .5, 1.2, 1.6, .65, 1, .08, 1, 180, 1],
+    "lance": [7, 0, .1, 1, .5, 1.25, 1.35, .5, 1, .08, 1, 180, 1],
     "lasers": [825, 1, .05, 1.25, 1.965, 1.075, 2.85, 1, 1, 1.95, 1, 1, 1],
     "pushFactory": [72, 1, .1, .7, 5, .1, 1, 1.5, 1, 1, 1, .1, 1],
     "sanctuaryPoly": [12, 0, .01, .75, 1.1, 1.2, 1, 1, 1, 1, 1, 1, 1],
@@ -70,7 +70,7 @@ const g = {
     "mach": [.5, .8, 1.7, 1, .8, .8, 1, 1, .82, 1, 1, 2.5, 1],
     "flank": [1, 1.2, 1, 1, 1, .975, .945, 1, .875, 1, 1.2, 1, 1],
     "over": [1.15, 1, 1, .85, 1.2, 1.15, 1.15, 1, .85, 1, 2, 1, 1],
-    "pound": [2.2, 1.8, 1, 1, 1.5, 1.65, 1.1, 1, .925, 1, .85, 1, 1.25],
+    "pound": [2.2, 1.8, 1, 1, 1.5, 1.65, .8, 1, .925, 1, 1.4, 1, 1.25],
     "pellet": [.775, 1, .75, 1, 1.15, 1.15, 1.15, 1.2, 1.15, 1, 1, .75, 1],
     "single": [1.05, 1, 1, 1, 1.075, 1.075, 1, 1.05, 1, 1, 1, 1, 1],
     "auto": [1.1, .75, .5, .8, 1.5, .525, 1.5, 1.1, 1, .8, 1.25, 1, 1.25],
@@ -99,7 +99,7 @@ const g = {
     "chain": [1.25, 1.33, .8, 1, .8, 1.25, 1.35, 1.275, 1.275, 1.1, 2.35, .5, 1.2],
     "click": [1.25, .275, .5, 1, .58, .6, .53, .98, .975, 1, .875, 2, .9],
     "contagi": [1, .5, 1.5, 1, 1.23, .8, 2.5, 1.05, 1, 1, .9, .75, .7],
-    "destroy": [2.25, 1.85, .5, 1, 1.85, 2, 1.1, .75, .9, 1, .8, 1, 3],
+    "destroy": [2.25, 1.85, .5, 1.075, 1.85, 2, .85, .75, .9, 1.2, 1, 1, 3],
     "double": [1, 1, 1, 1, .9, .9, .9, 1, .975, 1, 1, 1, 1],
     "firestick": [1, 0, 1.5, 1, 1.1, 1.15, 1, .5, .5, .825, 1, 1.5, 1],
     "grower": [1.3, 1.25, .7, 1, 1.45, 1.05, 1.75, 1.35, 1.1, 1.35, 1.5, .7, 1.5],
@@ -124,11 +124,11 @@ const g = {
     "sgun": [7, .325, 1.1, 1.5, 1, .825, .78, 1.675, .6, 1, 5, 1.2, 1],
     "shell": [2.5, 1.75, 1, .7, .7, 1, .9, .8, .925, .7, 1.6, 1, 1.15],
     "shell_explosion": [1, 1, 1, 1, 1, 1.1, 1.2, 1, 1, .12, 1, 1, 1],
-    "skim": [1.3, .8, .8, 1, 1.5, .9, 2, .45, .45, 1.3, 1, 1, 1.1],
+    "skim": [1.3, .8, .8, 1.05, 1.2, 1.15, .9, .45, .45, 1.2, 1.1, 1, 1.1],
     "skim_missile": [.55, 1.35, 2, 1, .5, .7, .7, 1.69, 1.69, 1, 1, .5, .7],
     "spray": [.925, 1, 1.75, .85, 1.15, 1.125, 1.075, 1, 1, 1, 1, .5, 1],
-    "spread1": [1.75, .45, .125, 1.1, .85, 1.6, 1.15, 1.05, .75, 1, 1.5, .25, 1.15],
-    "spread2": [1, .1, .345, 1.1, .9, .7, 1.25, .825, .775, 1, .9, .5, 1],
+    "spread1": [1.75, .45, .125, 1.1, .85, 1.5, 1.15, 1.05, .75, 1, 1.5, .25, 1.15],
+    "spread2": [1, .1, .345, 1.1, .9, .65, 1.25, .825, .775, 1, .9, .5, 1],
     "sunchip": [2.5, 1, 1, 1.35, .85, .7, 1, 1, 1, 1, 1, 1, 1.15],
     "tele": [9, 50, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
     "vulc": [1.15, .1, 0, .8, .7, .3, 3, 1.325, 1.325, 1, 1.25, 0, 1.8],
@@ -137,16 +137,16 @@ const g = {
     "acolyte": [.1, 4, 1, 1, 1.35, 1.35, 1.4, 2, 1.85, 1, 1.25, 1.15, 1.25],
     "airship": [1.1, 1, 1, 1.1, 1.25, 1.25, 1.25, 1.1, .825, 1, 1, 1, 1],
     "akafuji": [2.25, 1, 1, 1, 1, .7, 1.35, 1, 1, 1, 1, 1, 1],
-    "anni": [1.2, 1.35, 1, 1, 1.8, 1.5, 1.05, 1, 1, 1, .95, 1, 1.15],
+    "anni": [1.2, 1.35, 1, 1.05, 1.8, 1.5, .95, 1, 1, 1, 1.075, 1, 1.15],
     "bar": [2, 0, 1, 2, .0001, 1, 1, 1e-5, 2, 0, 1, 1, 1],
     "barricade": [.475, 1, 1, 1, .9, 1.15, .9, 1.1, 1, .5, 1, 1, 1],
     "bar_missile": [.36, .6, 2.55, .935, .271875, .06, .3125, .675, .82, .5, 1.5, 3.125, 1.2],
     "bar_split": [5.4, 3.2375, .5, 1, .867, 1.0368, 1.848, .1836765, .110446, 1, 2.56, 1, 3.795],
     "battle": [1, 1, 1, 1, 1.2, 1.1, 1, .8, 1.15, 1, 1, 1, 1.1],
     "bee_swarm": [1.31, .25, 1.5, 1.75, .875, .8, 1.3, .9, .8, 1, 1, 1.5, 1],
-    "blazer": [.55, 1.15, 1, .5625, .95, 1, .925, 1.15, 1.1, .85, 1, 1, 1],
-    "bomb": [1.4, 1, 1, 1, .5, .45, .9, .8, .8, 1, 1, 1, 1],
-    "boomerang": [.8, 1, 1, 1, 1.05, .725, 1.5, .8, .75, 1.35, 1, 1, 1],
+    "blazer": [.55, 1.15, 1, .5625, 1.2, 1.15, .925, 1, 1, .85, 1, 1, 1],
+    "bomb": [1.2, 1, 1, .9, .6, 1.2, 1.05, .8, .8, 1, 1, 1, 1],
+    "boomerang": [.8, 1, 1, 1, 1, 1.4, 1.175, .9, .85, 1.35, 1, 1, 1],
     "c4": [1, 1, 1, .2, 1, 2.25, 1.75, 1, 1, .105, 1, 1, 1],
     "cage": [1, 1, 1, 110, 1e10, 0, 1, 0, 0, .4, 1e-10, 1, 1],
     "carrier": [1.1, 1, 1, 1, 1.2, 1.1, 1, 1.2, 1.2, 1.1, 1, 1, 1.15],
@@ -170,6 +170,7 @@ const g = {
     "hivemind": [2.25, 0, 1, 1.4, 1, 1, 1, 1, 1, 1, 1, 1, 1],
     "hotshot": [1.675, 1.75, 1, 1, 1.05, 1.7, 1.12, .75, .675, 1, 1.6, 1, 1.15],
     "inferno": [.075, 0, 2.25, .65, .8, .4, .9, 1.4, 2, .25, .3, 2.25, 1.05],
+    "insignia": [2.65, 0, 1, 2.65, 1, 1, 1, 0, 0, 1.25, 1, 1, 1],
     "jump": [11, 30, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
     "jumpSmash": [12, 18, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
     "kamikaze": [95, 1, 1, 1, 1, 1.9, 1.65, 1, 1, .275, 1, 1, 1],
@@ -177,14 +178,12 @@ const g = {
     "machgun": [.66, .8, 2, 1, .95, .75, .9, 1.125, .8, 1, 1, 2.5, 1],
     "mailman": [1.15, 1.1, 1, 1, 1, 1, 1, .9, .9, 1, 1, 1, 1],
     "malefict": [1, 1, 1, 1.05, 1.1, 1.1, 1.1, .8, .8, 1, 1.15, 1, 1],
-    "mecha": [1.925, .01, .01, 1, .625, .294, .845, 1.35, 1.1, 1, 1, 1.4, 1],
+    "mecha": [1.85, 0, 0, 1, .775, .55, .875, 1.375, 1.15, 1, 1, 0, 1],
     "mega_grower": [1.7, 1.5, .7, 1, 1.525, 1.1, 1.75, 1.35, 1.1, 1.35, 1.7, .7, 1.7],
     "migrate": [1.195, 1.1, 1, 1, 1, 1, 1.05, 1, .975, .96, 1, 1, 1.05],
     "mortar": [1.2, 1, 1, 1, 1.1, 1, 1, .8, .8, 1, 1, 1, 1],
     "musketeer": [.85, 1, 1, 1, .9, .8, .8, .8, .95, .75, .1, 1, 1],
     "nail": [.85, 2.5, 1, .8, 1.1, 1.725, 1.2, 1, 1, 1, 2, 1, 1],
-    "orbitalstrike": [1, 1, 1, 1, 25, 1.1, 1, 0, 1, 1, 1, 1, 1],
-    "orbitalstrikeInsignia": [1.65, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1],
     "osci": [1.1, 1, 1, 1.14, .95, .95, .95, .965, .965, 1, 1, 1, 1],
     "oxyrr": [1.21, 1, 1, 1, .81, .85, 1, .9, .9, 1, 1, 1, 1],
     "pebble": [1, 1, 1, 1.225, 1.15, 1.175, 1.225, 1.125, 1.1, 1, .5, 1, .75],
@@ -196,18 +195,19 @@ const g = {
     "ranger": [1.1, 1.1, .5, 1, .7, 1.5, 1, 1.3, 1.3, 1.05, 1, .5, 1],
     "rocket": [.48, 2, 1.5, .85, .4, .25, .45, .75, 1, .5, 1, 1.25, 1.05],
     "rocketeer": [1.25, .9, .8, .95, 1.4, 1.1, 2, .4, .385, 1.3, 1, 1, 1.25],
-    "shrapnel": [4, 1, 1, 1, .9, 1.2, .8, .7, .85, 1.05, 1.5, 1, 1],
+    "shrapnel": [4.35, 1, 1, 1, .9, 1.2, .8, .7, .85, 1.05, 1.5, 1, 1],
     "sidethrow": [4, 0, 0, .1, 1, .125, 1, 13.4, 0, .1, 1, 0, 1],
     "sidewind": [1.5, 2, 1, 1, 1.6, 1.05, 1, .2, .6, 1, 1, 1, 1],
     "snake": [.4, 1, 4, 1, 1.5, .95, 1.2, .2, .35, 1, 3, 6, .5],
     "snake_skin": [.6, 1, 2, 1, .5, .5, 1, 1, .2, .4, 1, 5, 1],
     "snipe3": [1.85, 1, .25, 1.4, 1, .95, .95, 1, 1, 1, 2, .5, 1.3],
-    "sparkle": [.85, 1, 1, 1, 1.35, 1.15, 1.35, 1.2, 1.2, 1, 1, 1, 1],
+    "sparkle": [.85, 1, 1, 1, 1.3, 1.1, 1.2, 1.2, 1.2, 1, 1, 1, 1],
     "spit": [2.25, 1, 0, 1, 1, 0, 1.5, .8, .85, 1, 1, 0, 1],
     "sShell": [3.5, 1.75, 1, .7, .7, 1, .9, 1, 1.2, .7, 1.6, 1, 1.15],
     "steam": [1.125, 1, .85, 1, 1, 1, 1, 1.25, 1.1, 1, 1, .85, 1],
     "stream": [1.1, .6, 1, 1, .9, .7, 1, 1.25, 1, 1, 1, 1, 1],
-    "surgeon": [2, 1, 1, 1, .9, .85, 1, 1, 1, 1, 1, 1, 1],
+    "strike": [1, 1, 1, 1, 30, .4, 1.175, 0, 0, .875, 1, 1, 1],
+    "surgeon": [2, 1, 1, 1, .9, .9, 1, .85, .9, 1, 1, 1, 1],
     "tortilla": [1.2, 1, 1, 1, 1.2, 1.1, 1, .9, .9, 1, 1.2, 1, 1.2],
     "trap_fragment": [1, 0, .75, .7, 2, 1.45, 1.3, 1.15, 1, .4, 1.5, .5, 1.1],
     "trap_minion": [1, 1, 1, 1.15, .7, .7, 1.15, 1, 1, .75, 1, 1.1, 1],
@@ -228,7 +228,7 @@ const g = {
     "collect": [1.5, 1, 1, 1.5625, .855, .265, 1.25, .9, .8, 1, 1, 1, 1],
     "course": [2.5, 0, 1, 1, .3, .24, .7, 1.4, 1.4, .25, .3, 1, .3],
     "decalibrate": [1.45, 1, 1, 1, 1.1, 1.15, 1.1, .95, .925, 1, 1, 1, 1],
-    "decentralize": [1.2, 1.25, 1, 1.2, 1.2, 1.2, 1.1, 1, 1, 1, .95, 1, 1],
+    "decentralize": [1.2, 1.25, 1, 1.225, 1.2, 1.1, 1, 1, 1, 1, 1.1, 1, 1],
     "demoman": [1.5, 1.25, 1.5, 1, 1, .85, 1, .85, .9, 1, .9, 1, 1],
     "donjon": [1, 1, 1, 1, .75, 1, .75, 1, 1, 1, 1, 1, 1],
     "dorito": [1, 1, 1, .75, 1, 1.2, 1, .95, .95, 1, 1.1, 1, 1],
@@ -237,10 +237,12 @@ const g = {
     "giga3": [1.05, 1.3, 1, 1.1, 1.15, 1.15, 1.15, 1.2, 1.2, 1, 1, 1, 1],
     "giga_grower": [1.95, 1.5, .7, 1, 1.575, 1.1, 1.75, 1.35, 1.1, 1.35, 2, .7, 2],
     "gravity": [.625, 1, .68, .8, .9, .9, 1, .6, .55, .675, 1.25, 1.44, 1.1],
+    "groundwire": [.875, 8, 1, 1.4, .7, 1.4, 1.05, .9, .9, .625, 1, 1, .85],
     "gust": [34.65, .09, .0001, 1.2, 1.8, .12, 1, 3.6, 3.6, 1, 1, 1, 1.2],
-    "heavymecha": [2, .01, 1.2, 1.1, .85, .675, 1.06, 1.8, 1.1, 1.1, 1, 1.175, 1],
+    "heavymecha": [2, 0, 0, 1.1, .9, .75, 1.1, 1.35, 1.2, 1.1, 1, 0, 1],
     "hyper": [1, 1.15, 2, 1, .5, .5, .7, 1.69, 1.69, .425, 1, .5, .7],
-    "inoculist": [4, 0, 1, .3, 1.7, .25, 1, 0, 0, 1.15, 1, 1, 1],
+    "ied_implosion": [1, 1, 1, 50, 1, .75, .9, 1, 1, 1, 1, 1, 1],
+    "inoculist": [350, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
     "kash": [4/3, 1, 1, 2, 1.1, .9, 1, 1, 1, 1, 1, 1, 1],
     "kash_thrust": [.125, .08, 1, 2, .36, .25, 1, 1, 1, 1, .5, 1, .5],
     "kinesis": [1, 1, 1, 1, .7, .75, .75, .85, .825, 1, .75, 1, .75],
@@ -250,7 +252,7 @@ const g = {
     "quint": [1, 2/3, 1, 1, .95, .95, .95, 1, .975, 1, 1, .9, .9],
     "rainbowMegaTrap": [1, 1.75, 1, 2.5, 1.1, 1.65, 1.05, .675, .725, 1, 1.6, 1, 1.15],
     "razor": [2.15, 2.15, .5, 1, 1.72, 1.625, 1.2, .75, .6, 1, 1.6, 1, 3],
-    "redistribute": [4.5, 3, 1, .4, 1.5, 6, 2, 2, 1.85, 1, 1.25, 1.15, 1.25],
+    "redistribute": [4, 3, 1, .4, 3, 10, 2, 2, 1.85, 1, 1.25, 1.15, 1.5],
     "rocket_booster": [.225, .1, 0, 1, .7, 0, .8, 1.4, 2, .075, .3, 0, 1],
     "saddle": [1.15, 1, 1, 1, .9, 1, .95, .975, .975, .975, .9, 1, .9],
     "seven": [1.15, .9, 1, 1, 1, 1, 1, 1, 1, 1.05, 1.75, 1.1, 1],
@@ -327,6 +329,7 @@ const g = {
     "tons_more_recoil": [1, 4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
     // Shudder/Spray
     "no_spread": [1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1],
+    "half_spread": [1, 1, .5, 1, 1, 1, 1, 1, 1, 1, 1, .5, 1],
     "less_spread": [1, 1, .75, 1, 1, 1, 1, 1, 1, 1, 1, .75, 1],
     "bit_more_spread": [1, 1, 1.15, 1, 1, 1, 1, 1, 1, 1, 1, 1.5, 1],
     "more_spread": [1, 1, 1.5, 1, 1, 1, 1, 1, 1, 1, 1, 1.5, 1],
@@ -575,7 +578,8 @@ const gunCalcNames = {
     thruster: 5,
     sustained: 6,
     necro: 7,
-    trap: 8
+    trap: 8,
+    strike: 9
 };
 /*
 
@@ -857,10 +861,24 @@ const paralyze = (them, duration) => {
     }
 };
 const emp = (them, time) => {
-    if (!them) return
+    if (!them) return;
     if (!them.immuneToAbilities && !them.invuln && !them.passive && !them.godmode && !them.effects.emp) {
         them.effects.emp = true;
         if (time != Infinity) setTimeout(() => them.effects.emp = false, 1000 * time);
+    }
+};
+const rejuvenate = (them, time) => {
+    if (!them || !them?.previousClass || them?.previousClass === 'eliminationSentries' || them?.type !== 'tank' && them?.health.amount <= them?.health.max * .1) return;
+    if (!them.immuneToAbilities && !them.invuln && !them.passive && !them.godmode && !them.effects.rejuvenation) {
+        them.effects.rejuvenation = true;
+        if (them.type !== 'tank') them.controllers = [];
+        them.upgradeTank(Class[them.previousClass]);
+        if (them.type === 'tank') them.upgrades = [];
+        if (time != Infinity) setTimeout(() => {
+            if (them.type !== 'tank') them.controllers = [];
+            them.upgradeTank(Class[them.previousClass]);
+            them.effects.rejuvenation = false;
+        }, 1000 * time);
     }
 };
 function refreshGunStats(them, stats = []) {
@@ -871,7 +889,7 @@ function refreshGunStats(them, stats = []) {
     }
 };
 const addition = (them, divider, duration) => {
-    if (!them) return
+    if (!them) return;
     if (!them.godmode && !them.passive && !them.invuln && !them.immuneToAbilities && !them.effects.addition) {
         them.effects.addition = true;
         refreshGunStats(them, [_rld(1 / divider), _rcl(1 / divider)]);
@@ -883,7 +901,7 @@ const addition = (them, divider, duration) => {
     }
 };
 const strength = (them, multiplier, duration) => {
-    if (!them) return
+    if (!them) return;
     if (!them.godmode && !them.passive && !them.invuln && !them.immuneToAbilities && !them.effects.strength) {
         them.effects.strength = true;
         refreshGunStats(them, [_hlt(multiplier * 1.2), _dam(multiplier)]);
@@ -912,7 +930,7 @@ const animate = (me, tank, frames, duration, isFirstFrame, offset = 0, entities,
         });
     }
     const animInterval = setInterval(() => {
-        if (me.isAlive() && i <= frames) {
+        if (me.isAlive() && !me.effects.rejuvenation && i <= frames) {
             me.upgrades = [];
             me.define(Class[`${tank}${(resetToFirstFrame && i == frames) ? 0 : isFirstFrame ? i + offset : frames - i}`], extra, addExtraToParents);
             i += 1;
@@ -1309,7 +1327,11 @@ const createTurret = (type, options = {}) => {
     output.SYNC_TURRET_SKILLS = options.syncsSkills ?? true;
     output.HAS_NO_RECOIL = options.hasNoRecoil ?? false;
     if (options.weaponColor != null) output.WEAPON_COLOR = options.weaponColor;
+    output.GUNS ||= [];
+    output.TURRETS ||= [];
+    output.PROPS ||= [];
     applyStats(output.GUNS, options.stats ?? [g.turret]);
+    if (options.props != null) output.PROPS = options.props;
     return output;
 };
 const makeIron = (type, name, options = {}) => {
@@ -1336,6 +1358,7 @@ const makeIron = (type, name, options = {}) => {
         }
     }
     output.LABEL = name || 'Kevlar ' + output.LABEL;
+    if (output.DANGER != null || options.danger != null) output.DANGER = options.danger ?? output.DANGER + (output.DANGER < 8);
     output.UPGRADES_TIER_1 = [];
     output.UPGRADES_TIER_2 = [];
     output.UPGRADES_TIER_3 = [];
@@ -2059,10 +2082,10 @@ function makeGunnerFlank(type, options = {}) {
 function makeCeptionist(type, options = {}) {
     let output = deepCopy(type),
         bulletType = options.type || defExports.basic2,
-        bulletStats = options.bulletStats || [g.blank],
+        bulletStats = options.bulletStats || [g.ceptionist_bullet],
         bulletName = makeExportName(bulletType, 'CeptionistBullet', [bulletStats]),
         turretName = bulletName + 'Turret',
-        tankStats = options.tankStats || [g.blank];
+        tankStats = options.tankStats || [g.ceptionist];
 
     if (!defExports[turretName]) {
         defExports[turretName] = deepCopy(bulletType);
@@ -2087,7 +2110,7 @@ function makeCeptionist(type, options = {}) {
     applyStats(output.GUNS, [g.ceptionist, ...tankStats], { shootEdit: (prop => prop.TYPE = defExports[bulletName]) });
 
     output.LABEL = options.label ?? `${output.LABEL}ceptionist`;
-    output.DANGER = options.danger ?? (options.type) ? output.DANGER + 3 : output.DANGER + 2;
+    if (output.DANGER != null || options.danger != null) output.DANGER = options.danger ?? (options.type) ? output.DANGER + 3 : output.DANGER + 2;
     output.TURRETS ||= [];
     output.TURRETS.push({
         POSITION: [9, 0, 0, 0, 0, 1],
@@ -2115,7 +2138,7 @@ function makeCeption(type, options = {}) {
     }
 
     output.LABEL = options.label ?? `${output.LABEL}ception`;
-    output.DANGER = (output.DANGER < 7) ? output.DANGER + 2 : output.DANGER;
+    if (output.DANGER != null || options.danger != null) output.DANGER = (output.DANGER < 7) ? output.DANGER + 2 : output.DANGER;
     output.TURRETS ||= [];
     output.TURRETS.push({
         POSITION: [options.size ?? 10, options.x ?? 0, options.y ?? 0, options.angle ?? 180, options.arc ?? 360, options.layer ?? 1],
@@ -2376,7 +2399,7 @@ function makeFlank(type, options = {}) {
     }
 
     output.LABEL = options.label ?? `Flank ${output.LABEL}`;
-    output.DANGER = options.danger ?? (output.DANGER < 8) ? output.DANGER++ : output.DANGER;
+    if (output.DANGER != null || options.danger != null) output.DANGER = options.danger ?? (output.DANGER < 8) ? output.DANGER++ : output.DANGER;
     output.TOOLTIP = options.tooltip;
     output.CREDIT = options.credit;
     output.UPGRADE_TOOLTIP = options.upgradeTooltip;
@@ -2391,7 +2414,7 @@ const makePara = (x, yy, name, options = {}) => {
     if (options.stat == null) options.stat = g.blank;
     let bullet = deepCopy(defExports.bullet);
     bullet.GUNS = [];
-    bullet.MOTION_TYPE = 'stopOnDeath';
+    bullet.STOP_ON_DEATH = true;
     for (let i = 0; i < options.cycle; i += options.cycle / options.c) {
         let ex = eval(x),
             ey = eval(yy),
@@ -3007,14 +3030,12 @@ const makeHoming = (type, name, options = {}) => {
             if (!defExports[bulletExport]) {
                 defExports[bulletExport] = deepCopy(prop.TYPE);
                 defExports[bulletExport].LABEL = `Seeking ${defExports[bulletExport].LABEL}`;
-                defExports[bulletExport].CONTROLLERS = ['nearestDifferentMaster', 'mapTargetToGoal'];
                 defExports[bulletExport].TYPE = 'bullet';
                 defExports[bulletExport].MOTION_TYPE = 'swarm';
                 defExports[bulletExport].FACING_TYPE = 'smoothWithMotion';
+                defExports[bulletExport].CONTROLLERS = ['nearestDifferentMaster', 'mapTargetToGoal'];
                 defExports[bulletExport].INDEPENDENT = true;
-                defExports[bulletExport].AI = {
-                    BLIND: true
-                };
+                defExports[bulletExport].AI = { SKYNET: true };
             }
 
             prop.TYPE = defExports[bulletExport];
@@ -3751,7 +3772,6 @@ function makeBossAI(type, options = {}) {
     if (options.level == null) output.VALUE = options.value ?? 5e5;
     if (options.size != null) output.SIZE = options.size;
     if (options.body != null) output.BODY = interpretBody(output, options.body, 1);
-    output.DAMAGE_CLASS = options.damageClass ?? 2;
     if (options.removePreviousControllers != null) output.REMOVE_PREVIOUS_CONTROLLERS = options.removePreviousControllers;
     output.CONTROLLERS = options.controllers ?? ['nearestDifferentMaster', 'minion', 'canRepel'];
     if (options.removeCurrentControllers != null) output.REMOVE_CURRENT_CONTROLLERS = options.removeCurrentControllers;
@@ -3812,8 +3832,7 @@ function createRogue(type, aiOptions = {}) {
     return output;
 };
 function makeEvolution(evolution, options = {}) {
-    let output = {},
-        identifier = options.identifier ?? false;
+    let output = {};
 
     output.IS_EVOLUTION = true;
     output.ON_DEFINED = function(me, entities, sockets) {
@@ -3845,11 +3864,13 @@ function makeEvolution(evolution, options = {}) {
                 if (o.master.id === me.id && o.id !== me.id && o !== me) o.kill();
             });
             if (me.isAlive()) {
+                me.previousClass = global.exportNames[me.index];
                 if (hasAnimation != null) {
                     for (let i = 1; i < animFrameAmount + 2; i++) setTimeout(() => {
                         if (i === animFrameAmount + 1) {
                             if (me.isDead()) return sockets.broadcast('The ' + me.label + ' was consoled just in time.');
                             me.define(Class[evolution]);
+                            me.currentClass = global.exportNames[me.index];
                             me.variables.emp = false;
                             me.refreshBodyAttributes();
                             if (namePool) me.name = util.handleSpecialName(rnd.chooseBossName(namePool, 1)[0], me.label);
@@ -3863,6 +3884,7 @@ function makeEvolution(evolution, options = {}) {
                     }, animDuration/(animFrameAmount + 1) * i);
                 } else {
                     me.define(Class[evolution]);
+                    me.currentClass = global.exportNames[me.index];
                     me.variables.emp = false;
                     me.refreshBodyAttributes();
                     if (namePool) me.name = util.handleSpecialName(rnd.chooseBossName(namePool, 1)[0], me.label);
@@ -7137,7 +7159,7 @@ defExports.bullet = {
         DENSITY: 2,
         HEALTH: 1.2,
         DAMAGE: 3.7,
-        PUSHABILITY: .5,
+        PUSHABILITY: .2,
         HETERO: .5
     },
     FACING_TYPE: 'smoothWithMotion',
@@ -7349,9 +7371,7 @@ defExports.guidedDrone = {
 defExports.longboydrone = {
     PARENT: [defExports.drone],
     SHAPE: 147,
-    BODY: {
-        SPEED: 12.8,
-    },
+    BODY: { SPEED: 12.8 }
 };
 defExports.monekoDrone = {
     PARENT: [defExports.drone],
@@ -7381,6 +7401,8 @@ defExports.monekoDrone = {
 		COLOR: getAsset('overlordMonekoTeal')
 	}]
 };
+defExports.hindDrone = deepCopy(defExports.drone),
+    defExports.hindDrone.CONTROLLERS[2] = ['mapTargetToGoal', { flipped: true }];
 defExports.circleDrone = {
     PARENT: [defExports.drone],
     SHAPE: 0
@@ -15669,7 +15691,6 @@ defExports.eggCrasher = {
         DAMAGE: 3,
         SPEED: 6,
     },
-    REMOVE_CURRENT_CONTROLLERS: ['moveInCircles'],
     COLOR: 319,
     VALUE: 5,
     SIZE: 8,
@@ -15684,7 +15705,6 @@ defExports.triangleCrasher = {
         DAMAGE: 3,
         SPEED: 3,
     },
-    REMOVE_CURRENT_CONTROLLERS: ['moveInCircles'],
     COLOR: 320,
     VALUE: 100,
     SIZE: 10,
@@ -15702,7 +15722,6 @@ defExports.pentagonCrasher = {
         DAMAGE: 3,
         SPEED: 2,
     },
-    REMOVE_CURRENT_CONTROLLERS: ['moveInCircles'],
     COLOR: 321,
     VALUE: 500,
     SIZE: 14,
@@ -21889,21 +21908,21 @@ defExports.fogtrap = {
         POSITION: [14, 3, 4, 0, 0, 60, 0],
         PROPERTIES: {
             AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.pure_gunner, g.machgun, g.less_range]),
+            SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.pure_gunner, g.machgun, g.meta, g.less_range]),
             TYPE: [defExports.bullet, { PERSISTS_AFTER_DEATH: true }]
         }
     }, {
         POSITION: [14, 3, 4, 0, 0, 180, 0],
         PROPERTIES: {
             AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.pure_gunner, g.machgun, g.less_range]),
+            SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.pure_gunner, g.machgun, g.meta, g.less_range]),
             TYPE: [defExports.bullet, { PERSISTS_AFTER_DEATH: true }]
         }
     }, {
         POSITION: [14, 3, 4, 0, 0, 300, 0],
         PROPERTIES: {
             AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.pure_gunner, g.machgun, g.less_range]),
+            SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.pure_gunner, g.machgun, g.meta, g.less_range]),
             TYPE: [defExports.bullet, { PERSISTS_AFTER_DEATH: true }]
         }
     }]
@@ -23759,17 +23778,13 @@ defExports.littleMissile = {
     PARENT: [defExports.bullet],
     LABEL: 'Missile',
     INDEPENDENT: true,
-    BODY: {
-        RANGE: 120
-    },
+    BODY: { RANGE: 120 },
     GUNS: [{
         POSITION: [14, 6, 1, 0, 0, 180, 0],
         PROPERTIES: {
             AUTOFIRE: true,
             SHOOT_SETTINGS: combineStats([g.basic, g.skim, g.skim_missile]),
-            TYPE: [defExports.bullet, {
-                PERSISTS_AFTER_DEATH: true
-            }],
+            TYPE: [defExports.bullet, { PERSISTS_AFTER_DEATH: true }],
             STAT_CALCULATOR: gunCalcNames.thruster
         }
     }]
@@ -23777,33 +23792,29 @@ defExports.littleMissile = {
 defExports.bombadierMissile = {
     PARENT: [defExports.bullet],
     LABEL: "Missile",
-    BODY: {
-        RANGE: 120
-    },
-    GUNS: (() => {
-        let e = [{
-            POSITION: [14, 6, 1, 0, 0, 180, 0],
+    BODY: { RANGE: 120 },
+    STOP_ON_DEATH: true,
+    GUNS: [{
+        POSITION: [14, 6, 1, 0, 0, 180, 0],
+        PROPERTIES: {
+            AUTOFIRE: true,
+            SHOOT_SETTINGS: combineStats([g.basic, g.skim, g.skim_missile]),
+            TYPE: [defExports.bullet, { PERSISTS_AFTER_DEATH: true }],
+            STAT_CALCULATOR: gunCalcNames.thruster
+        }
+    }, ...function(out = []) {
+        for (let i = 0; i < 10; i++) out.push({
+            POSITION: [3, 5, 1, 0, 0, 36 * i, 0],
             PROPERTIES: {
-                AUTOFIRE: true,
-                SHOOT_SETTINGS: combineStats([g.basic, g.skim, g.skim_missile, g.meta]),
-                TYPE: [defExports.bullet, {
-                    PERSISTS_AFTER_DEATH: true
-                }],
-                STAT_CALCULATOR: gunCalcNames.thruster
-            }
-        }];
-        for (let T = 0; T < 9; T++) e.push({
-            POSITION: [3, 5, 1, 0, 0, (360 / 9) * T, 1 / 0],
-            PROPERTIES: {
-                SHOOT_SETTINGS: combineStats([g.basic, g.skim, g.skim_missile, g.meta]),
-                TYPE: [defExports.bullet, {
-                    PERSISTS_AFTER_DEATH: true
-                }],
-                SHOOT_ON_DEATH: true
+                CAN_SHOOT: false,
+                SHOOT_ON_DEATH: true,
+                SHOOT_SETTINGS: combineStats([g.basic, g.skim, g.skim_missile, g.antimeta]),
+                TYPE: [defExports.bullet, { PERSISTS_AFTER_DEATH: true }]
             }
         });
-        return e
-    })()
+        return out;
+    }()],
+    ON_ALT: me => me.kill()
 };
 defExports.fieldGun = {
     PARENT: [defExports.genericTank],
@@ -28398,12 +28409,8 @@ defExports.eagle = {
 };
 defExports.octoAutoGun = {
     LABEL: 'Octo Tank',
-    BODY: {
-        FOV: 2
-    },
+    BODY: { FOV: 2 },
     CONTROLLERS: ['nearestDifferentMaster'],
-    COLOR: 16,
-    HAS_NO_RECOIL: true,
     GUNS: [{
         POSITION: [18, 8, 1, 0, 0, 0, 0],
         PROPERTIES: {
@@ -28456,11 +28463,8 @@ defExports.octoAutoGun = {
 };
 defExports.OPDualAutoGun1 = {
     LABEL: 'OP Dual',
-    BODY: {
-        FOV: 1.75
-    },
+    BODY: { FOV: 1.75 },
     CONTROLLERS: ['nearestDifferentMaster'],
-    COLOR: 16,
     HAS_NO_RECOIL: true,
     GUNS: [{
         POSITION: [13.2, 5.3, 1, 0, 5.75, 0, 0],
@@ -28520,11 +28524,8 @@ defExports.OPDualAutoGun1 = {
 };
 defExports.OPDualAutoGun2 = {
     LABEL: 'Mega Dual',
-    BODY: {
-        FOV: 1.75
-    },
+    BODY: { FOV: 1.75 },
     CONTROLLERS: ['nearestDifferentMaster'],
-    COLOR: 16,
     HAS_NO_RECOIL: true,
     GUNS: [{
         POSITION: [13.2, 5.3, 1, 0, 5.75, 0, 0],
@@ -28608,11 +28609,8 @@ defExports.OPDualAutoGun2 = {
 };
 defExports.scalerAutoGun = {
     LABEL: 'Scaler',
-    BODY: {
-        FOV: 1.9
-    },
+    BODY: { FOV: 1.9 },
     CONTROLLERS: ['nearestDifferentMaster'],
-    COLOR: 16,
     HAS_NO_RECOIL: true,
     GUNS: [{
         POSITION: [16, 3, 1, 0, 7.9, 0, 2 / 3],
@@ -28648,11 +28646,8 @@ defExports.scalerAutoGun = {
 };
 defExports.OPPredatorAutoGun1 = {
     LABEL: 'Predator',
-    BODY: {
-        FOV: 2
-    },
+    BODY: { FOV: 2 },
     CONTROLLERS: ['canRepel', 'onlyAcceptInArc', 'mapAltToFire', 'nearestDifferentMaster'],
-    COLOR: 16,
     HAS_NO_RECOIL: true,
     GUNS: [{
         POSITION: [19, 11, 1, 0, 0, 0, 0],
@@ -28676,11 +28671,8 @@ defExports.OPPredatorAutoGun1 = {
 };
 defExports.OPPredatorAutoGun2 = {
     LABEL: 'Aggressor',
-    BODY: {
-        FOV: 2.1
-    },
+    BODY: { FOV: 2.1 },
     CONTROLLERS: ['canRepel', 'onlyAcceptInArc', 'mapAltToFire', 'nearestDifferentMaster'],
-    COLOR: 16,
     HAS_NO_RECOIL: true,
     GUNS: [{
         POSITION: [22, 3, 1, 0, 0, 0, 0],
@@ -28729,7 +28721,6 @@ defExports.OPPredatorAutoGun2 = {
 defExports.ultraCannonMinion = {
     PARENT: [defExports.minion],
     LABEL: 'Ultra Cannon Minion',
-    HAS_NO_RECOIL: true,
     BODY: {
         FOV: .6,
         SPEED: 1,
@@ -28742,6 +28733,7 @@ defExports.ultraCannonMinion = {
         DENSITY: .5,
         RANGE: 150
     },
+    HAS_NO_RECOIL: true,
     GUNS: [{
         POSITION: [26, 4, 1, 0, 0, 0, 0],
         PROPERTIES: {
@@ -28793,24 +28785,16 @@ defExports.ultraCannonMinion = {
         TYPE: defExports.carnivoreAutoGun
     }, {
         POSITION: [5.5, 9.5, 0, 72, 180, 0],
-        TYPE: [defExports.autoRangerGun2, {
-            CONTROLLERS: ['canRepel', 'onlyAcceptInArc', 'mapAltToFire', 'nearestDifferentMaster']
-        }]
+        TYPE: [defExports.autoRangerGun2, { CONTROLLERS: ['canRepel', 'onlyAcceptInArc', 'mapAltToFire', 'nearestDifferentMaster'] }]
     }, {
         POSITION: [5.5, 9.5, 0, 144, 120, 0],
-        TYPE: [defExports.autoRangerGun2, {
-            CONTROLLERS: ['canRepel', 'onlyAcceptInArc', 'mapAltToFire', 'nearestDifferentMaster']
-        }]
+        TYPE: [defExports.autoRangerGun2, { CONTROLLERS: ['canRepel', 'onlyAcceptInArc', 'mapAltToFire', 'nearestDifferentMaster'] }]
     }, {
         POSITION: [5.5, 9.5, 0, -72, 180, 0],
-        TYPE: [defExports.autoRangerGun2, {
-            CONTROLLERS: ['canRepel', 'onlyAcceptInArc', 'mapAltToFire', 'nearestDifferentMaster']
-        }]
+        TYPE: [defExports.autoRangerGun2, { CONTROLLERS: ['canRepel', 'onlyAcceptInArc', 'mapAltToFire', 'nearestDifferentMaster'] }]
     }, {
         POSITION: [5.5, 9.5, 0, -144, 120, 0],
-        TYPE: [defExports.autoRangerGun2, {
-            CONTROLLERS: ['canRepel', 'onlyAcceptInArc', 'mapAltToFire', 'nearestDifferentMaster']
-        }]
+        TYPE: [defExports.autoRangerGun2, { CONTROLLERS: ['canRepel', 'onlyAcceptInArc', 'mapAltToFire', 'nearestDifferentMaster'] }]
     }]
 };
 defExports.ultraSmasherBody = {
@@ -29119,10 +29103,9 @@ defExports.eggBossTier5 = {
                 x: positions[i][0],
                 y: positions[i][1]
             }, self);
-			boss.parent = self;
-			boss.source = self;
+			boss.parent = boss.source = self;
             boss.name ||= names[i];
-            boss.settings.independent = true;
+            boss.settings.independent = boss.settings.clearOnMasterUpgrade = true;
             boss.define(bosses[i]);
             boss.defineController('hangOutNearMaster');
             boss.setEvolution([]);
@@ -29704,7 +29687,7 @@ defExports.surgeonBarrel = {
     }, {
         POSITION: [4, 6, 1.7, 14, 0, 0, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.trap, g.pure_gunner, g.machgun, g.fast, g.less_damage, g.less_health]),
+            SHOOT_SETTINGS: combineStats([g.trap, g.pure_gunner, g.machgun, g.fast]),
             TYPE: [defExports.trap, { CAN_GO_OUTSIDE_ROOM: true }],
             STAT_CALCULATOR: gunCalcNames.trap,
             AUTOFIRE: true
@@ -29712,7 +29695,7 @@ defExports.surgeonBarrel = {
     }, {
         POSITION: [4, 6, 1.7, 14, 0, 180, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.trap, g.pure_gunner, g.machgun, g.fast, g.less_damage, g.less_health]),
+            SHOOT_SETTINGS: combineStats([g.trap, g.pure_gunner, g.machgun, g.fast]),
             TYPE: [defExports.trap, { CAN_GO_OUTSIDE_ROOM: true }],
             STAT_CALCULATOR: gunCalcNames.trap,
             AUTOFIRE: true
@@ -29729,36 +29712,28 @@ defExports.surgeonBullet = {
         POSITION: [2, 12, 1, 0, 0, 0, 100],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.skim, g.gunner]),
-            TYPE: [defExports.surgeonBarrel, {
-                PERSISTS_AFTER_DEATH: true
-            }],
+            TYPE: [defExports.surgeonBarrel, { PERSISTS_AFTER_DEATH: true }],
             SHOOT_ON_DEATH: true
         }
     }, {
         POSITION: [2, 12, 1, 0, 0, 90, 100],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.skim, g.gunner]),
-            TYPE: [defExports.surgeonBarrel, {
-                PERSISTS_AFTER_DEATH: true
-            }],
+            TYPE: [defExports.surgeonBarrel, { PERSISTS_AFTER_DEATH: true }],
             SHOOT_ON_DEATH: true
         }
     }, {
         POSITION: [2, 12, 1, 0, 0, 180, 100],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.skim, g.gunner]),
-            TYPE: [defExports.surgeonBarrel, {
-                PERSISTS_AFTER_DEATH: true
-            }],
+            TYPE: [defExports.surgeonBarrel, { PERSISTS_AFTER_DEATH: true }],
             SHOOT_ON_DEATH: true
         }
     }, {
         POSITION: [2, 12, 1, 0, 0, 270, 100],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.skim, g.gunner]),
-            TYPE: [defExports.surgeonBarrel, {
-                PERSISTS_AFTER_DEATH: true
-            }],
+            TYPE: [defExports.surgeonBarrel, { PERSISTS_AFTER_DEATH: true }],
             SHOOT_ON_DEATH: true
         }
     }]
@@ -30170,7 +30145,7 @@ defExports.eggQueenTier4 = {
 defExports.eggBossTier1 = {
     PARENT: [defExports.genericTank],
     LABEL: 'EK-Ⅰ',
-    DANGER: 8,
+    DANGER: 9,
     SHAPE: 6,
     COLOR: 34,
     SIZE: 25,
@@ -30213,9 +30188,7 @@ defExports.eggBossTier1 = {
 };
 defExports.weirdGunnerAuto3 = {
     LABEL: 'Gunner',
-    BODY: {
-        FOV: 1.5
-    },
+    BODY: { FOV: 1.5 },
     COLOR: 8,
     CONTROLLERS: ['canRepel', 'onlyAcceptInArc', 'mapAltToFire', 'nearestDifferentMaster'],
     GUNS: [{
@@ -30252,12 +30225,10 @@ defExports.weirdGunnerAuto3 = {
 defExports.eggBossTier2 = {
     PARENT: [defExports.genericTank],
     LABEL: 'EK-Ⅱ',
-    DANGER: 8,
-    COLOR: 34,
+    DANGER: 10,
     SHAPE: 6,
+    COLOR: 34,
     SIZE: 32,
-    FACING_TYPE: 'autospin',
-    STAT_NAMES: statNames.generic,
     BODY: {
         FOV: base.FOV * .85,
         SPEED: 1.25,
@@ -30267,14 +30238,14 @@ defExports.eggBossTier2 = {
         REGEN: .015,
         DENSITY: base.DENSITY * 2
     },
+    FACING_TYPE: 'autospin',
+    STAT_NAMES: statNames.generic,
     UPGRADE_TOOLTIP: 'Press Q to switch tiers.',
     GUNS: [{
         POSITION: [6, 3, .5, 8, 0, 60, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.swarm, g.bit_more_damage]),
-            TYPE: [defExports.swarm, {
-                LAYER: 6
-            }],
+            TYPE: [defExports.swarm, { LAYER: 6 }],
             STAT_CALCULATOR: gunCalcNames.swarm,
             COLOR_OVERRIDE: 8
         }
@@ -30282,9 +30253,7 @@ defExports.eggBossTier2 = {
         POSITION: [6, 3, .5, 8, 0, 180, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.swarm, g.bit_more_damage]),
-            TYPE: [defExports.swarm, {
-                LAYER: 6
-            }],
+            TYPE: [defExports.swarm, { LAYER: 6 }],
             STAT_CALCULATOR: gunCalcNames.swarm,
             COLOR_OVERRIDE: 8
         }
@@ -30292,9 +30261,7 @@ defExports.eggBossTier2 = {
         POSITION: [6, 3, .5, 8, 0, 300, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.swarm, g.bit_more_damage]),
-            TYPE: [defExports.swarm, {
-                LAYER: 6
-            }],
+            TYPE: [defExports.swarm, { LAYER: 6 }],
             STAT_CALCULATOR: gunCalcNames.swarm,
             COLOR_OVERRIDE: 8
         }
@@ -30331,20 +30298,19 @@ defExports.eggBossTier2 = {
         TYPE: defExports.weirdGunnerAuto3
     }, {
         POSITION: [5.6, 0, 0, 0, 360, 1],
-        TYPE: [defExports.autoTurret, {
-            CONTROLLERS: ['nearestDifferentMaster']
-        }]
+        TYPE: [defExports.autoTurret, { CONTROLLERS: ['nearestDifferentMaster'] }]
     }],
     ON_Q: me => me.upgradeTank(Class.eggBossTier3)
 };
-defExports.sparkBullet1 = {
+defExports.sparkBulletBase = {
     PARENT: [defExports.missile],
     LABEL: 'Spark',
-    HITS_OWN_TYPE: 'hardOnlyDrones',
-    MOTION_TYPE: 'glide',
-    HAS_NO_RECOIL: true,
     SHAPE: 6,
-    GUNS: function(guns = [{
+    MOTION_TYPE: 'glide',
+    HITS_OWN_TYPE: 'hardOnlyDrones',
+    HAS_NO_RECOIL: true,
+    VARIABLES: { spinSpeed: 0 },
+    GUNS: [{
         POSITION: [14, 7, 1, 0, 0, 0, 3],
         PROPERTIES: {
             AUTOFIRE: true,
@@ -30353,12 +30319,13 @@ defExports.sparkBullet1 = {
             TYPE: defExports.bullet,
             ON_FIRE: function(gun) {
                 gun.body.facingType = 'autospin';
-                gun.body.facingTypeSettings.SPEED = .35;
+                gun.body.facingTypeSettings.SPEED = gun.body.variables.spinSpeed;
                 gun.body.topSpeed = 0;
+                gun.body.maxSpeed = 0;
                 gun.body.motionTypeSettings.DAMP = .15;
             }
         }
-    }]) {
+    }, ...function(guns = []) {
         for (let i = 1, j = 1; i < 9; i += 2, j++) guns.push({
             POSITION: [14, 7, 1, 0, 0, j, 3 + (i-1)/9],
             PROPERTIES: {
@@ -30374,65 +30341,18 @@ defExports.sparkBullet1 = {
                 TYPE: [defExports.bullet, { PERSISTS_AFTER_DEATH: true }]
             }
         });
-        guns.push({
-            POSITION: [14, 7, 1, 0, 0, 0, 3 + 8/9],
-            PROPERTIES: {
-                AUTOFIRE: true,
-                SHOOT_SETTINGS: combineStats([g.basic, g.skim, g.sparkle]),
-                TYPE: [defExports.bullet, { PERSISTS_AFTER_DEATH: true }]
-            }
-        });
         return guns;
-    }()
-};
-defExports.sparkBullet2 = {
-    PARENT: [defExports.missile],
-    LABEL: 'Spark',
-    HITS_OWN_TYPE: 'hardOnlyDrones',
-    MOTION_TYPE: 'glide',
-    HAS_NO_RECOIL: true,
-    SHAPE: 6,
-    GUNS: function(guns = [{
-        POSITION: [14, 7, 1, 0, 0, 0, 3],
+    }(), {
+        POSITION: [14, 7, 1, 0, 0, 0, 3 + 8/9],
         PROPERTIES: {
             AUTOFIRE: true,
-            SHOOT_ONCE: true,
             SHOOT_SETTINGS: combineStats([g.basic, g.skim, g.sparkle]),
-            TYPE: defExports.bullet,
-            ON_FIRE: function(gun) {
-                gun.body.facingType = 'autospin';
-                gun.body.facingTypeSettings.SPEED = -.35;
-                gun.body.topSpeed = 0;
-                gun.body.motionTypeSettings.DAMP = .15;
-            }
+            TYPE: [defExports.bullet, { PERSISTS_AFTER_DEATH: true }]
         }
-    }]) {
-        for (let i = 1, j = 1; i < 9; i += 2, j++) guns.push({
-            POSITION: [14, 7, 1, 0, 0, j, 3 + (i-1)/9],
-            PROPERTIES: {
-                AUTOFIRE: true,
-                SHOOT_SETTINGS: combineStats([g.basic, g.skim, g.sparkle]),
-                TYPE: [defExports.bullet, { PERSISTS_AFTER_DEATH: true }]
-            }
-        }, {
-            POSITION: [14, 7, 1, 0, 0, -j, 3 + i/9],
-            PROPERTIES: {
-                AUTOFIRE: true,
-                SHOOT_SETTINGS: combineStats([g.basic, g.skim, g.sparkle]),
-                TYPE: [defExports.bullet, { PERSISTS_AFTER_DEATH: true }]
-            }
-        });
-        guns.push({
-            POSITION: [14, 7, 1, 0, 0, 0, 3 + 8/9],
-            PROPERTIES: {
-                AUTOFIRE: true,
-                SHOOT_SETTINGS: combineStats([g.basic, g.skim, g.sparkle]),
-                TYPE: [defExports.bullet, { PERSISTS_AFTER_DEATH: true }]
-            }
-        });
-        return guns;
-    }()
+    }]
 };
+defExports.sparkBullet1 = cloneWithSettings(defExports.sparkBulletBase, { VARIABLES: { spinSpeed: .35 } });
+defExports.sparkBullet2 = cloneWithSettings(defExports.sparkBulletBase, { VARIABLES: { spinSpeed: -.35 } });
 defExports.spark = {
     PARENT: [defExports.genericTank],
     LABEL: 'Sparkler',
@@ -30528,11 +30448,10 @@ defExports.shifterAutoGun3 = {
 defExports.eggBossTier3 = {
     PARENT: [defExports.genericTank],
     LABEL: 'EK-Ⅲ',
-    DANGER: 8,
-    COLOR: 34,
+    DANGER: 11,
     SHAPE: 12,
+    COLOR: 34,
     SIZE: 42,
-    STAT_NAMES: statNames.generic,
     BODY: {
         FOV: base.FOV * .78,
         SPEED: 1.15,
@@ -30543,14 +30462,13 @@ defExports.eggBossTier3 = {
         DENSITY: base.DENSITY * 2
     },
     FACING_TYPE: ['autospin', { SPEED: .0125 }],
+    STAT_NAMES: statNames.generic,
     UPGRADE_TOOLTIP: 'Press Q to switch tiers.',
     GUNS: [{
         POSITION: [8, 2.3, .46, 7, 1.3, 30, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.swarm, g.one_fourth_reload, g.no_recoil]),
-            TYPE: [defExports.swarm, {
-                LAYER: 6
-            }],
+            TYPE: [defExports.swarm, { LAYER: 6 }],
             STAT_CALCULATOR: gunCalcNames.swarm,
             COLOR_OVERRIDE: 8
         }
@@ -30558,9 +30476,7 @@ defExports.eggBossTier3 = {
         POSITION: [8, 2.3, .46, 7, -1.3, 30, .5],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.swarm, g.one_fourth_reload, g.no_recoil]),
-            TYPE: [defExports.swarm, {
-                LAYER: 6
-            }],
+            TYPE: [defExports.swarm, { LAYER: 6 }],
             STAT_CALCULATOR: gunCalcNames.swarm,
             COLOR_OVERRIDE: 8
         }
@@ -30568,9 +30484,7 @@ defExports.eggBossTier3 = {
         POSITION: [8, 2.3, .46, 7, 1.3, 90, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.swarm, g.one_fourth_reload, g.no_recoil]),
-            TYPE: [defExports.autoSwarm, {
-                LAYER: 6
-            }],
+            TYPE: [defExports.autoSwarm, { LAYER: 6 }],
             STAT_CALCULATOR: gunCalcNames.swarm,
             COLOR_OVERRIDE: 8
         }
@@ -30578,9 +30492,7 @@ defExports.eggBossTier3 = {
         POSITION: [8, 2.3, .46, 7, -1.3, 90, .5],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.swarm, g.one_fourth_reload, g.no_recoil]),
-            TYPE: [defExports.autoSwarm, {
-                LAYER: 6
-            }],
+            TYPE: [defExports.autoSwarm, { LAYER: 6 }],
             STAT_CALCULATOR: gunCalcNames.swarm,
             COLOR_OVERRIDE: 8
         }
@@ -30588,9 +30500,7 @@ defExports.eggBossTier3 = {
         POSITION: [8, 2.3, .46, 7, 1.3, 150, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.swarm, g.one_fourth_reload, g.no_recoil]),
-            TYPE: [defExports.swarm, {
-                LAYER: 6
-            }],
+            TYPE: [defExports.swarm, { LAYER: 6 }],
             STAT_CALCULATOR: gunCalcNames.swarm,
             COLOR_OVERRIDE: 8
         }
@@ -30598,9 +30508,7 @@ defExports.eggBossTier3 = {
         POSITION: [8, 2.3, .46, 7, -1.3, 150, .5],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.swarm, g.one_fourth_reload, g.no_recoil]),
-            TYPE: [defExports.swarm, {
-                LAYER: 6
-            }],
+            TYPE: [defExports.swarm, { LAYER: 6 }],
             STAT_CALCULATOR: gunCalcNames.swarm,
             COLOR_OVERRIDE: 8
         }
@@ -30608,9 +30516,7 @@ defExports.eggBossTier3 = {
         POSITION: [8, 2.3, .46, 7, 1.3, 210, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.swarm, g.one_fourth_reload, g.no_recoil]),
-            TYPE: [defExports.autoSwarm, {
-                LAYER: 6
-            }],
+            TYPE: [defExports.autoSwarm, { LAYER: 6 }],
             STAT_CALCULATOR: gunCalcNames.swarm,
             COLOR_OVERRIDE: 8
         }
@@ -30618,9 +30524,7 @@ defExports.eggBossTier3 = {
         POSITION: [8, 2.3, .46, 7, -1.3, 210, .5],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.swarm, g.one_fourth_reload, g.no_recoil]),
-            TYPE: [defExports.autoSwarm, {
-                LAYER: 6
-            }],
+            TYPE: [defExports.autoSwarm, { LAYER: 6 }],
             STAT_CALCULATOR: gunCalcNames.swarm,
             COLOR_OVERRIDE: 8
         }
@@ -30628,9 +30532,7 @@ defExports.eggBossTier3 = {
         POSITION: [8, 2.3, .46, 7, 1.3, 270, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.swarm, g.one_fourth_reload, g.no_recoil]),
-            TYPE: [defExports.swarm, {
-                LAYER: 6
-            }],
+            TYPE: [defExports.swarm, { LAYER: 6 }],
             STAT_CALCULATOR: gunCalcNames.swarm,
             COLOR_OVERRIDE: 8
         }
@@ -30638,9 +30540,7 @@ defExports.eggBossTier3 = {
         POSITION: [8, 2.3, .46, 7, -1.3, 270, .5],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.swarm, g.one_fourth_reload, g.no_recoil]),
-            TYPE: [defExports.swarm, {
-                LAYER: 6
-            }],
+            TYPE: [defExports.swarm, { LAYER: 6 }],
             STAT_CALCULATOR: gunCalcNames.swarm,
             COLOR_OVERRIDE: 8
         }
@@ -30648,9 +30548,7 @@ defExports.eggBossTier3 = {
         POSITION: [8, 2.3, .46, 7, 1.3, 330, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.swarm, g.one_fourth_reload, g.no_recoil]),
-            TYPE: [defExports.autoSwarm, {
-                LAYER: 6
-            }],
+            TYPE: [defExports.autoSwarm, { LAYER: 6 }],
             STAT_CALCULATOR: gunCalcNames.swarm,
             COLOR_OVERRIDE: 8
         }
@@ -30658,9 +30556,7 @@ defExports.eggBossTier3 = {
         POSITION: [8, 2.3, .46, 7, -1.3, 330, .5],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.swarm, g.one_fourth_reload, g.no_recoil]),
-            TYPE: [defExports.autoSwarm, {
-                LAYER: 6
-            }],
+            TYPE: [defExports.autoSwarm, { LAYER: 6 }],
             STAT_CALCULATOR: gunCalcNames.swarm,
             COLOR_OVERRIDE: 8
         }
@@ -30721,9 +30617,7 @@ defExports.eggBossTier3 = {
 };
 defExports.pentaAutoGun = {
     LABEL: 'Penta Shot',
-    BODY: {
-        FOV: 1.9
-    },
+    BODY: { FOV: 1.9 },
     CONTROLLERS: ['canRepel', 'onlyAcceptInArc', 'mapAltToFire', 'nearestDifferentMaster'],
     COLOR: 16,
     HAS_NO_RECOIL: true,
@@ -30759,7 +30653,6 @@ defExports.pentaAutoGun = {
         }
     }]
 };
-
 defExports.EK4_Minion = {
     PARENT: [defExports.minion],
     LABEL: 'Mega Minion',
@@ -30778,8 +30671,8 @@ defExports.EK4_Minion = {
         DENSITY: .5,
         RANGE: 150
     },
-    HAS_NO_RECOIL: true,
     FACING_TYPE: ['autospin', { SPEED: .0125 }],
+    HAS_NO_RECOIL: true,
     GUNS: [{
         POSITION: [7, 2.3, .46, 7, 1.3, 0, 0],
         PROPERTIES: {
@@ -30794,9 +30687,7 @@ defExports.EK4_Minion = {
         POSITION: [7, 2.3, .46, 7, -1.3, 0, .5],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.swarm, g.one_third_reload]),
-            TYPE: [defExports.autoSwarm, {
-                LAYER: 5.5
-            }],
+            TYPE: [defExports.autoSwarm, { LAYER: 5.5 }],
             STAT_CALCULATOR: gunCalcNames.swarm
         }
     }, {
@@ -30813,9 +30704,7 @@ defExports.EK4_Minion = {
         POSITION: [7, 2.3, .46, 7, -1.3, 90, .5],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.swarm, g.one_third_reload]),
-            TYPE: [defExports.autoSwarm, {
-                LAYER: 5.5
-            }],
+            TYPE: [defExports.autoSwarm, { LAYER: 5.5 }],
             STAT_CALCULATOR: gunCalcNames.swarm
         }
     }, {
@@ -30832,9 +30721,7 @@ defExports.EK4_Minion = {
         POSITION: [7, 2.3, .46, 7, -1.3, 180, .5],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.swarm, g.one_third_reload]),
-            TYPE: [defExports.autoSwarm, {
-                LAYER: 5.5
-            }],
+            TYPE: [defExports.autoSwarm, { LAYER: 5.5 }],
             STAT_CALCULATOR: gunCalcNames.swarm
         }
     }, {
@@ -30851,9 +30738,7 @@ defExports.EK4_Minion = {
         POSITION: [7, 2.3, .46, 7, -1.3, 270, .5],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.swarm, g.one_third_reload]),
-            TYPE: [defExports.autoSwarm, {
-                LAYER: 5.5
-            }],
+            TYPE: [defExports.autoSwarm, { LAYER: 5.5 }],
             STAT_CALCULATOR: gunCalcNames.swarm
         }
     }],
@@ -30954,9 +30839,9 @@ const eggBossProps1 = {
 defExports.eggBossTier4 = {
     PARENT: [defExports.genericTank],
     LABEL: 'EK-Ⅳ',
-    DANGER: 8,
-    COLOR: 34,
+    DANGER: 12,
     SHAPE: 12,
+    COLOR: 34,
     SIZE: 56,
     BODY: {
         FOV: base.FOV * .75,
@@ -30974,9 +30859,7 @@ defExports.eggBossTier4 = {
         POSITION: [6, 3, .5, 8, 0, 60, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.swarm, g.pound]),
-            TYPE: [defExports.swarm, {
-                LAYER: 6
-            }],
+            TYPE: [defExports.swarm, { LAYER: 6 }],
             STAT_CALCULATOR: gunCalcNames.swarm,
             COLOR_OVERRIDE: 8
         }
@@ -30984,9 +30867,7 @@ defExports.eggBossTier4 = {
         POSITION: [6, 3, .5, 8, 0, 150, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.swarm, g.pound]),
-            TYPE: [defExports.swarm, {
-                LAYER: 6
-            }],
+            TYPE: [defExports.swarm, { LAYER: 6 }],
             STAT_CALCULATOR: gunCalcNames.swarm,
             COLOR_OVERRIDE: 8
         }
@@ -30994,9 +30875,7 @@ defExports.eggBossTier4 = {
         POSITION: [6, 3, .5, 8, 0, 240, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.swarm, g.pound]),
-            TYPE: [defExports.swarm, {
-                LAYER: 6
-            }],
+            TYPE: [defExports.swarm, { LAYER: 6 }],
             STAT_CALCULATOR: gunCalcNames.swarm,
             COLOR_OVERRIDE: 8
         }
@@ -31004,9 +30883,7 @@ defExports.eggBossTier4 = {
         POSITION: [6, 3, .5, 8, 0, 330, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.swarm, g.pound]),
-            TYPE: [defExports.swarm, {
-                LAYER: 6
-            }],
+            TYPE: [defExports.swarm, { LAYER: 6 }],
             STAT_CALCULATOR: gunCalcNames.swarm,
             COLOR_OVERRIDE: 8
         }
@@ -31198,11 +31075,10 @@ defExports.boomerAutoGun = {
 defExports.hexagonBossTier1 = {
     PARENT: [defExports.genericTank],
     LABEL: 'HK-Ⅰ',
-    DANGER: 8,
+    DANGER: 9,
     SHAPE: -6,
     COLOR: 0,
     SIZE: 35,
-    STAT_NAMES: statNames.generic,
     BODY: {
         FOV: base.FOV * .9,
         SPEED: 1.25,
@@ -31212,6 +31088,7 @@ defExports.hexagonBossTier1 = {
         REGEN: .015
     },
     FACING_TYPE: ['autospin', { SPEED: .0125 }],
+    STAT_NAMES: statNames.generic,
     UPGRADE_TOOLTIP: 'Press Q to switch tiers.',
     TURRETS: [{
         POSITION: [11, 8, 0, 0, 190, 0],
@@ -31255,9 +31132,7 @@ defExports.hexagonBossTier1 = {
 };
 defExports.dualAutoGun2 = {
     LABEL: '',
-    BODY: {
-        FOV: 1.9
-    },
+    BODY: { FOV: 1.9 },
     COLOR: 0,
     CONTROLLERS: ['canRepel', 'onlyAcceptInArc', 'mapAltToFire', 'nearestDifferentMaster'],
     HAS_NO_RECOIL: true,
@@ -31289,9 +31164,7 @@ defExports.dualAutoGun2 = {
 };
 defExports.predatorAutoGun2 = {
     LABEL: 'Predator',
-    BODY: {
-        FOV: 2
-    },
+    BODY: { FOV: 2 },
     CONTROLLERS: ['nearestDifferentMaster'],
     COLOR: 0,
     GUNS: [{
@@ -31317,12 +31190,10 @@ defExports.predatorAutoGun2 = {
 defExports.hexagonBossTier2 = {
     PARENT: [defExports.genericTank],
     LABEL: 'HK-Ⅱ',
-    DANGER: 8,
+    DANGER: 10,
     SHAPE: -6,
     COLOR: 0,
     SIZE: 40,
-    HAS_NO_RECOIL: true,
-    STAT_NAMES: statNames.generic,
     BODY: {
         FOV: .9,
         SPEED: 1.22,
@@ -31332,6 +31203,8 @@ defExports.hexagonBossTier2 = {
         REGEN: .015
     },
     FACING_TYPE: ['autospin', { SPEED: .0125 }],
+    STAT_NAMES: statNames.generic,
+    HAS_NO_RECOIL: true,
     UPGRADE_TOOLTIP: 'Press Q to switch tiers.',
     TURRETS: [{
         POSITION: [12, 8, 0, 0, 190, 0],
@@ -31377,24 +31250,19 @@ defExports.hexagonBossTier2 = {
 };
 defExports.masterGun = {
     LABEL: '',
-    BODY: {
-        FOV: 2
-    },
+    BODY: { FOV: 2 },
     CONTROLLERS: ['nearestDifferentMaster'],
-    COLOR: 16,
-    MAX_CHILDREN: 6,
     AI: {
         NO_LEAD: true,
         SKYNET: true,
         FULL_VIEW: true
     },
+    MAX_CHILDREN: 6,
     GUNS: [{
         POSITION: [6, 11, 1.2, 8, 0, 0, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.drone, g.master]),
-            TYPE: [defExports.drone, {
-                LAYER: 6
-            }],
+            TYPE: [defExports.drone, { LAYER: 6 }],
             AUTOFIRE: true,
             SYNCS_SKILLS: true,
             STAT_CALCULATOR: gunCalcNames.drone
@@ -31404,12 +31272,10 @@ defExports.masterGun = {
 defExports.hexagonBossTier3 = {
     PARENT: [defExports.genericTank],
     LABEL: 'HK-Ⅲ',
-    DANGER: 8,
+    DANGER: 11,
     SHAPE: -6,
     COLOR: 0,
     SIZE: 45,
-    HAS_NO_RECOIL: true,
-    STAT_NAMES: statNames.generic,
     BODY: {
         FOV: .88,
         SPEED: 1.2,
@@ -31419,6 +31285,8 @@ defExports.hexagonBossTier3 = {
         REGEN: .015
     },
     FACING_TYPE: ['autospin', { SPEED: .0125 }],
+    STAT_NAMES: statNames.generic,
+    HAS_NO_RECOIL: true,
     UPGRADE_TOOLTIP: 'Press Q to switch tiers.',
     GUNS: [{
         POSITION: [0, 5.5, 1.2, 8, 0, 180, 0],
@@ -31570,11 +31438,10 @@ defExports.HK1_Minion = {
 defExports.hexagonBossTier4 = {
     PARENT: [defExports.genericTank],
     LABEL: 'HK-Ⅳ',
-    DANGER: 8,
+    DANGER: 12,
     SHAPE: -6,
     COLOR: 0,
     SIZE: 50,
-    STAT_NAMES: statNames.generic,
     BODY: {
         FOV: .85,
         SPEED: 1.15,
@@ -31584,6 +31451,7 @@ defExports.hexagonBossTier4 = {
         REGEN: .015
     },
     FACING_TYPE: ['autospin', { SPEED: .004 }],
+    STAT_NAMES: statNames.generic,
     UPGRADE_TOOLTIP: 'Press Q to switch tiers.',
     GUNS: [{
         POSITION: [0, 6, 1.2, 8, 0, 0, 0],
@@ -31983,11 +31851,10 @@ defExports.littleSkimmer = {
 };
 defExports.bombadier = {
     PARENT: [defExports.genericTank],
-    BODY: {
-        FOV: 1.1 * base.FOV
-    },
     LABEL: "Bombadier",
     DANGER: 7,
+    BODY: { FOV: base.FOV * 1.1 },
+    TOOLTIP: 'Right click or press shift to destroy your Missiles.',
     GUNS: [{
         POSITION: [10, 11, -.5, 9, 0, 0, 0]
     }, {
@@ -32312,13 +32179,369 @@ defExports.doubleGuard = {
         }
     }]
 };
+defExports.twinStream = {
+    PARENT: [defExports.genericTank],
+    LABEL: 'Twinliner',
+    DANGER: 8,
+    BODY: {
+        FOV: base.FOV * 1.3,
+        SPEED: base.SPEED * .9,
+        ACCELERATION: base.ACCEL * .8
+    },
+    GUNS: [{
+        POSITION: [23, 8, 1, 0, 5.5, 0, 0],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.stream, g.twin]),
+            TYPE: defExports.bullet
+        }
+    }, {
+        POSITION: [21, 8, 1, 0, 5.5, 0, .2],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.stream, g.twin]),
+            TYPE: defExports.bullet
+        }
+    }, {
+        POSITION: [19, 8, 1, 0, 5.5, 0, .4],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.stream, g.twin]),
+            TYPE: defExports.bullet
+        }
+    }, {
+        POSITION: [17, 8, 1, 0, 5.5, 0, .6],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.stream, g.twin]),
+            TYPE: defExports.bullet
+        }
+    }, {
+        POSITION: [15, 8, 1, 0, 5.5, 0, .8],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.stream, g.twin]),
+            TYPE: defExports.bullet
+        }
+    }, {
+        POSITION: [23, 8, 1, 0, -5.5, 0, .5],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.stream, g.twin]),
+            TYPE: defExports.bullet
+        }
+    }, {
+        POSITION: [21, 8, 1, 0, -5.5, 0, .7],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.stream, g.twin]),
+            TYPE: defExports.bullet
+        }
+    }, {
+        POSITION: [19, 8, 1, 0, -5.5, 0, .9],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.stream, g.twin]),
+            TYPE: defExports.bullet
+        }
+    }, {
+        POSITION: [17, 8, 1, 0, -5.5, 0, 1.1],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.stream, g.twin]),
+            TYPE: defExports.bullet
+        }
+    }, {
+        POSITION: [15, 8, 1, 0, -5.5, 0, 1.3],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.stream, g.twin]),
+            TYPE: defExports.bullet
+        }
+    }]
+};
+defExports.colliderMachTurret = {
+    BODY: { FOV: 2 },
+    CONTROLLERS: ['nearestDifferentMaster'],
+    COLOR: 16,
+    HAS_NO_RECOIL: true,
+    GUNS: [{
+        POSITION: [12, 10, 1.4, 8, 0, 0, 0],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.mach, g.mach_smaller, g.half_power]),
+            TYPE: defExports.bullet,
+            COLOR_OVERRIDE: 13
+        }
+    }],
+    PROPS: [{
+        POSITION: [.6, 0, 0, 0, 1],
+        SHAPE: 0,
+        COLOR: 6
+    }]
+};
+defExports.colliderDroneA = {
+    PARENT: [defExports.drone],
+    SHAPE: 102
+};
+defExports.colliderShardDroneThing = {
+    PARENT: [defExports.autoSwarm],
+    SHAPE: 111,
+    PERSISTS_AFTER_DEATH: true
+};
+defExports.colliderDroneB = {
+    PARENT: [defExports.drone],
+    SHAPE: 107,
+    GUNS: []
+};
+for (let i = 0; i < 3; i++) defExports.colliderDroneB.GUNS.push({
+    POSITION: [2, 16, 1, 0, 0, i * 120, 0],
+    PROPERTIES: {
+        SHOOT_SETTINGS: combineStats([g.swarm, g.battle, g.carrier, g.spam, g.bn4d]),
+        TYPE: defExports.colliderShardDroneThing,
+        STAT_CALCULATOR: gunCalcNames.sustained,
+        SHOOT_ON_DEATH: true,
+        CAN_SHOOT: false,
+        SKIN: 15
+    }
+});
+defExports.collider = {
+    PARENT: [defExports.genericTank],
+    LABEL: 'Collider',
+    SIZE: 28,
+    DANGER: 8,
+    SHAPE: 107,
+    COLOR: 14,
+    BODY: {
+        HEALTH: 800,
+        DAMAGE: base.DAMAGE * 1.25,
+        REGEN: base.REGEN * .5,
+        SPEED: base.SPEED * .15,
+        ACCELERATION: base.ACCEL * .275
+    },
+    GUNS: [{
+        POSITION: [3, 5, 1.2, 8, 0, 25.714, 0],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.drone, g.over, g.summon, g.half_reload, g.less_reload, g.bigger, g.bigger, g.bn2d]),
+            TYPE: defExports.colliderDroneB,
+            AUTOFIRE: true,
+            SYNCS_SKILLS: true,
+            STAT_CALCULATOR: gunCalcNames.drone,
+            MAX_CHILDREN: 5,
+            WAIT_TO_CYCLE: true,
+            COLOR_OVERRIDE: 14
+        }
+    }, {
+        POSITION: [3, 5, 1.2, 8, 0, 334.286, 0],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.drone, g.over, g.summon, g.half_reload, g.less_reload, g.bigger, g.bigger, g.bn2d]),
+            TYPE: defExports.colliderDroneB,
+            AUTOFIRE: true,
+            SYNCS_SKILLS: true,
+            STAT_CALCULATOR: gunCalcNames.drone,
+            MAX_CHILDREN: 5,
+            WAIT_TO_CYCLE: true,
+            COLOR_OVERRIDE: 14
+        }
+    }, {
+        POSITION: [1.5, 5, 1.2, -2, 6, 154.286, 0],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.drone, g.over, g.summon, g.half_reload, g.bn3d]),
+            TYPE: defExports.colliderDroneA,
+            AUTOFIRE: true,
+            SYNCS_SKILLS: true,
+            STAT_CALCULATOR: gunCalcNames.drone,
+            MAX_CHILDREN: 5,
+            WAIT_TO_CYCLE: true,
+            COLOR_OVERRIDE: 4
+        }
+    }, {
+        POSITION: [1.5, 5, 1.2, -2, -6, 205.714, 0],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.drone, g.over, g.summon, g.half_reload, g.bn3d]),
+            TYPE: defExports.colliderDroneA,
+            AUTOFIRE: true,
+            SYNCS_SKILLS: true,
+            STAT_CALCULATOR: gunCalcNames.drone,
+            MAX_CHILDREN: 5,
+            WAIT_TO_CYCLE: true,
+            COLOR_OVERRIDE: 4
+        }
+    }],
+    TURRETS: [{
+        POSITION: [4.5, 6.5, 0, 0, 360, 1],
+        TYPE: defExports.colliderMachTurret
+    }, {
+        POSITION: [4.5, 6, 2, 45, 360, 1],
+        TYPE: defExports.colliderMachTurret
+    }, {
+        POSITION: [4.5, 6, -2, -45, 360, 1],
+        TYPE: defExports.colliderMachTurret
+    }]
+};
+defExports.colliderChillMachTurret = {
+    BODY: { FOV: 2 },
+    CONTROLLERS: ['nearestDifferentMaster'],
+    COLOR: 16,
+    HAS_NO_RECOIL: true,
+    GUNS: [{
+        POSITION: [12, 10, 1.4, 8, 0, 0, 0],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.mach, g.mach_smaller, g.half_power]),
+            TYPE: [defExports.bullet, { ON_DEALT_DAMAGE: (me, them) => ice(them, 1, 0.5) }]
+        }
+    }],
+    PROPS: [{
+        POSITION: [.6, 0, 0, 0, 1],
+        SHAPE: 0,
+        COLOR: 6
+    }]
+};
+defExports.iceColliderDroneA = {
+    PARENT: [defExports.drone],
+    SHAPE: 102,
+    ON_DEALT_DAMAGE: (me, them) => ice(them, 1, 1),
+    PROPS: [makeAura(217)]
+};
+defExports.iceColliderShardDroneThing = {
+    PARENT: [defExports.autoSwarm],
+    SHAPE: 111,
+    PERSISTS_AFTER_DEATH: true,
+    ON_DEALT_DAMAGE: (me, them) => ice(them, 1, 1),
+    PROPS: [makeAura(217)]
+};
+defExports.iceColliderDrone = {
+    PARENT: [defExports.drone],
+    SHAPE: 107,
+    ON_DEALT_DAMAGE: (me, them) => ice(them, 1, 1),
+    PROPS: [makeAura(217)],
+    GUNS: []
+};
+for (let i = 0; i < 3; i++) defExports.iceColliderDrone.GUNS.push({
+    POSITION: [2, 16, 1, 0, 0, i * 120, 0],
+    PROPERTIES: {
+        SHOOT_SETTINGS: combineStats([g.swarm, g.battle, g.carrier, g.spam, g.bn4d]),
+        TYPE: defExports.iceColliderShardDroneThing,
+        STAT_CALCULATOR: gunCalcNames.sustained,
+        SHOOT_ON_DEATH: true,
+        CAN_SHOOT: false,
+        SKIN: 15,
+        COLOR: 217
+    }
+});
+defExports.iceCollider = {
+    PARENT: [defExports.genericTank],
+    LABEL: 'Ice Collider',
+    SIZE: 28,
+    DANGER: 8,
+    SHAPE: 107,
+    COLOR: 217,
+    BODY: {
+        HEALTH: 1000,
+        DAMAGE: base.DAMAGE * 1.5,
+        REGEN: base.REGEN * .5,
+        SPEED: base.SPEED * .15,
+        ACCELERATION: base.ACCEL * .275
+    },
+    ON_DEALT_DAMAGE: (me, them) => ice(them, 2, 2),
+    GUNS: [{
+        POSITION: [3, 5, 1.2, 8, 0, 25.714, 0],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.drone, g.over, g.summon, g.half_reload, g.less_reload, g.bigger, g.bigger, g.bn2d]),
+            TYPE: defExports.iceColliderDrone,
+            AUTOFIRE: true,
+            SYNCS_SKILLS: true,
+            STAT_CALCULATOR: gunCalcNames.drone,
+            MAX_CHILDREN: 5,
+            WAIT_TO_CYCLE: true
+        }
+    }, {
+        POSITION: [3, 5, 1.2, 8, 0, 334.286, 0],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.drone, g.over, g.summon, g.half_reload, g.less_reload, g.bigger, g.bigger, g.bn2d]),
+            TYPE: defExports.iceColliderDrone,
+            AUTOFIRE: true,
+            SYNCS_SKILLS: true,
+            STAT_CALCULATOR: gunCalcNames.drone,
+            MAX_CHILDREN: 5,
+            WAIT_TO_CYCLE: true
+        }
+    }, {
+        POSITION: [1.5, 5, 1.2, -2, 6, 154.286, 0],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.drone, g.over, g.summon, g.half_reload, g.bn3d]),
+            TYPE: defExports.iceColliderDroneA,
+            AUTOFIRE: true,
+            SYNCS_SKILLS: true,
+            STAT_CALCULATOR: gunCalcNames.drone,
+            MAX_CHILDREN: 5,
+            WAIT_TO_CYCLE: true
+        }
+    }, {
+        POSITION: [1.5, 5, 1.2, -2, -6, 205.714, 0],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.drone, g.over, g.summon, g.half_reload, g.bn3d]),
+            TYPE: defExports.iceColliderDroneA,
+            AUTOFIRE: true,
+            SYNCS_SKILLS: true,
+            STAT_CALCULATOR: gunCalcNames.drone,
+            MAX_CHILDREN: 5,
+            WAIT_TO_CYCLE: true
+        }
+    }],
+    TURRETS: [{
+        POSITION: [4.5, 6.5, 0, 0, 360, 1],
+        TYPE: defExports.colliderChillMachTurret
+    }, {
+        POSITION: [4.5, 6, 2, 45, 360, 1],
+        TYPE: defExports.colliderChillMachTurret
+    }, {
+        POSITION: [4.5, 6, -2, -45, 360, 1],
+        TYPE: defExports.colliderChillMachTurret
+    }],
+    PROPS: [makeAura(217)]
+};
+defExports.colliderAI = makeBossAI(defExports.collider, {
+    value: 4e5,
+    controllers: ['nearestDifferentMaster', 'mapTargetToGoal'],
+    skill: setSkill(0, 8, 5, 7, 7, 8, 5, 0, 0, 0),
+    evolutions: [['baseToIceCollider', 100]],
+    onDead: function({ sockets, ran, Entity }) {
+		let names = ran.chooseBossName("c", 3);
+		for (let i = 0; i < 3; i++) {
+			let boss = new Entity({
+				x: this.x,
+				y: this.y
+			});
+			boss.team = this.team;
+			boss.define(Class.messengerAI);
+            boss.name = names[i];
+		}
+	}
+});
+defExports.iceColliderAI = makeBossAI(defExports.iceCollider, {
+    value: 6e5,
+    controllers: ['nearestDifferentMaster', 'mapTargetToGoal'],
+    skill: setSkill(0, 8, 5, 7, 7, 8, 5, 0, 0, 0),
+    onDead: function({ sockets, ran, Entity }) {
+		let names = ran.chooseBossName("c", 3);
+		for (let i = 0; i < 3; i++) {
+			let boss = new Entity({
+				x: this.x,
+				y: this.y
+			});
+			boss.team = this.team;
+			boss.define(Class.iceMessengerAI);
+            boss.name = names[i];
+		}
+	}
+});
+defExports.accelerator = {
+    LABEL: '',
+    BODY: { FOV: 1.5 },
+    CONTROLLERS: ['canRepel', 'onlyAcceptInArc', 'mapAltToFire', 'nearestDifferentMaster'],
+    HAS_NO_RECOIL: true,
+    GUNS: [{
+        POSITION: [18, 11, 1.3, 0, 0, 0, 0],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.double_reload]),
+            TYPE: [defExports.bullet, { MOTION_TYPE: 'accelerate' }]
+        }
+    }]
+};
 defExports.basicAutoGun = {
     LABEL: 'Basic',
-    BODY: {
-        FOV: 1.5
-    },
+    BODY: { FOV: 1.5 },
     CONTROLLERS: ['canRepel', 'onlyAcceptInArc', 'mapAltToFire', 'nearestDifferentMaster'],
-    COLOR: 16,
     HAS_NO_RECOIL: true,
     GUNS: [{
         POSITION: [18, 8, 1, 0, 0, 0, 0],
@@ -32328,42 +32551,81 @@ defExports.basicAutoGun = {
         }
     }]
 };
-defExports.accelerator = {
-    LABEL: '',
-    BODY: {
-        FOV: 1.5
-    },
-    CONTROLLERS: ['canRepel', 'onlyAcceptInArc', 'mapAltToFire', 'nearestDifferentMaster'],
-    COLOR: 16,
-    HAS_NO_RECOIL: true,
+defExports.obp4Carnivore = {
+	PARENT: [defExports.turretParent],
+	LABEL: 'Carnivore',
+	COLOR: 14,
     GUNS: [{
-        POSITION: [18, 11, 1.3, 0, 0, 0, 0],
+        POSITION: [24, 7, 1, 4, 0, 0, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.double_reload]),
-            TYPE: [defExports.bullet, {
-                MOTION_TYPE: 'accelerate'
-            }]
+            SHOOT_SETTINGS: combineStats([g.basic, g.sniper, g.assassin, g.hunter, g.hunter2, g.auto, g.bigger, g.faster]),
+            TYPE: defExports.bullet
+        }
+    }, {
+        POSITION: [21, 11, 1, 4, 0, 0, .15],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.sniper, g.assassin, g.hunter, g.auto, g.bigger, g.faster]),
+            TYPE: defExports.bullet
+        }
+    }, {
+        POSITION: [8.1, 11, -1.6, 4.9, 0, 0, 0]
+    }]
+};
+defExports.obp5Predator = createTurret(defExports.predator, {
+	label: 'Predator',
+	color: 14,
+	stats: [g.auto, g.bigger]
+});
+defExports.obp5Hunter = createTurret(defExports.hunter, {
+	label: 'Hunter',
+	stats: [g.auto, g.bigger]
+});
+defExports.obp5Cruiser = {
+	PARENT: [defExports.turretParent],
+    LABEL: 'Cruiser',
+    BODY: { FOV: 2 },
+    GUNS: [{
+        POSITION: [17, 4.75, -1.5, 0, -5, 0, 0],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.swarm, g.auto, g.bigger]),
+            TYPE: defExports.swarm,
+			STAT_CALCULATOR: gunCalcNames.swarm
+        }
+    }, {
+        POSITION: [17, 4.75, -1.5, 0, 5, 0, .5],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.swarm, g.auto, g.bigger]),
+            TYPE: defExports.swarm,
+			STAT_CALCULATOR: gunCalcNames.swarm
         }
     }]
 };
+defExports.obp5Twinliner = createTurret(defExports.twinStream, {
+	label: 'Twinliner',
+	color: 14,
+	stats: [g.auto, g.bigger],
+	hasNoRecoil: true
+});
 defExports.obpProp1 = {
-    SYNC_TURRET_SKILLS: true,
     LABEL: '',
     SHAPE: 3,
     COLOR: 14,
+	FACING_TYPE: 'toBond',
+    SYNC_TURRET_SKILLS: true,
     TURRETS: [{
         POSITION: [12, 0, 0, 0, 360, 1],
         TYPE: defExports.accelerator
     }]
 };
 defExports.obpProp2 = {
-    SYNC_TURRET_SKILLS: true,
     LABEL: '',
     SHAPE: 3,
     COLOR: 14,
+	FACING_TYPE: 'toBond',
+    SYNC_TURRET_SKILLS: true,
     TURRETS: [{
         POSITION: [12, 0, 0, 0, 360, 1],
-        TYPE: defExports.minigunAuto
+        TYPE: [defExports.minigunAuto, { GUN_STAT_SCALE: g.double_reload }]
     }],
     GUNS: [{
         POSITION: [18, 8, 1, 0, 0, 60, 0],
@@ -32372,7 +32634,7 @@ defExports.obpProp2 = {
             TYPE: defExports.bullet
         }
     }, {
-        POSITION: [18, 8, 1, 0, 0, -60, 0],
+        POSITION: [18, 8, 1, 0, 0, 300, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.flank]),
             TYPE: defExports.bullet
@@ -32380,10 +32642,11 @@ defExports.obpProp2 = {
     }]
 };
 defExports.obpProp3 = {
-    SYNC_TURRET_SKILLS: true,
     LABEL: '',
     SHAPE: 3,
     COLOR: 14,
+	FACING_TYPE: 'toBond',
+    SYNC_TURRET_SKILLS: true,
     TURRETS: [{
         POSITION: [12, 0, 0, 0, 360, 1],
         TYPE: defExports.basicAutoGun
@@ -32395,21 +32658,57 @@ defExports.obpProp3 = {
             TYPE: defExports.bullet
         }
     }, {
-        POSITION: [18, 13, 1, 0, 0, 60, .2],
+        POSITION: [18, 13, 1, 0, 0, 60, .15],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.sniper, g.hunter, g.half_reload]),
             TYPE: defExports.bullet
         }
     }, {
-        POSITION: [21, 8, 1, 0, 0, -60, .5],
+        POSITION: [21, 8, 1, 0, 0, 300, .5],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.sniper, g.hunter, g.hunter2, g.half_reload]),
             TYPE: defExports.bullet
         }
     }, {
-        POSITION: [18, 13, 1, 0, 0, -60, .7],
+        POSITION: [18, 13, 1, 0, 0, 300, .65],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.sniper, g.hunter, g.half_reload]),
+            TYPE: defExports.bullet
+        }
+    }]
+};
+defExports.obpProp4 = {
+    LABEL: '',
+    SHAPE: 3,
+    COLOR: 14,
+	FACING_TYPE: 'toBond',
+    SYNC_TURRET_SKILLS: true,
+	TURRETS: [{
+		POSITION: [13.5, 0, 0, 0, 160, 1],
+		TYPE: [defExports.twinAuto, { CONTROLLERS: ['onlyAcceptInArc', 'nearestDifferentMaster'] }]
+	}],
+    GUNS: [{
+        POSITION: [7.5, 7.25, 1.4, 5, 6, 60, .5],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.pure_gunner, g.machgun, g.bit_smaller]),
+            TYPE: defExports.bullet
+        }
+    }, {
+        POSITION: [7.5, 7.25, 1.4, 5, -6, 60, 0],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.pure_gunner, g.machgun, g.bit_smaller]),
+            TYPE: defExports.bullet
+        }
+    }, {
+        POSITION: [7.5, 7.25, 1.4, 5, 6, 300, 0],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.pure_gunner, g.machgun, g.bit_smaller]),
+            TYPE: defExports.bullet
+        }
+    }, {
+        POSITION: [7.5, 7.25, 1.4, 5, -6, 300, .5],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.pure_gunner, g.machgun, g.bit_smaller]),
             TYPE: defExports.bullet
         }
     }]
@@ -32417,114 +32716,364 @@ defExports.obpProp3 = {
 defExports.obp1 = {
     PARENT: [defExports.genericTank],
     LABEL: 'OBP-Ⅰ',
+	DANGER: 9,
+    SHAPE: 277,
     COLOR: 14,
-    SHAPE: 5,
     SIZE: 26,
     BODY: {
-        FOV: .9,
-        SPEED: 1.3,
-        ACCELERATION: .6,
+        FOV: base.FOV * .8,
+        SPEED: base.SPEED * .35,
+        ACCELERATION: base.ACCEL * .5,
         HEALTH: 1000
     },
     UPGRADE_TOOLTIP: 'Press Q to switch tiers.',
     TURRETS: [{
-        POSITION: [8.5, 13, 0, -108, 0, 1],
+        POSITION: [9.75, 13.5, 0, 72, 0, 0],
         TYPE: defExports.obpProp1
     }, {
-        POSITION: [8.5, 13, 0, 108, 0, 1],
+        POSITION: [9.75, 13.5, 0, 288, 0, 0],
         TYPE: defExports.obpProp1
     }],
     GUNS: [{
-        POSITION: [12, 4, 1, 0, 0, 36, 0],
+        POSITION: [11.5, 4, 1, 0, 0, 144, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.more_speed, g.double_reload]),
+            SHOOT_SETTINGS: combineStats([g.basic, g.double_reload, g.more_recoil, g.more_speed]),
             TYPE: defExports.bullet
         }
     }, {
-        POSITION: [12, 4, 1, 0, 0, -36, .5],
+        POSITION: [11.5, 4, 1, 0, 0, 216, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.more_speed, g.double_reload]),
+            SHOOT_SETTINGS: combineStats([g.basic, g.double_reload, g.more_recoil, g.more_speed]),
             TYPE: defExports.bullet
         }
     }],
+	PROPS: [{
+		POSITION: [1.1, 0, 0, 0, 1],
+		SHAPE: 5
+	}],
     ON_Q: me => me.upgradeTank(Class.obp2)
 };
 defExports.obp2 = {
     PARENT: [defExports.genericTank],
     LABEL: 'OBP-Ⅱ',
-    DANGER: 8,
+    DANGER: 10,
+    SHAPE: 277,
     COLOR: 14,
-    SHAPE: 5,
     SIZE: 30,
     BODY: {
-        FOV: .9,
-        SPEED: 1.15,
-        ACCELERATION: .5,
+        FOV: base.FOV * .8,
+        SPEED: base.SPEED * .3,
+        ACCELERATION: base.ACCEL * .4,
         HEALTH: 1500
     },
+	HAS_NO_RECOIL: true,
     UPGRADE_TOOLTIP: 'Press Q to switch tiers.',
     TURRETS: [{
-        POSITION: [8.5, 13, 0, -108, 0, 1],
+        POSITION: [9.5, 13.25, 0, 72, 0, 1],
         TYPE: defExports.obpProp2
     }, {
-        POSITION: [6.5, 13, 0, -180, 0, 1],
+        POSITION: [9.5, 13.25, 0, 288, 0, 1],
+        TYPE: defExports.obpProp2
+    }, {
+        POSITION: [9.5, 13.25, 0, 0, 0, 1],
         TYPE: defExports.obpProp1
     }, {
-        POSITION: [8.5, 13, 0, 108, 0, 1],
-        TYPE: defExports.obpProp2
-    }, {
-        POSITION: [12.5, 0, 0, 0, 360, 1],
+        POSITION: [13.5, 0, 0, 180, 144, 1],
         TYPE: [defExports.autoSmashTurret, {
             COLOR: 14,
-            CONTROLLERS: ['nearestDifferentMaster']
+            CONTROLLERS: ['nearestDifferentMaster', 'onlyAcceptInArc'],
+			INDEPENDENT: true
         }]
     }],
+	PROPS: [{
+		POSITION: [1.1, 0, 0, 0, 1],
+		SHAPE: 5
+	}],
     ON_Q: me => me.upgradeTank(Class.obp3)
 };
 defExports.obp3 = {
     PARENT: [defExports.genericTank],
     LABEL: 'OBP-Ⅲ',
-    DANGER: 8,
-    COLOR: 14,
+    DANGER: 11,
     SHAPE: 5,
-    SIZE: 34,
+    COLOR: 14,
+    SIZE: 36,
     BODY: {
-        FOV: .9,
-        SPEED: 1.1,
-        ACCELERATION: .4,
+        FOV: base.FOV * .75,
+        SPEED: base.SPEED * .2,
+        ACCELERATION: base.ACCEL * .25,
         HEALTH: 2000
     },
     FACING_TYPE: ['autospin', { SPEED: .0075 }],
     UPGRADE_TOOLTIP: 'Press Q to switch tiers.',
     TURRETS: [{
-        POSITION: [8.5, 13, 0, -108, 0, 1],
+        POSITION: [9.5, 13.25, 0, 36, 0, 1],
         TYPE: defExports.obpProp3
     }, {
-        POSITION: [8.5, 13, 0, 36, 0, 1],
+        POSITION: [9.5, 13.25, 0, 108, 0, 1],
         TYPE: defExports.obpProp3
     }, {
-        POSITION: [8.5, 13, 0, -36, 0, 1],
+        POSITION: [9.5, 13.25, 0, 180, 0, 1],
         TYPE: defExports.obpProp3
     }, {
-        POSITION: [8.5, 13, 0, 180, 0, 1],
+        POSITION: [9.5, 13.25, 0, 252, 0, 1],
         TYPE: defExports.obpProp3
     }, {
-        POSITION: [8.5, 13, 0, 108, 0, 1],
+        POSITION: [9.5, 13.25, 0, 324, 0, 1],
         TYPE: defExports.obpProp3
     }, {
-        POSITION: [12.5, 0, 0, 0, 360, 1],
+        POSITION: [13.5, 0, 0, 180, 360, 1],
         TYPE: [defExports.autoSmashTurret, {
             COLOR: 14,
             CONTROLLERS: ['nearestDifferentMaster']
         }]
     }],
+    ON_Q: me => me.upgradeTank(Class.obp4)
+};
+defExports.obp4Minion = {
+    PARENT: [defExports.obp2],
+    LABEL: 'OBP-Ⅱ Minion',
+    TYPE: 'minion',
+    DAMAGE_CLASS: 0,
+    HITS_OWN_TYPE: 'hardWithBuffer',
+    FACING_TYPE: 'smoothToTarget',
+    CLEAR_ON_MASTER_UPGRADE: true,
+    CONTROLLERS: ['nearestDifferentMaster', 'mapAltToFire', 'minion', 'canRepel', 'hangOutNearMaster'],
+	HAS_NO_RECOIL: true
+};
+defExports.obp4 = {
+    PARENT: [defExports.genericTank],
+    LABEL: 'OBP-Ⅳ',
+    DANGER: 12,
+    SHAPE: 5,
+    COLOR: 14,
+    SIZE: 44,
+    BODY: {
+        FOV: base.FOV * .75,
+        SPEED: base.SPEED * .2,
+        ACCELERATION: base.ACCEL * .25,
+        HEALTH: 2500
+    },
+	HAS_NO_RECOIL: true,
+    UPGRADE_TOOLTIP: 'Press Q to switch tiers.',
+    GUNS: [{
+        POSITION: [16, 9.25, 1, 0, 0, 180, 0]
+    }, {
+        POSITION: [4, 12.5, 1, 16, 0, 180, 0],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.blank, convert({ reload: 216, shudder: 0, size: .825, health: .2, speed: 12, spray: 0, resist: .5 })]),
+            TYPE: defExports.obp4Minion,
+            STAT_CALCULATOR: gunCalcNames.drone,
+            AUTOFIRE: true,
+			WAIT_TO_CYCLE: true,
+            SYNCS_SKILLS: true,
+			MAX_CHILDREN: 2
+        }
+    }, {
+        POSITION: [14.5, 11.5, 1, 0, 0, 180, 0]
+    }],
+    TURRETS: [{
+        POSITION: [9.75, 13.4, 0, 36, 0, 1],
+        TYPE: defExports.obpProp4
+    }, {
+        POSITION: [9.75, 13.4, 0, 108, 0, 1],
+        TYPE: defExports.obpProp4
+    }, {
+        POSITION: [9.75, 13.4, 0, 252, 0, 1],
+        TYPE: defExports.obpProp4
+    }, {
+        POSITION: [9.75, 13.4, 0, 324, 0, 1],
+        TYPE: defExports.obpProp4
+    }, {
+        POSITION: [11, 0, 0, 0, 360, 1],
+        TYPE: defExports.obp4Carnivore
+    }],
+    ON_Q: me => me.upgradeTank(Class.obp5)
+};
+defExports.obp5Minion1 = {
+    PARENT: [defExports.obp3],
+    LABEL: 'OBP-Ⅲ Minion',
+    TYPE: 'minion',
+    DAMAGE_CLASS: 0,
+    HITS_OWN_TYPE: 'hardWithBuffer',
+    CLEAR_ON_MASTER_UPGRADE: true,
+    CONTROLLERS: ['nearestDifferentMaster', 'mapAltToFire', 'minion', 'canRepel', 'hangOutNearMaster'],
+	HAS_NO_RECOIL: true
+};
+defExports.obp5Minion2 = {
+    PARENT: [defExports.collider],
+    LABEL: 'Collider Minion',
+    TYPE: 'minion',
+    DAMAGE_CLASS: 0,
+    HITS_OWN_TYPE: 'hardWithBuffer',
+    FACING_TYPE: 'smoothToTarget',
+    CLEAR_ON_MASTER_UPGRADE: true,
+    CONTROLLERS: ['nearestDifferentMaster', 'mapAltToFire', 'minion', 'canRepel', 'hangOutNearMaster'],
+	HAS_NO_RECOIL: true
+};
+defExports.obpProp5A = {
+    LABEL: '',
+    SHAPE: 3,
+    COLOR: 14,
+	FACING_TYPE: 'toBond',
+    SYNC_TURRET_SKILLS: true,
+	TURRETS: [{
+		POSITION: [13.5, 0, 0, 0, 160, 1],
+		TYPE: defExports.obp5Predator
+	}],
+    GUNS: [{
+        POSITION: [12.5, 8, 1.4, 5, -7, 0, 0],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.flank, g.tri, g.thruster, g.rocket_thrust, g.one_third_reload, g.less_recoil, g.smaller]),
+            TYPE: defExports.bullet
+        }
+    }, {
+        POSITION: [12.5, 8, 1.4, 1, -7, 0, 1/3],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.flank, g.tri, g.thruster, g.rocket_thrust, g.one_third_reload, g.less_recoil, g.smaller]),
+            TYPE: defExports.bullet
+        }
+    }, {
+        POSITION: [12.5, 8, 1.4, -3, -7, 0, 2/3],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.flank, g.tri, g.thruster, g.rocket_thrust, g.one_third_reload, g.less_recoil, g.smaller]),
+            TYPE: defExports.bullet
+        }
+    }, {
+        POSITION: [12.5, 8, 1.4, 5, 7, 0, 0],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.flank, g.tri, g.thruster, g.rocket_thrust, g.one_third_reload, g.less_recoil, g.smaller]),
+            TYPE: defExports.bullet
+        }
+    }, {
+        POSITION: [12.5, 8, 1.4, 1, 7, 0, 1/3],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.flank, g.tri, g.thruster, g.rocket_thrust, g.one_third_reload, g.less_recoil, g.smaller]),
+            TYPE: defExports.bullet
+        }
+    }, {
+        POSITION: [12.5, 8, 1.4, -3, 7, 0, 2/3],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.flank, g.tri, g.thruster, g.rocket_thrust, g.one_third_reload, g.less_recoil, g.smaller]),
+            TYPE: defExports.bullet
+        }
+    }]
+};
+defExports.obpProp5B = {
+    LABEL: '',
+    SHAPE: 3,
+    COLOR: 14,
+	FACING_TYPE: 'toBond',
+    SYNC_TURRET_SKILLS: true,
+	HAS_NO_RECOIL: true,
+	TURRETS: [{
+		POSITION: [13.5, 0, 0, 0, 160, 1],
+		TYPE: defExports.obp5Predator
+	}],
+    GUNS: [{
+        POSITION: [15, 13, 1, 0, 0, 60, 0]
+    }, {
+        POSITION: [4, 19, 1, 15, 0, 60, 0],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.blank, convert({ reload: 288, shudder: 0, health: .25, speed: 12, maxSpeed: 1.75, spray: 0, resist: .5 })]),
+            TYPE: defExports.obp5Minion1,
+            STAT_CALCULATOR: gunCalcNames.drone,
+            AUTOFIRE: true,
+            WAIT_TO_CYCLE: true,
+            SYNCS_SKILLS: true,
+			MAX_CHILDREN: 1
+        }
+    }, {
+        POSITION: [13, 18, 1, 0, 0, 60, 0]
+    }, {
+        POSITION: [15, 13, 1, 0, 0, 300, 0]
+    }, {
+        POSITION: [4, 19, 1, 15, 0, 300, 0],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.blank, convert({ reload: 288, shudder: 0, size: 1.35, health: .25, speed: 8, maxSpeed: 4.5, spray: 0, resist: .5 })]),
+            TYPE: defExports.obp5Minion2,
+            STAT_CALCULATOR: gunCalcNames.drone,
+            AUTOFIRE: true,
+            WAIT_TO_CYCLE: true,
+            SYNCS_SKILLS: true,
+			MAX_CHILDREN: 1
+        }
+    }, {
+        POSITION: [13, 18, 1, 0, 0, 300, 0]
+    }]
+};
+defExports.obpProp5C = cloneWithSettings(defExports.obpProp5B, {
+	GUNS: ((out = deepCopy(defExports.obpProp5B.GUNS)) => {
+		out[1].PROPERTIES = defExports.obpProp5B.GUNS[4].PROPERTIES;
+		out[4].PROPERTIES = defExports.obpProp5B.GUNS[1].PROPERTIES;
+		return out;
+	})()
+});
+defExports.obpProp5D = {
+    LABEL: '',
+    SHAPE: 4,
+    COLOR: 14,
+	FACING_TYPE: 'toBond',
+    SYNC_TURRET_SKILLS: true,
+	HAS_NO_RECOIL: true,
+	TURRETS: [{
+		POSITION: [16, 8.5, 0, 0, 130, 0],
+		TYPE: defExports.obp5Hunter
+	}, {
+		POSITION: [11.5, 0, 0, 0, 130, 1],
+		TYPE: defExports.obp5Cruiser
+	}]
+};
+defExports.obp5 = {
+    PARENT: [defExports.genericTank],
+    LABEL: 'OBP-Ⅴ',
+    DANGER: 13,
+    SHAPE: 5,
+    COLOR: 14,
+    SIZE: 54,
+    BODY: {
+        FOV: base.FOV * .7,
+        SPEED: base.SPEED * .1,
+        ACCELERATION: base.ACCEL * .15,
+        HEALTH: 5000
+    },
+    UPGRADE_TOOLTIP: 'Press Q to switch tiers.',
+    TURRETS: [{
+        POSITION: [7.3, 12.85, -3.4, 36, 0, 1],
+        TYPE: defExports.obpProp5D
+    }, {
+        POSITION: [7.3, 12.85, 3.4, 36, 0, 1],
+        TYPE: defExports.obpProp5D
+    }, {
+        POSITION: [7.3, 12.85, 3.4, 324, 0, 1],
+        TYPE: defExports.obpProp5D
+    }, {
+        POSITION: [7.3, 12.85, -3.4, 324, 0, 1],
+        TYPE: defExports.obpProp5D
+    }, {
+        POSITION: [9.75, 13.4, 0, 108, 0, 1],
+        TYPE: defExports.obpProp5B
+    }, {
+        POSITION: [9.75, 13.4, 0, 252, 0, 1],
+        TYPE: defExports.obpProp5C
+    }, {
+        POSITION: [9.75, 13.4, 0, 180, 0, 1],
+        TYPE: defExports.obpProp5A
+    }, {
+        POSITION: [7.6, 1, 4.4, 18, 190, 1],
+        TYPE: defExports.obp5Twinliner
+    }, {
+        POSITION: [7.6, 1, -4.4, 342, 190, 1],
+        TYPE: defExports.obp5Twinliner
+    }],
     ON_Q: me => me.upgradeTank(Class.obp1)
 };
 defExports.obtProp1 = {
-    SYNC_TURRET_SKILLS: true,
     LABEL: '',
     SHAPE: 4,
     COLOR: 2,
+    FACING_TYPE: 'toBond',
+    SYNC_TURRET_SKILLS: true,
     TURRETS: [{
         POSITION: [12, 0, 0, 0, 230, 1],
         TYPE: defExports.cruiserAutoGun
@@ -32532,7 +33081,7 @@ defExports.obtProp1 = {
         POSITION: [12, 7, 0, 90, 230, 0],
         TYPE: defExports.cruiserAutoGun
     }, {
-        POSITION: [12, 7, 0, -90, 230, 0],
+        POSITION: [12, 7, 0, 270, 230, 0],
         TYPE: defExports.cruiserAutoGun
     }],
     GUNS: [{
@@ -32552,7 +33101,7 @@ defExports.obtProp1 = {
 defExports.obt1 = {
     PARENT: [defExports.genericTank],
     LABEL: 'OBT-Ⅰ',
-    DANGER: 8,
+    DANGER: 9,
     COLOR: 2,
     SHAPE: 3,
     SIZE: 28,
@@ -32564,13 +33113,13 @@ defExports.obt1 = {
     },
     FACING_TYPE: ['autospin', { SPEED: .0075 }],
     TURRETS: [{
-        POSITION: [27.5, 20, 0, 60, 0, 0],
+        POSITION: [30, 21.5, 0, 60, 0, 1],
         TYPE: defExports.obtProp1
     }, {
-        POSITION: [27.5, 20, 0, -60, 0, 0],
+        POSITION: [30, 21.5, 0, 180, 0, 1],
         TYPE: defExports.obtProp1
     }, {
-        POSITION: [27.5, 20, 0, -180, 0, 0],
+        POSITION: [30, 21.5, 0, 300, 0, 1],
         TYPE: defExports.obtProp1
     }]
 };
@@ -33374,7 +33923,7 @@ defExports.flankBuilder = {
         POSITION: [2, 12, 1.1, 18, 0, 180, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.trap, g.block, g.more_range]),
-            TYPE: defExports.oldBlock,
+            TYPE: defExports.block,
             STAT_CALCULATOR: gunCalcNames.trap
         }
     }]
@@ -34265,7 +34814,7 @@ defExports.defenderAI = makeBossAI(defExports.defender1, {
     skill: setSkill(0, 8, 5, 7, 7, 8, 5, 0, 0, 0),
     evolutions: [
         ['baseToAnniversaryDefender', 50],
-        ['defenderToCustodian', 35],
+        [['defenderToCustodian', 'baseToDirtyDefender'], 35],
         ['baseToEliteDefender', 15]
     ]
 });
@@ -35280,10 +35829,8 @@ defExports.shellerAutoGun = {
 };
 defExports.steamrollAutoGun = {
     LABEL: 'Steamroller',
-    BODY: {
-        FOV: 1.3
-    },
     COLOR: 13,
+    BODY: { FOV: 1.3 },
     CONTROLLERS: ['nearestDifferentMaster'],
     HAS_NO_RECOIL: true,
     GUNS: [{
@@ -35299,12 +35846,9 @@ defExports.steamrollAutoGun = {
 };
 defExports.basicAutoGun2 = {
     LABEL: 'Basic',
-    BODY: {
-        FOV: 2
-    },
-    HAS_NO_RECOIL: true,
-    CONTROLLERS: ['canRepel', 'onlyAcceptInArc', 'mapAltToFire', 'nearestDifferentMaster'],
     COLOR: 13,
+    BODY: { FOV: 2 },
+    CONTROLLERS: ['canRepel', 'onlyAcceptInArc', 'mapAltToFire', 'nearestDifferentMaster'],
     HAS_NO_RECOIL: true,
     GUNS: [{
         POSITION: [20, 10, 1, 0, 0, 0, 0],
@@ -35317,7 +35861,6 @@ defExports.basicAutoGun2 = {
 defExports.satelliteProp1 = {
     COLOR: 13,
     SHAPE: 3,
-    HAS_NO_RECOIL: true,
     GUNS: [{
         POSITION: [35, 5.6, 1.6, 0, 7.5, 0, 0],
         PROPERTIES: {
@@ -35329,7 +35872,6 @@ defExports.satelliteProp1 = {
 defExports.satelliteProp2 = {
     COLOR: 13,
     SHAPE: 3,
-    HAS_NO_RECOIL: true,
     GUNS: [{
         POSITION: [35, 5.6, 1.6, 0, -7.5, 0, 0],
         PROPERTIES: {
@@ -35341,7 +35883,6 @@ defExports.satelliteProp2 = {
 defExports.satelliteProp3 = {
     COLOR: 13,
     SHAPE: 3,
-    HAS_NO_RECOIL: true,
     GUNS: [{
         POSITION: [22, 20, 1.45, 8, 0, 180, 0],
         PROPERTIES: {
@@ -37255,7 +37796,7 @@ defExports.shotgunAutoGun = {
     }]
 };
 defExports.flooderAutoGun = {
-    LABEL: 'Shotgun',
+    LABEL: 'Flooder',
     BODY: {
         FOV: 2.1
     },
@@ -37432,12 +37973,12 @@ const rocketBossProps3 = {
     STAT_CALCULATOR: gunCalcNames.drone,
     AUTOFIRE: true,
     SYNCS_SKILLS: true,
-    MAX_CHILDREN: 1 // 2
+    MAX_CHILDREN: 1
 };
 defExports.rocketBossProp6 = {
-    SYNC_TURRET_SKILLS: true,
     SHAPE: 4,
     COLOR: 13,
+    SYNC_TURRET_SKILLS: true,
     GUNS: [{
         POSITION: [2.5, 5.5, 1, 11.25, 4.7, 90, 0]
     }, {
@@ -37491,9 +38032,9 @@ defExports.rocketBossProp6 = {
     }]
 };
 defExports.rocketBossProp7 = {
-    SYNC_TURRET_SKILLS: true,
     SHAPE: 3,
     COLOR: 13,
+    SYNC_TURRET_SKILLS: true,
     GUNS: [{
         POSITION: [11.5, 7, 1.9, 40, 0, 0, 8 / 9],
         PROPERTIES: {
@@ -37582,9 +38123,9 @@ defExports.rocketBossProp7 = {
     }]
 };
 defExports.rocketBossProp8 = {
-    SYNC_TURRET_SKILLS: true,
     SHAPE: 3,
     COLOR: 13,
+    SYNC_TURRET_SKILLS: true,
     TURRETS: [{
         POSITION: [4.3, -3.9, 0, 0, 361, 1],
         TYPE: defExports.shotgunAutoGun
@@ -37602,10 +38143,10 @@ defExports.rocketBossProp8 = {
 defExports.rocketBossTier5 = {
     PARENT: [defExports.genericTank],
     LABEL: 'RK-Ⅴ',
-    DANGER: 8,
-    SIZE: 65,
+    DANGER: 13,
+    SHAPE: 277,
     COLOR: 13,
-    FACING_TYPE: 'smoothWithMotion',
+    SIZE: 65,
     BODY: {
         FOV: 1.42,
         SPEED: 1.4,
@@ -37614,8 +38155,12 @@ defExports.rocketBossTier5 = {
         DAMAGE: 5,
         REGEN: .015
     },
+    FACING_TYPE: 'smoothWithMotion',
     UPGRADE_TOOLTIP: 'Press Q to switch tiers.',
     TURRETS: [{
+        POSITION: [14.4, 35.4, 0, 180, 0, 1],
+        TYPE: defExports.rocketBossProp7
+    }, {
         POSITION: [22, 0, 0, 0, 0, 1],
         TYPE: defExports.rocketBossProp6
     }, {
@@ -37627,9 +38172,6 @@ defExports.rocketBossTier5 = {
     }, {
         POSITION: [14.4, 35.4, 0, 0, 0, 1],
         TYPE: defExports.rocketBossProp8
-    }, {
-        POSITION: [14.4, 35.4, 0, 180, 0, 1],
-        TYPE: defExports.rocketBossProp7
     }],
     ON_Q: me => me.upgradeTank(Class.rocketBossTier1)
 };
@@ -39468,7 +40010,7 @@ defExports.sprayTrapper = {
     }, {
         POSITION: [3, 13.1, 1.5, 13.5, 0, 0, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.trap, g.mach, g.machTrap, g.less_power]),
+            SHOOT_SETTINGS: combineStats([g.trap, g.mach, g.machTrap, g.sniper, g.hunter, g.contra]),
             TYPE: defExports.trap,
             STAT_CALCULATOR: gunCalcNames.trap
         }
@@ -39653,7 +40195,6 @@ defExports.AWP_12 = {
     DANGER: 8,
     COLOR: 13,
     SIZE: 38,
-    FACING_TYPE: 'smoothWithMotion',
     STAT_NAMES: statNames.generic,
     BODY: {
         FOV: .92,
@@ -39661,6 +40202,7 @@ defExports.AWP_12 = {
         ACCELERATION: .5,
         HEALTH: 2500
     },
+    FACING_TYPE: 'smoothWithMotion',
     TURRETS: [{
         POSITION: [23, 0, 10.3, 90, 0, 1],
         TYPE: defExports.AWP_Prop_8
@@ -39693,9 +40235,7 @@ defExports.AWP_12 = {
         TYPE: defExports.basicAutoGun2
     }, {
         POSITION: [6.5, 30, 0, 0, 220, 0],
-        TYPE: [defExports.basicAutoGun, {
-            COLOR: 13
-        }]
+        TYPE: [defExports.basicAutoGun, { COLOR: 13 }]
     }]
 };
 defExports.megaTrapAutoGun = {
@@ -47732,12 +48272,10 @@ defExports.engineerContagion = {
 };
 defExports.longSniperAutoGun = {
     LABEL: 'Sharpshooter',
-    BODY: {
-        FOV: 2
-    },
     COLOR: 38,
-    HAS_NO_RECOIL: true,
+    BODY: { FOV: 2 },
     CONTROLLERS: ['canRepel', 'onlyAcceptInArc', 'mapAltToFire', 'nearestDifferentMaster'],
+    HAS_NO_RECOIL: true,
     GUNS: [{
         POSITION: [52, 8.5, 1, 0, 0, 0, 0],
         PROPERTIES: {
@@ -47748,12 +48286,10 @@ defExports.longSniperAutoGun = {
 };
 defExports.smotherAutoGun = {
     LABEL: 'Smotherer',
-    BODY: {
-        FOV: 1.75
-    },
     COLOR: 38,
-    HAS_NO_RECOIL: true,
+    BODY: { FOV: 1.75 },
     CONTROLLERS: ['canRepel', 'onlyAcceptInArc', 'mapAltToFire', 'nearestDifferentMaster'],
+    HAS_NO_RECOIL: true,
     GUNS: [{
         POSITION: [13, 8, 1, 12, 0, 0, 0],
         PROPERTIES: {
@@ -47800,11 +48336,9 @@ defExports.smotherAutoGun = {
 };
 defExports.hunterAutoGun2 = {
     LABEL: 'Hunter',
-    BODY: {
-        FOV: 2
-    },
-    COLOR: 16,
+    BODY: { FOV: 2 },
     CONTROLLERS: ['nearestDifferentMaster', 'onlyAcceptInArc'],
+    HAS_NO_RECOIL: true,
     GUNS: [{
         POSITION: [24.2, 7, 1, 0, 0, 0, 0],
         PROPERTIES: {
@@ -47819,15 +48353,16 @@ defExports.hunterAutoGun2 = {
         }
     }]
 };
-
 defExports.hexahedronSquare = {
-    SYNC_TURRET_SKILLS: true,
     SHAPE: 4,
     COLOR: 37,
+    SYNC_TURRET_SKILLS: true,
+    FACING_TYPE: 'toBond',
     TURRETS: [{
         POSITION: [8, -3, 0, 0, 0, 1],
         TYPE: [defExports.squareProp, {
-            COLOR: 39
+            COLOR: 39,
+            FACING_TYPE: 'toBond'
         }]
     }, {
         POSITION: [5.95, -3, 0, 0, 220, 1],
@@ -49219,7 +49754,7 @@ defExports.builderBomber = {
     }, {
         POSITION: [2, 12, 1.1, 18, 0, 180, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.trap, g.block, g.flank, g.tri, g.less_power]),
+            SHOOT_SETTINGS: combineStats([g.trap, g.block, g.flank, g.tri]),
             TYPE: defExports.block,
             STAT_CALCULATOR: gunCalcNames.trap,
             LABEL: 'Builder'
@@ -49692,9 +50227,10 @@ defExports.longStreamAutoGun = {
     }]
 };
 defExports.heptahedronSquare = {
-    SYNC_TURRET_SKILLS: true,
     SHAPE: 4,
     COLOR: 40,
+    FACING_TYPE: 'toBond',
+    SYNC_TURRET_SKILLS: true,
     GUNS: [{
         POSITION: [12, 2.6, 1, 0, -6, 90, 0]
     }, {
@@ -49746,11 +50282,10 @@ defExports.heptahedronSquare = {
 defExports.heptahedron = {
     PARENT: [defExports.genericTank],
     LABEL: 'Heptahedron',
-    DANGER: 9,
-    SIZE: 45,
+    DANGER: 10,
     COLOR: 40,
     SHAPE: 7,
-    FACING_TYPE: ['autospin', { SPEED: .004 }],
+    SIZE: 45,
     BODY: {
         SPEED: 1.375,
         ACCELERATION: base.ACCEL * .475,
@@ -49759,6 +50294,7 @@ defExports.heptahedron = {
         REGEN: base.REGEN * .5,
         FOV: base.FOV * .7
     },
+    FACING_TYPE: ['autospin', { SPEED: .004 }],
     GUNS: [],
     TURRETS: []
 };
@@ -51265,9 +51801,7 @@ defExports.seismograph = {
         POSITION: [30.25, 7, 1, 0, 0, 0, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.sniper, g.bit_less_reload, g.bit_less_damage]),
-            TYPE: [defExports.bullet, {
-                MOTION_TYPE: 'accelerate'
-            }]
+            TYPE: [defExports.bullet, { MOTION_TYPE: 'accelerate' }]
         }
     }, {
         POSITION: [5, 7, -1.6, 8, 0, 0, 0]
@@ -53433,9 +53967,7 @@ defExports.chargerReloader = {
         POSITION: [19, 10, 1.4, 8, 0, 0, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.mach, g.chain, g.sniper, g.charge, g.mach_smaller]),
-            TYPE: [defExports.bullet, {
-                MOTION_TYPE: 'accelerate'
-            }]
+            TYPE: [defExports.bullet, { MOTION_TYPE: 'accelerate' }]
         }
     }]
 };
@@ -55577,9 +56109,7 @@ defExports.azgun = {
         POSITION: [19, 12, 1, 0, 0, 0, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.sniper, g.arty, g.slow]),
-            TYPE: [defExports.bullet, {
-                MOTION_TYPE: 'accelerate'
-            }]
+            TYPE: [defExports.bullet, { MOTION_TYPE: 'accelerate' }]
         }
     }, {
         POSITION: [7, 12, -1.4, 5, 0, 0, 0]
@@ -56017,28 +56547,28 @@ defExports.fogblock = {
         POSITION: [14, 3, 4, 0, 0, 0, 0],
         PROPERTIES: {
             AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.pure_gunner, g.machgun, g.less_reload, g.less_range]),
+            SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.pure_gunner, g.machgun, g.meta, g.less_range]),
             TYPE: [defExports.bullet, { PERSISTS_AFTER_DEATH: true }]
         }
     }, {
         POSITION: [14, 3, 4, 0, 0, 90, 0],
         PROPERTIES: {
             AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.pure_gunner, g.machgun, g.less_reload, g.less_range]),
+            SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.pure_gunner, g.machgun, g.meta, g.less_range]),
             TYPE: [defExports.bullet, { PERSISTS_AFTER_DEATH: true }]
         }
     }, {
         POSITION: [14, 3, 4, 0, 0, 180, 0],
         PROPERTIES: {
             AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.pure_gunner, g.machgun, g.less_reload, g.less_range]),
+            SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.pure_gunner, g.machgun, g.meta, g.less_range]),
             TYPE: [defExports.bullet, { PERSISTS_AFTER_DEATH: true }]
         }
     }, {
         POSITION: [14, 3, 4, 0, 0, 270, 0],
         PROPERTIES: {
             AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.pure_gunner, g.machgun, g.less_reload, g.less_range]),
+            SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.pure_gunner, g.machgun, g.meta, g.less_range]),
             TYPE: [defExports.bullet, { PERSISTS_AFTER_DEATH: true }]
         }
     }]
@@ -61831,123 +62361,29 @@ defExports.twinLauncher = {
         POSITION: [10, 15.2, 1.64, -4.4, 0, 0, 0]
     }]
 };
-defExports.foamBullet = {
-    PARENT: [defExports.bullet],
-    LABEL: 'Bubble',
-    GUNS: [{
-        POSITION: [1, 1, 1, 0, 0, -45, 1],
-        PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.basic, g.weak, g.no_recoil, g.half_damage, g.less_damage]),
-            TYPE: defExports.bullet
-        }
-    }, {
-        POSITION: [1, 1, 1, 0, 0, -25, 1.071],
-        PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.basic, g.weak, g.no_recoil, g.half_damage, g.less_damage]),
-            TYPE: defExports.bullet
-        }
-    }, {
-        POSITION: [1, 1, 1, 0, 0, -5, 1.143],
-        PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.basic, g.weak, g.no_recoil, g.half_damage, g.less_damage]),
-            TYPE: defExports.bullet
-        }
-    }, {
-        POSITION: [1, 1, 1, 0, 0, 0, 1.214],
-        PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.basic, g.weak, g.no_recoil, g.half_damage, g.half_damage]),
-            TYPE: defExports.bullet
-        }
-    }, {
-        POSITION: [1, 1, 1, 0, 0, 5, 1.286],
-        PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.basic, g.weak, g.no_recoil, g.half_damage, g.half_damage]),
-            TYPE: defExports.bullet
-        }
-    }, {
-        POSITION: [1, 1, 1, 0, 0, 25, 1.357],
-        PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.basic, g.weak, g.no_recoil, g.half_damage, g.less_damage]),
-            TYPE: defExports.bullet
-        }
-    }, {
-        POSITION: [1, 1, 1, 0, 0, 45, 1.429],
-        PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.basic, g.weak, g.no_recoil, g.half_damage, g.less_damage]),
-            TYPE: defExports.bullet
-        }
-    }, {
-        POSITION: [1, 1, 1, 0, 0, 45, 1.5],
-        PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.basic, g.weak, g.no_recoil, g.half_damage, g.less_damage]),
-            TYPE: defExports.bullet
-        }
-    }, {
-        POSITION: [1, 1, 1, 0, 0, 25, 1.571],
-        PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.basic, g.weak, g.no_recoil, g.half_damage, g.half_damage]),
-            TYPE: defExports.bullet
-        }
-    }, {
-        POSITION: [1, 1, 1, 0, 0, 5, 1.643],
-        PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.basic, g.weak, g.no_recoil, g.half_damage, g.half_damage]),
-            TYPE: defExports.bullet
-        }
-    }, {
-        POSITION: [1, 1, 1, 0, 0, 0, 1.714],
-        PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.basic, g.weak, g.no_recoil, g.half_damage, g.half_damage]),
-            TYPE: defExports.bullet
-        }
-    }, {
-        POSITION: [1, 1, 1, 0, 0, -5, 1.786],
-        PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.basic, g.weak, g.no_recoil, g.half_damage, g.less_damage]),
-            TYPE: defExports.bullet
-        }
-    }, {
-        POSITION: [1, 1, 1, 0, 0, -25, 1.857],
-        PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.basic, g.weak, g.no_recoil, g.half_damage, g.less_damage]),
-            TYPE: defExports.bullet
-        }
-    }, {
-        POSITION: [1, 1, 1, 0, 0, -45, 1.929],
-        PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.basic, g.weak, g.no_recoil, g.half_damage, g.less_damage]),
-            TYPE: defExports.bullet
-        }
-    }, {
-        POSITION: [1, 1, 1, 0, 0, 160, 1], // 2
-        PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.basic, g.weak, g.no_recoil, g.slow, g.bit_slow]),
-            TYPE: defExports.bullet
-        }
-    }, {
-        POSITION: [1, 1, 1, 0, 0, 200, 1.5], // 2.071
-        PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.basic, g.weak, g.no_recoil, g.slow, g.slow]),
-            TYPE: defExports.bullet
-        }
-    }]
-};
+defExports.foamBullet = (() => {
+    let properties = {
+        AUTOFIRE: true,
+        SHOOT_SETTINGS: combineStats([g.basic, g.gunner, g.less_reload, g.half_spread, g.meta, g.lower_power, g.less_damage, g.half_speed]),
+        TYPE: defExports.bullet
+    };
+    return {
+        PARENT: [defExports.bullet],
+        LABEL: 'Bubble',
+        HAS_NO_RECOIL: true,
+        GUNS: function(out = []) {
+            for (let i = 0; i < 7; i++) out.push({
+                POSITION: [0, 2.5, 1, 0, 0, lerp(-45, 45, i/7), .75 + i/14],
+                PROPERTIES: properties
+            });
+            for (let i = 0; i < 7; i++) out.push({
+                POSITION: [0, 2.5, 1, 0, 0, lerp(45, -45, i/7), .75 + (i + 7)/14],
+                PROPERTIES: properties
+            });
+            return out;
+        }()
+    }
+})();
 defExports.foamGun = {
     PARENT: [defExports.genericTank],
     LABEL: 'Foam Gun',
@@ -61955,7 +62391,7 @@ defExports.foamGun = {
     GUNS: [{
         POSITION: [10, 10, 1.2, 8, 0, 0, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.mach, g.mach_smaller, g.half_reload, g.one_third_reload]),
+            SHOOT_SETTINGS: combineStats([g.basic, g.mach, g.mach_smaller, g.less_reload]),
             TYPE: defExports.foamBullet
         }
     }]
@@ -62123,18 +62559,39 @@ defExports.blockMusket = {
         }
     }]
 };
+defExports.bubbleBullet = (() => {
+    let properties = {
+        AUTOFIRE: true,
+        SHOOT_SETTINGS: combineStats([g.basic, g.gunner, g.less_reload, g.half_spread, g.meta, g.lower_power, g.half_speed]),
+        TYPE: defExports.bullet
+    };
+    return {
+        PARENT: [defExports.bullet],
+        LABEL: 'Bubble',
+        HAS_NO_RECOIL: true,
+        GUNS: function(out = []) {
+            for (let i = 0; i < 10; i++) out.push({
+                POSITION: [0, 2.5, 1, 0, 0, lerp(-45, 45, i/10), .75 + i/20],
+                PROPERTIES: properties
+            });
+            for (let i = 0; i < 10; i++) out.push({
+                POSITION: [0, 2.5, 1, 0, 0, lerp(45, -45, i/10), .75 + (i + 10)/20],
+                PROPERTIES: properties
+            });
+            return out;
+        }()
+    }
+})();
 defExports.bubbleGun = {
     PARENT: [defExports.genericTank],
     LABEL: 'Bubble Gun',
     DANGER: 7,
-    BODY: {
-        ACCELERATION: base.ACCEL * .9
-    },
+    BODY: { ACCELERATION: base.ACCEL * .9 },
     GUNS: [{
         POSITION: [12, 9, 1.2, 8, 0, 0, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.mach, g.half_reload, g.bit_less_reload]),
-            TYPE: defExports.foamBullet
+            SHOOT_SETTINGS: combineStats([g.basic, g.mach, g.half_reload, g.damage_p30]),
+            TYPE: defExports.bubbleBullet
         }
     }]
 };
@@ -63730,32 +64187,6 @@ defExports.heatRocketeer = {
         }
     }]
 };
-defExports.missilePulsar = {
-    PARENT: [defExports.missile],
-    GUNS: [{
-        POSITION: [14, 6, 1, 0, -2, 130, 0],
-        PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.basic, g.skim, g.skim_missile]),
-            TYPE: [defExports.bullet, {
-                PERSISTS_AFTER_DEATH: true
-            }],
-            STAT_CALCULATOR: gunCalcNames.thruster,
-            COLOR_OVERRIDE: 2
-        }
-    }, {
-        POSITION: [14, 6, 1, 0, 2, 230, 0],
-        PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.basic, g.skim, g.skim_missile]),
-            TYPE: [defExports.bullet, {
-                PERSISTS_AFTER_DEATH: true
-            }],
-            STAT_CALCULATOR: gunCalcNames.thruster,
-            COLOR_OVERRIDE: 2
-        }
-    }]
-};
 defExports.pulsar = {
     PARENT: [defExports.genericTank],
     LABEL: 'Pulsar',
@@ -63771,15 +64202,15 @@ defExports.pulsar = {
         SPEED: base.SPEED * .3,
         ACCELERATION: base.ACCEL * .3
     },
+    WEAPON_COLOR: 2,
     GUNS: [{
         POSITION: [5, 7, -0.5, 4.5, 0, 180, 0]
     }, {
         POSITION: [11.5, 7.5, 1, -3, 0, 180, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.arty, g.arty, g.skim, g.more_reload, g.less_range, g.less_range]),
-            TYPE: defExports.missilePulsar,
-            STAT_CALCULATOR: gunCalcNames.sustained,
-            COLOR_OVERRIDE: 2
+            TYPE: defExports.missile,
+            STAT_CALCULATOR: gunCalcNames.sustained
         }
     }]
 };
@@ -64368,7 +64799,7 @@ defExports.crushCrasher = {
         DENSITY: 12,
         RESIST: 4
     },
-	ON_DEAD: function({sockets, ran, Entity}){
+	ON_DEAD: function({ sockets, ran, Entity }) {
 		let x = this.x,
 			y = this.y;
 		for (let i = 0; i < 3; i++) {
@@ -64676,6 +65107,7 @@ defExports.semiCrushSentry = {
         DENSITY: base.DENSITY * 1.25
     },
     SKILL: setSkill(7, 5, 6, 5, 6, 6, 7, 0, 6, 0),
+    WEAPON_COLOR: 6,
     GUNS: [{
         POSITION: [5, 7, -0.5, 4.5, 0, 180, 0]
     }, {
@@ -65082,281 +65514,6 @@ defExports.poisonBladeSentryAI = makeSentryAI(defExports.poisonBladeSentry, {
         ['liteToBasePoisonDeltrablade', 15, true]
     ]
 });
-defExports.colliderMachTurret = {
-    BODY: { FOV: 2 },
-    CONTROLLERS: ['nearestDifferentMaster'],
-    COLOR: 16,
-    HAS_NO_RECOIL: true,
-    GUNS: [{
-        POSITION: [12, 10, 1.4, 8, 0, 0, 0],
-        PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.mach, g.mach_smaller, g.half_power]),
-            TYPE: defExports.bullet,
-            COLOR_OVERRIDE: 13
-        }
-    }],
-    PROPS: [{
-        POSITION: [.6, 0, 0, 0, 1],
-        SHAPE: 0,
-        COLOR: 6
-    }]
-};
-defExports.colliderDroneA = {
-    PARENT: [defExports.drone],
-    SHAPE: 102
-};
-defExports.colliderShardDroneThing = {
-    PARENT: [defExports.autoSwarm],
-    SHAPE: 111,
-    PERSISTS_AFTER_DEATH: true
-};
-defExports.colliderDroneB = {
-    PARENT: [defExports.drone],
-    SHAPE: 107,
-    GUNS: []
-};
-for (let i = 0; i < 3; i++) defExports.colliderDroneB.GUNS.push({
-    POSITION: [2, 16, 1, 0, 0, i * 120, 0],
-    PROPERTIES: {
-        SHOOT_SETTINGS: combineStats([g.swarm, g.battle, g.carrier, g.spam, g.bn4d]),
-        TYPE: defExports.colliderShardDroneThing,
-        STAT_CALCULATOR: gunCalcNames.sustained,
-        SHOOT_ON_DEATH: true,
-        CAN_SHOOT: false,
-        SKIN: 15
-    }
-});
-defExports.collider = {
-    PARENT: [defExports.genericTank],
-    LABEL: 'Collider',
-    SIZE: 28,
-    DANGER: 8,
-    SHAPE: 107,
-    COLOR: 14,
-    BODY: {
-        HEALTH: 800,
-        DAMAGE: base.DAMAGE * 1.25,
-        REGEN: base.REGEN * .5,
-        SPEED: base.SPEED * .15,
-        ACCELERATION: base.ACCEL * .275
-    },
-    GUNS: [{
-        POSITION: [3, 5, 1.2, 8, 0, 25.714, 0],
-        PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.drone, g.over, g.summon, g.half_reload, g.less_reload, g.bigger, g.bigger, g.bn2d]),
-            TYPE: defExports.colliderDroneB,
-            AUTOFIRE: true,
-            SYNCS_SKILLS: true,
-            STAT_CALCULATOR: gunCalcNames.drone,
-            MAX_CHILDREN: 5,
-            WAIT_TO_CYCLE: true,
-            COLOR_OVERRIDE: 14
-        }
-    }, {
-        POSITION: [3, 5, 1.2, 8, 0, 334.286, 0],
-        PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.drone, g.over, g.summon, g.half_reload, g.less_reload, g.bigger, g.bigger, g.bn2d]),
-            TYPE: defExports.colliderDroneB,
-            AUTOFIRE: true,
-            SYNCS_SKILLS: true,
-            STAT_CALCULATOR: gunCalcNames.drone,
-            MAX_CHILDREN: 5,
-            WAIT_TO_CYCLE: true,
-            COLOR_OVERRIDE: 14
-        }
-    }, {
-        POSITION: [1.5, 5, 1.2, -2, 6, 154.286, 0],
-        PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.drone, g.over, g.summon, g.half_reload, g.bn3d]),
-            TYPE: defExports.colliderDroneA,
-            AUTOFIRE: true,
-            SYNCS_SKILLS: true,
-            STAT_CALCULATOR: gunCalcNames.drone,
-            MAX_CHILDREN: 5,
-            WAIT_TO_CYCLE: true,
-            COLOR_OVERRIDE: 4
-        }
-    }, {
-        POSITION: [1.5, 5, 1.2, -2, -6, 205.714, 0],
-        PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.drone, g.over, g.summon, g.half_reload, g.bn3d]),
-            TYPE: defExports.colliderDroneA,
-            AUTOFIRE: true,
-            SYNCS_SKILLS: true,
-            STAT_CALCULATOR: gunCalcNames.drone,
-            MAX_CHILDREN: 5,
-            WAIT_TO_CYCLE: true,
-            COLOR_OVERRIDE: 4
-        }
-    }],
-    TURRETS: [{
-        POSITION: [4.5, 6.5, 0, 0, 360, 1],
-        TYPE: defExports.colliderMachTurret
-    }, {
-        POSITION: [4.5, 6, 2, 45, 360, 1],
-        TYPE: defExports.colliderMachTurret
-    }, {
-        POSITION: [4.5, 6, -2, -45, 360, 1],
-        TYPE: defExports.colliderMachTurret
-    }]
-};
-defExports.colliderChillMachTurret = {
-    BODY: { FOV: 2 },
-    CONTROLLERS: ['nearestDifferentMaster'],
-    COLOR: 16,
-    HAS_NO_RECOIL: true,
-    GUNS: [{
-        POSITION: [12, 10, 1.4, 8, 0, 0, 0],
-        PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.mach, g.mach_smaller, g.half_power]),
-            TYPE: [defExports.bullet, { ON_DEALT_DAMAGE: (me, them) => ice(them, 1, 0.5) }]
-        }
-    }],
-    PROPS: [{
-        POSITION: [.6, 0, 0, 0, 1],
-        SHAPE: 0,
-        COLOR: 6
-    }]
-};
-defExports.icecolliderDroneA = {
-    PARENT: [defExports.drone],
-    SHAPE: 102,
-    ON_DEALT_DAMAGE: (me, them) => ice(them, 1, 1),
-    PROPS: [makeAura(217)]
-};
-defExports.icecolliderShardDroneThing = {
-    PARENT: [defExports.autoSwarm],
-    SHAPE: 111,
-    PERSISTS_AFTER_DEATH: true,
-    ON_DEALT_DAMAGE: (me, them) => ice(them, 1, 1),
-    PROPS: [makeAura(217)]
-};
-defExports.icecolliderDrone = {
-    PARENT: [defExports.drone],
-    SHAPE: 107,
-    ON_DEALT_DAMAGE: (me, them) => ice(them, 1, 1),
-    PROPS: [makeAura(217)],
-    GUNS: []
-};
-for (let i = 0; i < 3; i++) defExports.icecolliderDrone.GUNS.push({
-    POSITION: [2, 16, 1, 0, 0, i * 120, 0],
-    PROPERTIES: {
-        SHOOT_SETTINGS: combineStats([g.swarm, g.battle, g.carrier, g.spam, g.bn4d]),
-        TYPE: defExports.icecolliderShardDroneThing,
-        STAT_CALCULATOR: gunCalcNames.sustained,
-        SHOOT_ON_DEATH: true,
-        CAN_SHOOT: false,
-        SKIN: 15,
-        COLOR: 217
-    }
-});
-defExports.icecollider = {
-    PARENT: [defExports.genericTank],
-    LABEL: 'Ice Collider',
-    SIZE: 28,
-    DANGER: 8,
-    SHAPE: 107,
-    COLOR: 217,
-    BODY: {
-        HEALTH: 1000,
-        DAMAGE: base.DAMAGE * 1.5,
-        REGEN: base.REGEN * .5,
-        SPEED: base.SPEED * .15,
-        ACCELERATION: base.ACCEL * .275
-    },
-    ON_DEALT_DAMAGE: (me, them) => ice(them, 2, 2),
-    GUNS: [{
-        POSITION: [3, 5, 1.2, 8, 0, 25.714, 0],
-        PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.drone, g.over, g.summon, g.half_reload, g.less_reload, g.bigger, g.bigger, g.bn2d]),
-            TYPE: defExports.icecolliderDrone,
-            AUTOFIRE: true,
-            SYNCS_SKILLS: true,
-            STAT_CALCULATOR: gunCalcNames.drone,
-            MAX_CHILDREN: 5,
-            WAIT_TO_CYCLE: true
-        }
-    }, {
-        POSITION: [3, 5, 1.2, 8, 0, 334.286, 0],
-        PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.drone, g.over, g.summon, g.half_reload, g.less_reload, g.bigger, g.bigger, g.bn2d]),
-            TYPE: defExports.icecolliderDrone,
-            AUTOFIRE: true,
-            SYNCS_SKILLS: true,
-            STAT_CALCULATOR: gunCalcNames.drone,
-            MAX_CHILDREN: 5,
-            WAIT_TO_CYCLE: true
-        }
-    }, {
-        POSITION: [1.5, 5, 1.2, -2, 6, 154.286, 0],
-        PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.drone, g.over, g.summon, g.half_reload, g.bn3d]),
-            TYPE: defExports.icecolliderDroneA,
-            AUTOFIRE: true,
-            SYNCS_SKILLS: true,
-            STAT_CALCULATOR: gunCalcNames.drone,
-            MAX_CHILDREN: 5,
-            WAIT_TO_CYCLE: true
-        }
-    }, {
-        POSITION: [1.5, 5, 1.2, -2, -6, 205.714, 0],
-        PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.drone, g.over, g.summon, g.half_reload, g.bn3d]),
-            TYPE: defExports.icecolliderDroneA,
-            AUTOFIRE: true,
-            SYNCS_SKILLS: true,
-            STAT_CALCULATOR: gunCalcNames.drone,
-            MAX_CHILDREN: 5,
-            WAIT_TO_CYCLE: true
-        }
-    }],
-    TURRETS: [{
-        POSITION: [4.5, 6.5, 0, 0, 360, 1],
-        TYPE: defExports.colliderChillMachTurret
-    }, {
-        POSITION: [4.5, 6, 2, 45, 360, 1],
-        TYPE: defExports.colliderChillMachTurret
-    }, {
-        POSITION: [4.5, 6, -2, -45, 360, 1],
-        TYPE: defExports.colliderChillMachTurret
-    }],
-    PROPS: [makeAura(217)]
-};
-defExports.colliderAI = makeBossAI(defExports.collider, {
-    value: 4e5,
-    controllers: ['nearestDifferentMaster', 'mapTargetToGoal'],
-    skill: setSkill(0, 8, 5, 7, 7, 8, 5, 0, 0, 0),
-    evolutions: [['baseToIceCollider', 100]],
-    onDead: function({ sockets, ran, Entity }) {
-		let names = ran.chooseBossName("c", 3);
-		for (let i = 0; i < 3; i++) {
-			let boss = new Entity({
-				x: this.x,
-				y: this.y
-			});
-			boss.team = this.team;
-			boss.define(Class.messengerAI);
-            boss.name = names[i];
-		}
-	}
-})
-defExports.icecolliderAI = makeBossAI(defExports.icecollider, {
-    value: 6e5,
-    controllers: ['nearestDifferentMaster', 'mapTargetToGoal'],
-    skill: setSkill(0, 8, 5, 7, 7, 8, 5, 0, 0, 0),
-    onDead: function({ sockets, ran, Entity }) {
-		let names = ran.chooseBossName("c", 3);
-		for (let i = 0; i < 3; i++) {
-			let boss = new Entity({
-				x: this.x,
-				y: this.y
-			});
-			boss.team = this.team;
-			boss.define(Class.icemessengerAI);
-            boss.name = names[i];
-		}
-	}
-})
 defExports.bentMachine = {
     PARENT: [defExports.genericTank],
     LABEL: 'Bent Machine',
@@ -65730,75 +65887,52 @@ defExports.messenger = {
         TYPE: defExports.messengerStreamTurret
     }]
 };
-defExports.icemessengerStreamTurret = {
-    LABEL: 'Streamliner',
-    BODY: {
-        FOV: 2
-    },
-    CONTROLLERS: ['canRepel', 'onlyAcceptInArc', 'mapAltToFire', 'nearestDifferentMaster'],
-    COLOR: 16,
+defExports.iceMessengerStreamTurret = {
+    PARENT: [defExports.turretParent],
+    LABEL: 'Skateliner',
+    BODY: { FOV: 2 },
     HAS_NO_RECOIL: true,
     GUNS: [{
         POSITION: [13, 8, 1, 12, 0, 0, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.stream, g.smother, g.half_reload, g.bit_slow]),
-            TYPE: [defExports.bullet, {
-                ON_DEALT_DAMAGE: (me, them) => {
-                    ice(them, 1, 0.5);
-                }
-            }]
+            SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.stream, g.half_reload, g.bit_slow]),
+            TYPE: [defExports.bullet, { ON_DEALT_DAMAGE: (me, them) => ice(them, 1, .5) }]
         }
     }, {
         POSITION: [13, 8, 1, 10, 0, 0, .2],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.stream, g.smother, g.half_reload, g.bit_slow]),
-            TYPE: [defExports.bullet, {
-                ON_DEALT_DAMAGE: (me, them) => {
-                    ice(them, 1, 0.5);
-                }
-            }]
+            SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.stream, g.half_reload, g.bit_slow]),
+            TYPE: [defExports.bullet, { ON_DEALT_DAMAGE: (me, them) => ice(them, 1, .5) }]
         }
     }, {
         POSITION: [13, 8, 1, 8, 0, 0, .4],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.stream, g.smother, g.half_reload, g.bit_slow]),
-            TYPE: [defExports.bullet, {
-                ON_DEALT_DAMAGE: (me, them) => {
-                    ice(them, 1, 0.5);
-                }
-            }]
+            SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.stream, g.half_reload, g.bit_slow]),
+            TYPE: [defExports.bullet, { ON_DEALT_DAMAGE: (me, them) => ice(them, 1, .5) }]
         }
     }, {
         POSITION: [13, 8, 1, 6, 0, 0, .6],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.stream, g.smother, g.half_reload, g.bit_slow]),
-            TYPE: [defExports.bullet, {
-                ON_DEALT_DAMAGE: (me, them) => {
-                    ice(them, 1, 0.5);
-                }
-            }]
+            SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.stream, g.half_reload, g.bit_slow]),
+            TYPE: [defExports.bullet, { ON_DEALT_DAMAGE: (me, them) => ice(them, 1, .5) }]
         }
     }, {
         POSITION: [13, 8, 1, 4, 0, 0, .8],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.stream, g.smother, g.half_reload, g.bit_slow]),
-            TYPE: [defExports.bullet, {
-                ON_DEALT_DAMAGE: (me, them) => {
-                    ice(them, 1, 0.5);
-                }
-            }]
+            SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.stream, g.half_reload, g.bit_slow]),
+            TYPE: [defExports.bullet, { ON_DEALT_DAMAGE: (me, them) => ice(them, 1, .5) }]
         }
     }, {
         POSITION: [6.5, 11, -1.6, 4.9, 0, 0, 0]
     }]
 };
-defExports.icemessenger = {
+defExports.iceMessenger = {
     PARENT: [defExports.genericTank],
     LABEL: 'Ice Messenger',
-    SIZE: 22,
-    DANGER: 8,
+    DANGER: 9,
     SHAPE: 111,
     COLOR: 217,
+    SIZE: 22,
     BODY: {
         FOV: base.FOV * 1.15,
         HEALTH: 900,
@@ -65807,136 +65941,65 @@ defExports.icemessenger = {
         SPEED: base.SPEED * .3,
         ACCELERATION: base.ACCEL * .3
     },
-    ON_DEALT_DAMAGE: (me, them) => {
-        ice(them, 2, 2);
-    },
+    ON_DEALT_DAMAGE: (me, them) => ice(them, 2, 2),
     GUNS: [{
         POSITION: [2, 10, 1.2, 8, 3, 123, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.drone, g.over, g.half_reload, g.half_reload, g.bit_slow, g.less_power]),
-            TYPE: defExports.icecolliderDrone,
+            TYPE: defExports.iceColliderDrone,
             AUTOFIRE: true,
             SYNCS_SKILLS: true,
             STAT_CALCULATOR: gunCalcNames.drone,
             MAX_CHILDREN: 4,
-            WAIT_TO_CYCLE: true,
+            WAIT_TO_CYCLE: true
         }
     }, {
         POSITION: [2, 10, 1.2, 8, -3, 237, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.drone, g.over, g.half_reload, g.half_reload, g.bit_slow, g.less_power]),
-            TYPE: defExports.icecolliderDrone,
+            TYPE: defExports.iceColliderDrone,
             AUTOFIRE: true,
             SYNCS_SKILLS: true,
             STAT_CALCULATOR: gunCalcNames.drone,
             MAX_CHILDREN: 4,
-            WAIT_TO_CYCLE: true,
+            WAIT_TO_CYCLE: true
         }
     }],
     TURRETS: [{
         POSITION: [9, 0, 0, 0, 360, 1],
-        TYPE: defExports.icemessengerStreamTurret,
+        TYPE: defExports.iceMessengerStreamTurret
     }],
     PROPS: [makeAura(217)],
 };
-defExports.messengerAI = {
-    PARENT: [defExports.messenger],
-    TYPE: 'miniboss',
-    VARIES_IN_SIZE: true,
-    LEVEL: 60,
-    VALUE: 4e5,
-    CONTROLLERS: ['nearestDifferentMaster', 'mapTargetToGoal'],
-    AI: {
-        BLIND: true
-    },
-    HITS_OWN_TYPE: 'hard',
-    SKILL: setSkill(0, 8, 5, 7, 7, 8, 5, 0, 0, 0),
-    BROADCAST_MESSAGE: 'A Messenger has been defeated!'
-};
-defExports.icemessengerAI = {
-    PARENT: [defExports.icemessenger],
-    TYPE: 'miniboss',
-    VARIES_IN_SIZE: true,
-    LEVEL: 60,
-    VALUE: 4e5,
-    CONTROLLERS: ['nearestDifferentMaster', 'mapTargetToGoal'],
-    AI: {
-        BLIND: true
-    },
-    HITS_OWN_TYPE: 'hard',
-    SKILL: setSkill(0, 8, 5, 7, 7, 8, 5, 0, 0, 0),
-    BROADCAST_MESSAGE: 'An Ice Messenger has been defeated!'
-};
-defExports.leviathanAI = {
-    PARENT: [defExports.leviathan],
-    TYPE: 'miniboss',
-    VARIES_IN_SIZE: true,
-    LEVEL: 60,
-    VALUE: 4e5,
-    CONTROLLERS: ['nearestDifferentMaster', 'minion' /*, 'fleeAtLowHealth'*/, 'canRepel'],
-    AI: {
-        BLIND: true
-    },
-    HITS_OWN_TYPE: 'hard',
-    SKILL: setSkill(0, 8, 5, 7, 7, 8, 5, 0, 0, 0),
-    BROADCAST_MESSAGE: 'A Leviathan has been defeated!'
-};
-defExports.derogatorAI = {
-    PARENT: [defExports.derogator],
-    TYPE: 'miniboss',
-    VARIES_IN_SIZE: true,
-    LEVEL: 60,
-    VALUE: 4e5,
-    CONTROLLERS: ['nearestDifferentMaster', 'minion' /*, 'fleeAtLowHealth'*/, 'canRepel'],
-    AI: {
-        BLIND: true
-    },
-    HITS_OWN_TYPE: 'hard',
-    SKILL: setSkill(0, 8, 5, 7, 7, 8, 5, 0, 0, 0),
-    BROADCAST_MESSAGE: 'A Derogator has been defeated!'
-};
-defExports.blitzkriegAI = {
-    PARENT: [defExports.blitzkrieg],
-    TYPE: 'miniboss',
-    VARIES_IN_SIZE: true,
-    LEVEL: 60,
-    VALUE: 4e5,
-    CONTROLLERS: ['nearestDifferentMaster', 'minion' /*, 'fleeAtLowHealth'*/, 'canRepel'],
-    AI: {
-        BLIND: true
-    },
-    HITS_OWN_TYPE: 'hard',
-    SKILL: setSkill(0, 8, 6, 7, 7, 8, 7, 3, 0, 0),
-    BROADCAST_MESSAGE: 'A Blitzkrieg has been defeated!'
-};
-defExports.hexadecagorAI = {
-    PARENT: [defExports.hexadecagor],
-    TYPE: 'miniboss',
-    VARIES_IN_SIZE: true,
-    LEVEL: 60,
-    VALUE: 4e5,
-    CONTROLLERS: ['nearestDifferentMaster', 'minion' /*, 'fleeAtLowHealth'*/, 'canRepel'],
-    AI: {
-        BLIND: true
-    },
-    HITS_OWN_TYPE: 'hard',
-    SKILL: setSkill(0, 8, 5, 7, 7, 8, 5, 0, 0, 0),
-    BROADCAST_MESSAGE: 'A Hexadecagor has been defeated!'
-};
-defExports.demolisherAI = {
-    PARENT: [defExports.demolisher],
-    TYPE: 'miniboss',
-    VARIES_IN_SIZE: true,
-    LEVEL: 60,
-    VALUE: 4e5,
-    CONTROLLERS: ['nearestDifferentMaster', 'minion' /*, 'fleeAtLowHealth'*/, 'canRepel'],
-    AI: {
-        BLIND: true
-    },
-    HITS_OWN_TYPE: 'hard',
-    SKILL: setSkill(0, 8, 5, 7, 7, 8, 5, 0, 0, 0),
-    BROADCAST_MESSAGE: 'A Demolisher has been defeated!'
-};
+defExports.messengerAI = makeBossAI(defExports.messenger, {
+    value: 4e5,
+    skill: setSkill(0, 8, 5, 7, 7, 8, 5, 0, 0, 0)
+});
+defExports.iceMessengerAI = makeBossAI(defExports.iceMessenger, {
+    value: 4e5,
+    skill: setSkill(0, 8, 5, 7, 7, 8, 5, 0, 0, 0)
+});
+defExports.leviathanAI = makeBossAI(defExports.leviathan, {
+    value: 4e5,
+    skill: setSkill(0, 8, 5, 7, 7, 8, 5, 0, 0, 0)
+});
+defExports.derogatorAI = makeBossAI(defExports.derogator, {
+    value: 4e5,
+    skill: setSkill(0, 8, 5, 7, 7, 8, 5, 0, 0, 0)
+});
+defExports.blitzkriegAI = makeBossAI(defExports.blitzkrieg, {
+    value: 4e5,
+    controllers: ['nearestDifferentMaster', 'mapTargetToGoal', 'canRepel'],
+    skill: setSkill(0, 8, 6, 7, 7, 8, 7, 3, 0, 0)
+});
+defExports.hexadecagorAI = makeBossAI(defExports.hexadecagor, {
+    value: 4e5,
+    skill: setSkill(0, 8, 5, 7, 7, 8, 5, 0, 0, 0)
+});
+defExports.demolisherAI = makeBossAI(defExports.demolisher, {
+    value: 4e5,
+    skill: setSkill(0, 8, 5, 7, 7, 8, 5, 0, 0, 0)
+});
 defExports.hexashipAI = makeBossAI(defExports.hexaship, { skill: setSkill(0, 8, 5, 7, 7, 8, 5, 0, 0, 0) });
 defExports.hexashipAIWeak = makeBossAI(defExports.hexaship, {
     value: 25e4,
@@ -66439,20 +66502,10 @@ defExports.trapperCloser = {
         }
     }]
 };
-defExports.gunshipAI = {
-    PARENT: [defExports.gunship],
-    TYPE: 'miniboss',
-    VARIES_IN_SIZE: true,
-    LEVEL: 60,
-    VALUE: 4e5,
-    CONTROLLERS: ['nearestDifferentMaster', 'minion', 'canRepel'],
-    AI: {
-        NO_LEAD: true
-    },
-    HITS_OWN_TYPE: 'hard',
-    SKILL: setSkill(0, 8, 5, 7, 7, 8, 5, 0, 0, 0),
-    BROADCAST_MESSAGE: 'A Gunship has been defeated!'
-};
+defExports.gunshipAI = makeBossAI(defExports.gunship, {
+    value: 4e5,
+    skill: setSkill(0, 8, 5, 7, 7, 8, 5, 0, 0, 0),
+});
 defExports.autoTriplet = makeAuto(defExports.triplet, { label: 'Autolet' });
 defExports.tripleShotSniper = {
     PARENT: [defExports.genericTank],
@@ -66742,9 +66795,7 @@ defExports.spindriftGun = {
         POSITION: [18, 11, 1.3, 0, 0, 0, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.double_reload, g.auto, g.more_power]),
-            TYPE: [defExports.bullet, {
-                MOTION_TYPE: 'accelerate'
-            }]
+            TYPE: [defExports.bullet, { MOTION_TYPE: 'accelerate' }]
         }
     }]
 };
@@ -66957,20 +67008,10 @@ defExports.trapeFighter = {
         }
     }]
 };
-defExports.trapeFighterAI = {
-    PARENT: [defExports.trapeFighter],
-    TYPE: 'miniboss',
-    VARIES_IN_SIZE: true,
-    LEVEL: 60,
-    VALUE: 4e5,
-    CONTROLLERS: ['nearestDifferentMaster', 'minion', 'canRepel'],
-    AI: {
-        NO_LEAD: true
-    },
-    HITS_OWN_TYPE: 'hard',
-    SKILL: setSkill(0, 8, 5, 7, 7, 8, 5, 0, 0, 0),
-    BROADCAST_MESSAGE: 'A Trape-Fighter has been defeated!'
-};
+defExports.trapeFighterAI = makeBossAI(defExports.trapeFighter, {
+    value: 4e5,
+    skill: setSkill(0, 8, 5, 7, 7, 8, 5, 0, 0, 0)
+});
 defExports.visUltimaDrone = {
     PARENT: [defExports.drone],
     SHAPE: 114
@@ -67016,20 +67057,11 @@ defExports.visUltima = {
         }]
     }]
 };
-defExports.visUltimaAI = {
-    PARENT: [defExports.visUltima],
-    TYPE: 'miniboss',
-    VARIES_IN_SIZE: true,
-    LEVEL: 60,
-    VALUE: 25e4,
-    CONTROLLERS: ['nearestDifferentMaster', 'minion', 'canRepel'],
-    AI: {
-        NO_LEAD: true
-    },
-    HITS_OWN_TYPE: 'hard',
-    SKILL: setSkill(0, 8, 5, 7, 7, 8, 5, 0, 0, 0),
-    BROADCAST_MESSAGE: 'A Vis Ultima dictum usurpavit!'
-};
+defExports.visUltimaAI = makeBossAI(defExports.visUltima, {
+    value: 25e4,
+    skill: setSkill(0, 8, 5, 7, 7, 8, 5, 0, 0, 0),
+    broadcastMessage: 'A Vis Ultima dictum usurpavit!'
+});
 defExports.spawnerContagion = {
     PARENT: [defExports.genericTank],
     LABEL: 'Protist',
@@ -68868,7 +68900,7 @@ defExports.wideSail = {
             TYPE: defExports.bullet
         }
     }, {
-        POSITION: [6, 5, .6, 5.5, 6, 24, 0],
+        POSITION: [6, 5, .6, 5.5, 6, 24, .5],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.swarm, g.less_reload, g.bigger, g.bent, g.bit_less_reload]),
             TYPE: defExports.swarm,
@@ -68882,7 +68914,7 @@ defExports.wideSail = {
             STAT_CALCULATOR: gunCalcNames.swarm
         }
     }, {
-        POSITION: [6, 5, .6, 6, 5.5, 15.2, .5],
+        POSITION: [6, 5, .6, 6, 5.5, 15.2, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.swarm, g.less_reload, g.bigger, g.bent, g.bit_less_reload]),
             TYPE: defExports.swarm,
@@ -70057,77 +70089,6 @@ defExports.hotshotArtillery = {
             SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.hotshot, g.arty, g.little_bit_bigger]),
             TYPE: defExports.bullet,
             LABEL: 'Primary'
-        }
-    }]
-};
-defExports.twinStream = {
-    PARENT: [defExports.genericTank],
-    LABEL: 'Twinliner',
-    DANGER: 8,
-    BODY: {
-        FOV: base.FOV * 1.3,
-        SPEED: base.SPEED * .9,
-        ACCELERATION: base.ACCEL * .8
-    },
-    GUNS: [{
-        POSITION: [23, 8, 1, 0, 5.5, 0, 0],
-        PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.stream, g.twin]),
-            TYPE: defExports.bullet
-        }
-    }, {
-        POSITION: [21, 8, 1, 0, 5.5, 0, .2],
-        PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.stream, g.twin]),
-            TYPE: defExports.bullet
-        }
-    }, {
-        POSITION: [19, 8, 1, 0, 5.5, 0, .4],
-        PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.stream, g.twin]),
-            TYPE: defExports.bullet
-        }
-    }, {
-        POSITION: [17, 8, 1, 0, 5.5, 0, .6],
-        PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.stream, g.twin]),
-            TYPE: defExports.bullet
-        }
-    }, {
-        POSITION: [15, 8, 1, 0, 5.5, 0, .8],
-        PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.stream, g.twin]),
-            TYPE: defExports.bullet
-        }
-    }, {
-        POSITION: [23, 8, 1, 0, -5.5, 0, .5],
-        PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.stream, g.twin]),
-            TYPE: defExports.bullet
-        }
-    }, {
-        POSITION: [21, 8, 1, 0, -5.5, 0, .7],
-        PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.stream, g.twin]),
-            TYPE: defExports.bullet
-        }
-    }, {
-        POSITION: [19, 8, 1, 0, -5.5, 0, .9],
-        PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.stream, g.twin]),
-            TYPE: defExports.bullet
-        }
-    }, {
-        POSITION: [17, 8, 1, 0, -5.5, 0, 1.1],
-        PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.stream, g.twin]),
-            TYPE: defExports.bullet
-        }
-    }, {
-        POSITION: [15, 8, 1, 0, -5.5, 0, 1.3],
-        PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.stream, g.twin]),
-            TYPE: defExports.bullet
         }
     }]
 };
@@ -72071,9 +72032,7 @@ defExports.accelRailgun = {
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.sniper, g.assassin, g.railgun, g.bit_slow]),
             WAIT_TO_CYCLE: true,
-            TYPE: [defExports.bullet, {
-                MOTION_TYPE: 'accelerate'
-            }],
+            TYPE: [defExports.bullet, { MOTION_TYPE: 'accelerate' }],
             COLOR: 12
         }
     }]
@@ -73619,27 +73578,21 @@ defExports.accelMini = {
         POSITION: [21, 8, 1, 0, 0, 0, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.less_range, g.bit_slow]),
-            TYPE: [defExports.bullet, {
-                MOTION_TYPE: 'accelerate'
-            }],
+            TYPE: [defExports.bullet, { MOTION_TYPE: 'accelerate' }],
             COLOR: 188
         }
     }, {
         POSITION: [19, 8, 1, 0, 0, 0, 1 / 3],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.less_range, g.bit_slow]),
-            TYPE: [defExports.bullet, {
-                MOTION_TYPE: 'accelerate'
-            }],
+            TYPE: [defExports.bullet, { MOTION_TYPE: 'accelerate' }],
             COLOR: 187
         }
     }, {
         POSITION: [17, 8, 1, 0, 0, 0, 2 / 3],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.less_range, g.bit_slow]),
-            TYPE: [defExports.bullet, {
-                MOTION_TYPE: 'accelerate'
-            }],
+            TYPE: [defExports.bullet, { MOTION_TYPE: 'accelerate' }],
             COLOR: 186
         }
     }]
@@ -73688,7 +73641,7 @@ defExports.arenaCloserWut = {
     }, {
         POSITION: [20, 12, 1, 0, 0, 0, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.closer, g.decelerate, g.fast]),
+            SHOOT_SETTINGS: combineStats([g.basic, g.closer, g.fast]),
             TYPE: [defExports.rotoMissileAC, {
                 DIES_TO_TEAM_BASE: false,
                 GO_THRU_OBSTACLES: true,
@@ -73708,13 +73661,12 @@ defExports.demomanCloserAI = {
     }, {
         POSITION: [20, 12, 1, 0, 0, 0, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.closer_ai, g.fast /*, g.decelerate*/]),
+            SHOOT_SETTINGS: combineStats([g.basic, g.closer_ai, g.fast]),
             TYPE: [defExports.rotoMissileAC, {
                 DIES_TO_TEAM_BASE: false,
                 GO_THRU_OBSTACLES: true,
                 ABILITY_IMMUNE: true,
-                LAYER: 12,
-                MOTION_TYPE: "decelfast"
+                LAYER: 12
             }]
         }
     }, {
@@ -73855,45 +73807,35 @@ defExports.accelStream = {
         POSITION: [23, 8, 1, 0, 0, 0, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.stream, g.less_range, g.slow]),
-            TYPE: [defExports.bullet, {
-                MOTION_TYPE: 'accelerate'
-            }],
+            TYPE: [defExports.bullet, { MOTION_TYPE: 'accelerate' }],
             COLOR: 189
         }
     }, {
         POSITION: [21, 8, 1, 0, 0, 0, .2],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.stream, g.less_range, g.slow]),
-            TYPE: [defExports.bullet, {
-                MOTION_TYPE: 'accelerate'
-            }],
+            TYPE: [defExports.bullet, { MOTION_TYPE: 'accelerate' }],
             COLOR: 188
         }
     }, {
         POSITION: [19, 8, 1, 0, 0, 0, .4],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.stream, g.less_range, g.slow]),
-            TYPE: [defExports.bullet, {
-                MOTION_TYPE: 'accelerate'
-            }],
+            TYPE: [defExports.bullet, { MOTION_TYPE: 'accelerate' }],
             COLOR: 187
         }
     }, {
         POSITION: [17, 8, 1, 0, 0, 0, .6],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.stream, g.less_range, g.slow]),
-            TYPE: [defExports.bullet, {
-                MOTION_TYPE: 'accelerate'
-            }],
+            TYPE: [defExports.bullet, { MOTION_TYPE: 'accelerate' }],
             COLOR: 186
         }
     }, {
         POSITION: [15, 8, 1, 0, 0, 0, .8],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.stream, g.less_range, g.slow]),
-            TYPE: [defExports.bullet, {
-                MOTION_TYPE: 'accelerate'
-            }]
+            TYPE: [defExports.bullet, { MOTION_TYPE: 'accelerate' }]
         }
     }]
 };
@@ -73916,27 +73858,21 @@ defExports.accelAutoMatonGun = {
         POSITION: [26, 12, 1, 0, 0, 0, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.less_range, g.bit_slow]),
-            TYPE: [defExports.bullet, {
-                MOTION_TYPE: 'accelerate'
-            }],
+            TYPE: [defExports.bullet, { MOTION_TYPE: 'accelerate' }],
             COLOR: 188
         }
     }, {
         POSITION: [21, 12, 1, 0, 0, 0, 1 / 3],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.less_range, g.bit_slow]),
-            TYPE: [defExports.bullet, {
-                MOTION_TYPE: 'accelerate'
-            }],
+            TYPE: [defExports.bullet, { MOTION_TYPE: 'accelerate' }],
             COLOR: 187
         }
     }, {
         POSITION: [16, 12, 1, 0, 0, 0, 2 / 3],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.less_range, g.bit_slow]),
-            TYPE: [defExports.bullet, {
-                MOTION_TYPE: 'accelerate'
-            }],
+            TYPE: [defExports.bullet, { MOTION_TYPE: 'accelerate' }],
             COLOR: 186
         }
     }]
@@ -74634,7 +74570,7 @@ defExports.flankBoomer = {
         POSITION: [2, 10, 1.3, 18, 0, 180, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.trap, g.block, g.boomerang, g.more_range]),
-            TYPE: defExports.boomerang
+            TYPE: defExports.triBoomerang
         }
     }]
 };
@@ -75315,7 +75251,7 @@ defExports.flankConstruct = {
         POSITION: [2, 18, 1.2, 18, 0, 180, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.trap, g.block, g.construct, g.more_range]),
-            TYPE: defExports.oldBlock,
+            TYPE: defExports.block,
             STAT_CALCULATOR: gunCalcNames.trap
         }
     }]
@@ -79025,7 +78961,7 @@ defExports.gunbuilder = {
         POSITION: [2, 12, 1.1, 18, 0, 180, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.trap, g.block, g.more_range]),
-            TYPE: defExports.oldBlock,
+            TYPE: defExports.block,
             STAT_CALCULATOR: gunCalcNames.trap
         }
     }]
@@ -79276,27 +79212,21 @@ defExports.accelLaser = {
         POSITION: [22, 8, 1, 0, 0, 0, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.laser, g.slow, g.less_range]),
-            TYPE: [defExports.line, {
-                MOTION_TYPE: 'accelerate'
-            }],
+            TYPE: [defExports.line, { MOTION_TYPE: 'accelerate' }],
             COLOR: 188
         }
     }, {
         POSITION: [20, 8, 1, 0, 0, 0, 1 / 3],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.laser, g.slow, g.less_range]),
-            TYPE: [defExports.line, {
-                MOTION_TYPE: 'accelerate'
-            }],
+            TYPE: [defExports.line, { MOTION_TYPE: 'accelerate' }],
             COLOR: 187
         }
     }, {
         POSITION: [18, 8, 1, 0, 0, 0, 2 / 3],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.laser, g.slow, g.less_range]),
-            TYPE: [defExports.line, {
-                MOTION_TYPE: 'accelerate'
-            }],
+            TYPE: [defExports.line, { MOTION_TYPE: 'accelerate' }],
             COLOR: 186
         }
     }, {
@@ -79428,11 +79358,12 @@ defExports.nukeShoe = {
     PARENT: [defExports.bullet],
     LABEL: 'Nuke',
     SHAPE: 231,
+    STOP_ON_DEATH: true,
     GUNS: [...function(out = []) {
         for (let i = 0; i < 8; i++) out.push({
-            POSITION: [9, 8, 1, 0, 0, 45 * i, 0],
+            POSITION: [9, 10, 1, 0, 0, 45 * i, 0],
             PROPERTIES: {
-                SHOOT_SETTINGS: combineStats([g.basic, g.gunner]),
+                SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.minion, _prd(.5), g.bit_slow]),
                 TYPE: [defExports.realBullet, { PERSISTS_AFTER_DEATH: true }],
                 CAN_SHOOT: false,
                 SHOOT_ON_DEATH: true
@@ -79448,7 +79379,8 @@ defExports.nukeShoe = {
             CAN_SHOOT: false,
             SHOOT_ON_DEATH: true
         }
-    }]
+    }],
+    ON_ALT: me => me.kill()
 };
 defExports.nukeShooter = {
     PARENT: [defExports.genericTank],
@@ -79459,6 +79391,7 @@ defExports.nukeShooter = {
         SPEED: base.SPEED * .825,
         FOV: base.FOV * 1.1
     },
+    TOOLTIP: 'Right click or press shift to destroy your Nukes.',
     GUNS: [{
         POSITION: [21, 4.5, 1, 0, 0, 0, 0],
         PROPERTIES: {
@@ -80185,31 +80118,32 @@ defExports.fatManNuke = {
             CAN_SHOOT: false,
             SHOOT_ON_DEATH: true
         }
-    }]
+    }, ...((out = []) => {
+        for (let i = 0; i < 25; i++) out.push({
+            POSITION: [9, 8, 1, 0, 0, i * 14.4, 0],
+            PROPERTIES: {
+                SHOOT_SETTINGS: combineStats([g.basic, g.fat_nuke]),
+                TYPE: [defExports.realBullet, {
+                    LABEL: 'Explosion',
+                    PERSISTS_AFTER_DEATH: true
+                }],
+                CAN_SHOOT: false,
+                SHOOT_ON_DEATH: true
+            }
+        });
+        return out;
+    })()]
 };
-for (let i = 0; i < 25; i++) defExports.fatManNuke.GUNS = defExports.fatManNuke.GUNS.concat({
-    POSITION: [9, 8, 1, 0, 0, i * 14.4, 0],
-    PROPERTIES: {
-        SHOOT_SETTINGS: combineStats([g.basic, g.fat_nuke]),
-        TYPE: [defExports.realBullet, {
-            LABEL: 'Explosion',
-            PERSISTS_AFTER_DEATH: true
-        }],
-        SHOOT_ON_DEATH: true
-    }
-});
 defExports.fatManNukeLauncher = {
     PARENT: [defExports.genericTank],
     LABEL: 'Fatman',
     DANGER: 9,
-    BODY: {
-        FOV: base.FOV * 1.375
-    },
+    BODY: { FOV: base.FOV * 1.375 },
     SHAPE: 238,
     GUNS: [{
         POSITION: [1, 1, 1, 22, -4, 0, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.rpg_launch, g.fast, g.fast, g.fast, g.more_damage, g.decelerate, g.shoot_once]),
+            SHOOT_SETTINGS: combineStats([g.basic, g.rpg_launch, g.fast, g.fast, g.fast, g.more_damage, g.decelerate]),
             TYPE: defExports.fatManNuke
         }
     }]
@@ -80221,7 +80155,7 @@ defExports.fatManNukeLauncherAutoGun = {
     GUNS: [{
         POSITION: [1, 1, 1, 22, -4, 0, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.rpg_launch, g.fast, g.fast, g.fast, g.more_damage, g.decelerate, g.half_reload, g.bit_more_reload, g.bigger, g.shoot_once]),
+            SHOOT_SETTINGS: combineStats([g.basic, g.rpg_launch, g.fast, g.fast, g.fast, g.more_damage, g.decelerate, g.half_reload, g.bit_more_reload, g.bigger]),
             TYPE: defExports.fatManNuke
         }
     }]
@@ -80230,9 +80164,7 @@ defExports.basicShooterFatMan = {
     PARENT: [defExports.genericTank],
     LABEL: 'Guy With a Fatman',
     DANGER: 9,
-    BODY: {
-        FOV: base.FOV * 1.375
-    },
+    BODY: { FOV: base.FOV * 1.375 },
     GUNS: [{
         POSITION: [18, 8, 1, 0, 0, 0, 0],
         PROPERTIES: {
@@ -80249,9 +80181,7 @@ defExports.TM9SMG = {
     PARENT: [defExports.genericTank],
     LABEL: 'TM-9 SMG',
     DANGER: 9,
-    BODY: {
-        FOV: base.FOV * 1.3
-    },
+    BODY: { FOV: base.FOV * 1.3 },
     SHAPE: 239,
     COLOR: 16,
     GUNS: [{
@@ -80278,9 +80208,7 @@ defExports.basicShooterTM9SMG = {
     PARENT: [defExports.genericTank],
     LABEL: 'Guy With a TM-9 SMG',
     DANGER: 9,
-    BODY: {
-        FOV: base.FOV * 1.3
-    },
+    BODY: { FOV: base.FOV * 1.3 },
     GUNS: [{
         POSITION: [18, 8, 1, 0, 0, 0, 0],
         PROPERTIES: {
@@ -82086,18 +82014,15 @@ defExports.rpgRocketLauncher = {
     }]
 };
 const axolotlProps = {
-    SHOOT_SETTINGS: combineStats([g.basic, g.spread1, g.spread2, g.flank]),
-    TYPE: [defExports.bullet, {
-        LABEL: 'Secondary'
-    }]
+    SHOOT_SETTINGS: combineStats([g.basic, g.spread1, g.spread2, g.double]),
+    TYPE: defExports.bullet,
+    LABEL: 'Secondary'
 };
 defExports.axolotl = {
     PARENT: [defExports.genericTank],
     LABEL: 'Axolotl',
     DANGER: 7,
-    BODY: {
-        ACCELERATION: base.ACCEL * .8
-    },
+    BODY: { ACCELERATION: base.ACCEL * .8 },
     GUNS: [{
         POSITION: [16, 4, 1, 0, -1, -45, .75],
         PROPERTIES: axolotlProps
@@ -84539,19 +84464,17 @@ defExports.newAxolotl = {
     PARENT: [defExports.genericTank],
     LABEL: 'Axolotl',
     DANGER: 7,
-    BODY: {
-        ACCELERATION: base.ACCEL * .8
-    },
+    BODY: { ACCELERATION: base.ACCEL * .8 },
     GUNS: [{
         POSITION: [20, 8, 1, 0, 5.5, 0, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.flank]),
+            SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.double]),
             TYPE: defExports.bullet
         }
     }, {
         POSITION: [20, 8, 1, 0, -5.5, 0, .5],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.flank]),
+            SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.double]),
             TYPE: defExports.bullet
         }
     }, {
@@ -84575,7 +84498,7 @@ defExports.newAxolotl = {
     }, {
         POSITION: [12.75, 8, 1, 8, 0, 180, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.spread1, g.flank]),
+            SHOOT_SETTINGS: combineStats([g.basic, g.spread1, g.double]),
             TYPE: defExports.bullet,
             LABEL: 'Primary'
         }
@@ -84682,41 +84605,6 @@ defExports.traprang = {
             SHOOT_SETTINGS: combineStats([g.trap, g.minirang]),
             TYPE: defExports.miniBoomerang
         }
-    }]
-};
-defExports.floodMissile = {
-    PARENT: [defExports.rocket],
-    GUNS: []
-};
-for (let i = 0; i < 10; i++) defExports.floodMissile.GUNS = defExports.floodMissile.GUNS.concat({
-    POSITION: [14, 8, 1.4, i * 6, 0, 180, i * .1 + 2.5],
-    PROPERTIES: {
-        SHOOT_SETTINGS: combineStats([g.basic, g.mach, g.mini, g.half_power, g.half_reload, g.more_recoil, g.more_recoil, g.more_recoil]),
-        TYPE: defExports.bullet,
-        AUTOFIRE: true
-    }
-});
-defExports.floodMissile.GUNS.reverse();
-defExports.steambump = {
-    PARENT: [defExports.genericTank],
-    LABEL: 'Speedbump',
-    DANGER: 8,
-    BODY: {
-        ACCELERATION: base.ACCEL * .7,
-        SPEED: base.SPEED * .8,
-        FOV: base.FOV * 1.25
-    },
-    GUNS: [{
-        POSITION: [3, 12.5, -0.92, 23.5, 0, 0, 0],
-        PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.arty, g.arty, g.rocketeer, g.less_reload]),
-            TYPE: defExports.floodMissile,
-            STAT_CALCULATOR: gunCalcNames.sustained
-        }
-    }, {
-        POSITION: [13.25, 11.5, -1.25, 10.25, 0, 0, 0]
-    }, {
-        POSITION: [10.25, 14.375, -1.21, 0, 0, 0, 0]
     }]
 };
 defExports.vortexMissile = {
@@ -85113,14 +85001,15 @@ defExports.tombRaider = {
         }
     }]
 };
-defExports.sparkDustBullet1 = {
+defExports.sparkDustBulletBase = {
     PARENT: [defExports.missile],
     LABEL: 'Spark',
-    HITS_OWN_TYPE: 'hardOnlyDrones',
-    MOTION_TYPE: 'glide',
-    HAS_NO_RECOIL: true,
     SHAPE: 6,
-    GUNS: function(guns = [{
+    MOTION_TYPE: 'glide',
+    HITS_OWN_TYPE: 'hardOnlyDrones',
+    HAS_NO_RECOIL: true,
+    VARIABLES: { spinSpeed: 0 },
+    GUNS: [{
         POSITION: [12, 7, 1, 0, 0, 0, 3],
         PROPERTIES: {
             AUTOFIRE: true,
@@ -85129,12 +85018,13 @@ defExports.sparkDustBullet1 = {
             TYPE: defExports.dust,
             ON_FIRE: function(gun) {
                 gun.body.facingType = 'autospin';
-                gun.body.facingTypeSettings.SPEED = .35;
+                gun.body.facingTypeSettings.SPEED = gun.body.variables.spinSpeed;
                 gun.body.topSpeed = 0;
+                gun.body.maxSpeed = 0;
                 gun.body.motionTypeSettings.DAMP = .15;
             }
         }
-    }]) {
+    }, ...function(guns = []) {
         for (let i = 1, j = 1; i < 9; i += 2, j++) guns.push({
             POSITION: [14, 7, 1, 0, 0, j, 3 + (i-1)/9],
             PROPERTIES: {
@@ -85150,65 +85040,18 @@ defExports.sparkDustBullet1 = {
                 TYPE: defExports.dust
             }
         });
-        guns.push({
-            POSITION: [14, 7, 1, 0, 0, 0, 3 + 8/9],
-            PROPERTIES: {
-                AUTOFIRE: true,
-                SHOOT_SETTINGS: combineStats([g.basic, g.skim, g.sparkle]),
-                TYPE: defExports.dust
-            }
-        });
         return guns;
-    }()
-};
-defExports.sparkDustBullet2 = {
-    PARENT: [defExports.missile],
-    LABEL: 'Spark',
-    HITS_OWN_TYPE: 'hardOnlyDrones',
-    MOTION_TYPE: 'glide',
-    HAS_NO_RECOIL: true,
-    SHAPE: 6,
-    GUNS: function(guns = [{
-        POSITION: [12, 7, 1, 0, 0, 0, 3],
+    }(), {
+        POSITION: [14, 7, 1, 0, 0, 0, 3 + 8/9],
         PROPERTIES: {
             AUTOFIRE: true,
-            SHOOT_ONCE: true,
             SHOOT_SETTINGS: combineStats([g.basic, g.skim, g.sparkle]),
-            TYPE: defExports.dust,
-            ON_FIRE: function(gun) {
-                gun.body.facingType = 'autospin';
-                gun.body.facingTypeSettings.SPEED = -.35;
-                gun.body.topSpeed = 0;
-                gun.body.motionTypeSettings.DAMP = .15;
-            }
+            TYPE: defExports.dust
         }
-    }]) {
-        for (let i = 1, j = 1; i < 9; i += 2, j++) guns.push({
-            POSITION: [14, 7, 1, 0, 0, j, 3 + (i-1)/9],
-            PROPERTIES: {
-                AUTOFIRE: true,
-                SHOOT_SETTINGS: combineStats([g.basic, g.skim, g.sparkle]),
-                TYPE: defExports.dust
-            }
-        }, {
-            POSITION: [14, 7, 1, 0, 0, -j, 3 + i/9],
-            PROPERTIES: {
-                AUTOFIRE: true,
-                SHOOT_SETTINGS: combineStats([g.basic, g.skim, g.sparkle]),
-                TYPE: defExports.dust
-            }
-        });
-        guns.push({
-            POSITION: [14, 7, 1, 0, 0, 0, 3 + 8/9],
-            PROPERTIES: {
-                AUTOFIRE: true,
-                SHOOT_SETTINGS: combineStats([g.basic, g.skim, g.sparkle]),
-                TYPE: defExports.dust
-            }
-        });
-        return guns;
-    }()
+    }]
 };
+defExports.sparkDustBullet1 = cloneWithSettings(defExports.sparkDustBulletBase, { VARIABLES: { spinSpeed: .35 } });
+defExports.sparkDustBullet2 = cloneWithSettings(defExports.sparkDustBulletBase, { VARIABLES: { spinSpeed: -.35 } });
 defExports.sparkDuster = {
     PARENT: [defExports.genericTank],
     LABEL: 'Spark Duster',
@@ -87745,18 +87588,10 @@ defExports.autillery = {
         TYPE: defExports.autilleryAutoTurret
     }]
 };
-defExports.bitskriegAI = {
-    PARENT: [defExports.bitskrieg],
-    TYPE: 'miniboss',
-    VARIES_IN_SIZE: true,
-    LEVEL: 60,
-    VALUE: 1e5,
-    CONTROLLERS: ['nearestDifferentMaster', 'minion', 'fleeAtLowHealth', 'canRepel'],
-    AI: { NO_LEAD: true },
-    HITS_OWN_TYPE: 'hard',
-    SKILL: setSkill(0, 8, 5, 7, 7, 8, 5, 0, 0, 0),
-    BROADCAST_MESSAGE: 'A Bits Krieg has been defeated!'
-};
+defExports.bitskriegAI = makeBossAI(defExports.bitskrieg, {
+    value: 1e5,
+    skill: setSkill(0, 8, 5, 7, 7, 8, 5, 0, 0, 0)
+});
 defExports.octoTrapception = makeCeption(defExports.octoTrap);
 defExports.octoTrapceptionception = makeCeption(defExports.octoTrapception);
 defExports.cruiserGunner = makeHybrid({
@@ -89444,20 +89279,10 @@ defExports.crowbar = {
         TYPE: defExports.crowbarAutoGun
     }]
 };
-defExports.octogeddonAI = {
-    PARENT: [defExports.octogeddon],
-    TYPE: 'miniboss',
-    VARIES_IN_SIZE: true,
-    LEVEL: 60,
-    VALUE: 4e5,
-    CONTROLLERS: ['nearestDifferentMaster', 'minion', 'canRepel'],
-    AI: {
-        NO_LEAD: true
-    },
-    HITS_OWN_TYPE: 'hard',
-    SKILL: setSkill(0, 8, 8, 8, 8, 8, 7, 1, 0, 0),
-    BROADCAST_MESSAGE: 'An Octogeddon has been defeated!'
-};
+defExports.octogeddonAI = makeBossAI(defExports.octogeddon, {
+    value: 4e5,
+    skill: setSkill(0, 8, 8, 8, 8, 8, 7, 1, 0, 0)
+});
 defExports.snipeVulcan = {
     PARENT: [defExports.genericTank],
     LABEL: 'Transmitter',
@@ -90081,6 +89906,72 @@ defExports.heptaTrap = {
         }
     }]
 };
+defExports.floodMissile = {
+    PARENT: [defExports.rocket],
+    GUNS: []
+};
+for (let i = 0; i < 10; i++) defExports.floodMissile.GUNS = defExports.floodMissile.GUNS.concat({
+    POSITION: [14, 8, 1.4, i * 6, 0, 180, i * .1 + 2.5],
+    PROPERTIES: {
+        SHOOT_SETTINGS: combineStats([g.basic, g.mach, g.mini, g.half_power, g.half_reload, g.more_recoil, g.more_recoil, g.more_recoil]),
+        TYPE: defExports.bullet,
+        AUTOFIRE: true
+    }
+});
+defExports.floodMissile.GUNS.reverse();
+defExports.steambump = {
+    PARENT: [defExports.genericTank],
+    LABEL: 'Speedbump',
+    DANGER: 8,
+    BODY: {
+        ACCELERATION: base.ACCEL * .7,
+        SPEED: base.SPEED * .8,
+        FOV: base.FOV * 1.25
+    },
+    GUNS: [{
+        POSITION: [3, 12.5, -0.92, 23.5, 0, 0, 0],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.arty, g.arty, g.rocketeer, g.less_reload]),
+            TYPE: defExports.floodMissile,
+            STAT_CALCULATOR: gunCalcNames.sustained
+        }
+    }, {
+        POSITION: [13.25, 11.5, -1.25, 10.25, 0, 0, 0]
+    }, {
+        POSITION: [10.25, 14.375, -1.21, 0, 0, 0, 0]
+    }]
+};
+defExports.twinDualMachine = {
+    PARENT: [defExports.genericTank],
+    LABEL: 'Quadral Machine',
+    DANGER: 8,
+    BODY: { ACCELERATION: base.ACCEL * .7 },
+    GUNS: [{
+        POSITION: [14, 6.4, 1.38, 10, 5.7, 0, .25],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.mach, g.bigger, g.one_fourth_reload, g.less_damage]),
+            TYPE: defExports.bullet
+        }
+    }, {
+        POSITION: [14, 6.4, 1.38, 10, -5.7, 0, .75],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.mach, g.bigger, g.one_fourth_reload, g.less_damage]),
+            TYPE: defExports.bullet
+        }
+    }, {
+        POSITION: [14, 6.4, 1.38, 5, 5.7, 0, 0],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.mach, g.bigger, g.half_reload, g.less_damage, g.less_damage, g.less_damage]),
+            TYPE: defExports.bullet
+        }
+    }, {
+        POSITION: [14, 6.4, 1.38, 5, -5.7, 0, .5],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.mach, g.bigger, g.half_reload, g.less_damage, g.less_damage, g.less_damage]),
+            TYPE: defExports.bullet
+        }
+    }]
+};
 defExports.reanimHeptaTrap = makeReanimated(defExports.heptaTrap, { facingType: 'autospin' });
 defExports.reanimHeptaTrapAI = makeBossAI(defExports.reanimHeptaTrap, {
     variesInSize: false,
@@ -90125,26 +90016,26 @@ defExports.chk1Turret = {
         POSITION: [17, 15, 1, 0, 0, 0, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.arty, g.arty, g.skim]),
-            TYPE: defExports.missilePulsar,
-            STAT_CALCULATOR: gunCalcNames.sustained,
-            COLOR_OVERRIDE: 2
+            TYPE: defExports.missile,
+            STAT_CALCULATOR: gunCalcNames.sustained
         }
     }]
 };
 defExports.chk1 = makeAuto({
     PARENT: [defExports.genericTank],
-    SIZE: 40,
-    DANGER: 8,
+    DANGER: 9,
     SHAPE: 102,
     COLOR: 4,
+    SIZE: 40,
     BODY: {
         FOV: base.FOV * 1.15,
         HEALTH: 1200,
-        DAMAGE: base.DAMAGE * 1.25,
+        DAMAGE: base.DAMAGE * 2,
         REGEN: base.REGEN * .75,
-        SPEED: base.SPEED * .3,
-        ACCELERATION: base.ACCEL * .3
+        SPEED: base.SPEED * .5,
+        ACCELERATION: base.ACCEL * .5
     },
+    WEAPON_COLOR: 2,
     UPGRADE_TOOLTIP: 'Press Q to switch tiers.',
     GUNS: [{
         POSITION: [5, 7, -0.5, 4.5, 0, 180, 0]
@@ -90152,21 +90043,22 @@ defExports.chk1 = makeAuto({
         POSITION: [11.5, 7.5, 1, -3, 0, 180, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.arty, g.arty, g.skim, g.more_reload, g.less_range, g.less_range]),
-            TYPE: defExports.missilePulsar,
-            STAT_CALCULATOR: gunCalcNames.sustained,
-            COLOR_OVERRIDE: 2
+            TYPE: defExports.missile,
+            STAT_CALCULATOR: gunCalcNames.sustained
         }
     }],
     ON_Q: me => me.upgradeTank(Class.chk2)
 }, {
     label: 'CHK-Ⅰ',
-    type: defExports.chk1Turret,
-    angle: 0,
     size: 7,
-    x: 4
+    x: 4,
+    angle: 0,
+    type: defExports.chk1Turret,
+    weaponColor: 2
 });
 defExports.chk2TurretMinion = {
     PARENT: [defExports.minion],
+    WEAPON_COLOR: 2,
     GUNS: [{
         POSITION: [3, 12.5, -0.92, 23.5, 0, 0, 0],
         PROPERTIES: {
@@ -90201,17 +90093,17 @@ defExports.chk2Turret = {
 };
 defExports.chk2 = makeAuto({
     PARENT: [defExports.genericTank],
-    SIZE: 42,
-    DANGER: 8,
+    DANGER: 10,
     SHAPE: 102,
     COLOR: 4,
+    SIZE: 42,
     BODY: {
         FOV: base.FOV * 1.15,
-        HEALTH: 1200,
-        DAMAGE: base.DAMAGE * 1.25,
+        HEALTH: 1600,
+        DAMAGE: base.DAMAGE * 2,
         REGEN: base.REGEN * .75,
-        SPEED: base.SPEED * .3,
-        ACCELERATION: base.ACCEL * .3
+        SPEED: base.SPEED * .4,
+        ACCELERATION: base.ACCEL * .4
     },
     UPGRADE_TOOLTIP: 'Press Q to switch tiers.',
     GUNS: [{
@@ -90220,28 +90112,35 @@ defExports.chk2 = makeAuto({
         POSITION: [11.5, 7.5, 1, -3, 0, 180, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.arty, g.arty, g.skim, g.more_reload, g.less_range, g.less_range]),
-            TYPE: defExports.missilePulsar,
+            TYPE: defExports.missile,
             STAT_CALCULATOR: gunCalcNames.sustained,
             COLOR_OVERRIDE: 2
         }
     }],
     TURRETS: [{
         POSITION: [6, 8, 0, 108, 190, 0],
-        TYPE: defExports.chk1Turret
+        TYPE: [defExports.chk1Turret, {
+            CONTROLLERS: ["canRepel", "mapAltToFire", "nearestDifferentMaster", "onlyAcceptInArc"],
+            WEAPON_COLOR: 2
+        }]
     }, {
-        POSITION: [6, 8, 0, -108, 190, 0],
-        TYPE: defExports.chk1Turret
+        POSITION: [6, 8, 0, 252, 190, 0],
+        TYPE: [defExports.chk1Turret, {
+            CONTROLLERS: ["canRepel", "mapAltToFire", "nearestDifferentMaster", "onlyAcceptInArc"],
+            WEAPON_COLOR: 2
+        }]
     }],
     ON_Q: me => me.upgradeTank(Class.chk3)
 }, {
     label: 'CHK-Ⅱ',
-    type: defExports.chk2Turret,
-    angle: 0,
     size: 7,
-    x: 4
+    x: 4,
+    angle: 0,
+    type: defExports.chk2Turret
 });
 defExports.chk3Minion = {
     PARENT: [defExports.minion],
+    WEAPON_COLOR: 2,
     GUNS: [{
         POSITION: [3, 12.5, -0.92, 23.5, 0, 0, 0],
         PROPERTIES: {
@@ -90280,17 +90179,17 @@ defExports.chk3Minion = {
 defExports.chk3 = {
     PARENT: [defExports.genericTank],
     LABEL: 'CHK-Ⅲ',
-    SIZE: 44,
-    DANGER: 8,
+    DANGER: 12,
     SHAPE: 102,
     COLOR: 4,
+    SIZE: 44,
     BODY: {
         FOV: base.FOV * 1.15,
-        HEALTH: 1200,
-        DAMAGE: base.DAMAGE * 1.25,
-        REGEN: base.REGEN * .75,
-        SPEED: base.SPEED * .3,
-        ACCELERATION: base.ACCEL * .3
+        HEALTH: 2200,
+        DAMAGE: base.DAMAGE * 2,
+        REGEN: base.REGEN * .5,
+        SPEED: base.SPEED * .35,
+        ACCELERATION: base.ACCEL * .35
     },
     UPGRADE_TOOLTIP: 'Press Q to switch tiers.',
     GUNS: [{
@@ -90304,7 +90203,7 @@ defExports.chk3 = {
             COLOR_OVERRIDE: 2
         }
     }, {
-        POSITION: [4, 11, 1.2, 8, 0, -324, .2],
+        POSITION: [4, 11, 1.2, 8, 0, 36, .2],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.factory, g.half_size]),
             TYPE: defExports.chk3Minion,
@@ -90324,24 +90223,620 @@ defExports.chk3 = {
     }],
     TURRETS: [{
         POSITION: [6, 8, 0, 108, 190, 0],
-        TYPE: defExports.chk2Turret
+        TYPE: [defExports.chk2Turret, { CONTROLLERS: ["canRepel", "mapAltToFire", "nearestDifferentMaster", "onlyAcceptInArc"] }]
     }, {
-        POSITION: [6, 8, 0, -108, 190, 0],
-        TYPE: defExports.chk2Turret
+        POSITION: [6, 8, 0, 252, 190, 0],
+        TYPE: [defExports.chk2Turret, { CONTROLLERS: ["canRepel", "mapAltToFire", "nearestDifferentMaster", "onlyAcceptInArc"] }]
     }, {
         POSITION: [2, 6.5, 0, 72, 360, 1],
-        TYPE: defExports.auto5gun
+        TYPE: [defExports.auto5gun, { WEAPON_COLOR: 2 }]
     }, {
         POSITION: [2, 6.5, 0, 135, 360, 1],
-        TYPE: defExports.auto5gun
+        TYPE: [defExports.auto5gun, { WEAPON_COLOR: 2 }]
     }, {
-        POSITION: [2, 6.5, 0, -135, 360, 1],
-        TYPE: defExports.auto5gun
+        POSITION: [2, 6.5, 0, 225, 360, 1],
+        TYPE: [defExports.auto5gun, { WEAPON_COLOR: 2 }]
     }, {
-        POSITION: [2, 6.5, 0, -72, 360, 1],
-        TYPE: defExports.auto5gun
+        POSITION: [2, 6.5, 0, 288, 360, 1],
+        TYPE: [defExports.auto5gun, { WEAPON_COLOR: 2 }]
     }],
-    ON_Q: me => me.upgradeTank(Class.chk1)
+    ON_Q: me => me.upgradeTank(Class.chk4)
+};
+defExports.chk4Minion = {
+    PARENT: [defExports.chk1],
+    LABEL: 'CHK-Ⅰ Minion',
+    TYPE: 'minion',
+    DAMAGE_CLASS: 0,
+    HITS_OWN_TYPE: 'hardWithBuffer',
+    FACING_TYPE: 'smoothToTarget',
+    CLEAR_ON_MASTER_UPGRADE: true,
+    CONTROLLERS: ['nearestDifferentMaster', 'mapAltToFire', 'mapTargetToGoal', 'canRepel', 'hangOutNearMaster'],
+	HAS_NO_RECOIL: true,
+	WEAPON_COLOR: 2
+};
+defExports.chk4Ejector = {
+    PARENT: [defExports.turretParent],
+    LABEL: 'Ejector',
+	HAS_NO_RECOIL: true,
+	WEAPON_COLOR: 2,
+    GUNS: [{
+        POSITION: [10, 8, -0.5, 9, 5.5, 0, 0]
+    }, {
+        POSITION: [17, 8, 1, 0, 5.5, 0, 0],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.arty, g.arty, g.skim, g.twin, g.auto, g.much_bigger]),
+            TYPE: defExports.miniMissile
+        }
+    }, {
+        POSITION: [10, 8, -0.5, 9, -5.5, 0, 0]
+    }, {
+        POSITION: [17, 8, 1, 0, -5.5, 0, .5],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.arty, g.arty, g.skim, g.twin, g.auto, g.much_bigger]),
+            TYPE: defExports.miniMissile
+        }
+    }]
+};
+defExports.chk4Sprayer = createTurret(defExports.spray, {
+	label: 'Sprayer',
+	stats: [g.auto, g.bigger],
+	hasNoRecoil: true,
+	weaponColor: 2
+});
+defExports.chk4Rocket = {
+    PARENT: [defExports.rocket],
+    GUNS: [{
+        POSITION: [9, 10, 1.6, 15, 0, 180, 7.5],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.mach, g.blast, g.mini, g.rocket, g.one_third_reload, g.more_recoil]),
+            TYPE: defExports.bullet,
+			AUTOFIRE: true
+        }
+    }, {
+        POSITION: [9, 10, 1.6, 10.5, 0, 180, 7.5 + 1/3],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.mach, g.blast, g.mini, g.rocket, g.one_third_reload, g.more_recoil]),
+            TYPE: defExports.bullet,
+			AUTOFIRE: true
+        }
+    }, {
+        POSITION: [9, 10, 1.6, 6, 0, 180, 7.5 + 2/3],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.mach, g.blast, g.mini, g.rocket, g.one_third_reload, g.more_recoil]),
+            TYPE: defExports.bullet,
+			AUTOFIRE: true
+        }
+    }],
+    PROPS: [makeShell({
+		size: 1.2,
+		shape: -4
+	}), makeShell({
+		size: 1.2,
+		shape: -4,
+		angle: 72
+	}), makeShell({
+		size: 1.2,
+		shape: -4,
+		angle: 144
+	}), makeShell({
+		size: 1.2,
+		shape: -4,
+		angle: 216
+	}), makeShell({
+		size: 1.2,
+		shape: -4,
+		angle: 288
+	})]
+};
+defExports.chk4 = {
+    PARENT: [defExports.genericTank],
+    LABEL: 'CHK-Ⅳ',
+    DANGER: 12,
+    SHAPE: 102,
+    COLOR: 4,
+    SIZE: 48,
+    BODY: {
+        FOV: base.FOV * 1.15,
+        HEALTH: 2800,
+        DAMAGE: base.DAMAGE * 2,
+        REGEN: base.REGEN * .5,
+        SPEED: base.SPEED * .3,
+        ACCELERATION: base.ACCEL * .3
+    },
+    UPGRADE_TOOLTIP: 'Press Q to switch tiers.',
+	GUNS: [{
+        POSITION: [10.625, 3.5, 1, 0, 2.65, 108, 0]
+    }, {
+        POSITION: [1.25, 4.5, 1, 10.625, 2.65, 108, .5],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.factory, g.half_reload, g.less_reload, g.triple_size, _hlt(.2), _spd(2.5)]),
+            TYPE: defExports.chk4Minion,
+            STAT_CALCULATOR: gunCalcNames.drone,
+            AUTOFIRE: true,
+            SYNCS_SKILLS: true,
+            WAIT_TO_CYCLE: true,
+			MAX_CHILDREN: 1
+        }
+    }, {
+        POSITION: [9.75, 4.5, 1, 0, 2.65, 108, 0]
+    }, {
+        POSITION: [10.625, 3.5, 1, 0, -2.65, 108, 0]
+    }, {
+        POSITION: [1.25, 4.5, 1, 10.625, -2.65, 108, 0],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.factory, g.half_reload, g.less_reload, g.triple_size, _hlt(.2), _spd(2.5)]),
+            TYPE: defExports.chk4Minion,
+            STAT_CALCULATOR: gunCalcNames.drone,
+            AUTOFIRE: true,
+            SYNCS_SKILLS: true,
+            WAIT_TO_CYCLE: true,
+			MAX_CHILDREN: 1
+        }
+    }, {
+        POSITION: [9.75, 4.5, 1, 0, -2.65, 108, 0]
+    }, {
+        POSITION: [10.625, 3.5, 1, 0, 2.65, 252, 0]
+    }, {
+        POSITION: [1.25, 4.5, 1, 10.625, 2.65, 252, 0],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.factory, g.half_reload, g.less_reload, g.triple_size, _hlt(.2), _spd(2.5)]),
+            TYPE: defExports.chk4Minion,
+            STAT_CALCULATOR: gunCalcNames.drone,
+            AUTOFIRE: true,
+            SYNCS_SKILLS: true,
+            WAIT_TO_CYCLE: true,
+			MAX_CHILDREN: 1
+        }
+    }, {
+        POSITION: [9.75, 4.5, 1, 0, 2.65, 252, 0]
+    }, {
+        POSITION: [10.625, 3.5, 1, 0, -2.65, 252, 0]
+    }, {
+        POSITION: [1.25, 4.5, 1, 10.625, -2.65, 252, .5],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.factory, g.half_reload, g.less_reload, g.triple_size, _hlt(.2), _spd(2.5)]),
+            TYPE: defExports.chk4Minion,
+            STAT_CALCULATOR: gunCalcNames.drone,
+            AUTOFIRE: true,
+            SYNCS_SKILLS: true,
+            WAIT_TO_CYCLE: true,
+			MAX_CHILDREN: 1
+        }
+    }, {
+        POSITION: [9.75, 4.5, 1, 0, -2.65, 252, 0]
+    }, {
+        POSITION: [5, 7, -.5, 5.5, 0, 180, 0]
+    }, {
+        POSITION: [5, 7, -.5, 4.5, 0, 180, 0]
+    }, {
+        POSITION: [11.5, 7.5, 1, -3, 0, 180, 0],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.arty, g.arty, g.rocketeer, g.more_recoil, g.half_range]),
+            TYPE: defExports.chk4Rocket,
+            STAT_CALCULATOR: gunCalcNames.sustained,
+            COLOR_OVERRIDE: 2
+        }
+    }],
+	TURRETS: [{
+		POSITION: [4.75, 8.2, 2.65, 36, 200, 0],
+		TYPE: defExports.chk4Ejector
+	}, {
+		POSITION: [4.75, 8.2, -2.65, 36, 200, 0],
+		TYPE: defExports.chk4Ejector
+	}, {
+		POSITION: [4.75, 8.2, 2.65, 324, 200, 0],
+		TYPE: defExports.chk4Ejector
+	}, {
+		POSITION: [4.75, 8.2, -2.65, 324, 200, 0],
+		TYPE: defExports.chk4Ejector
+	}, {
+		POSITION: [4.1, 6.4, 0, 72, 200, 1],
+		TYPE: defExports.chk4Sprayer
+	}, {
+		POSITION: [4.1, 6.4, 0, 288, 200, 1],
+		TYPE: defExports.chk4Sprayer
+	}, {
+		POSITION: [4.1, 6.4, 0, 0, 200, 1],
+		TYPE: defExports.chk4Sprayer
+	}],
+    ON_Q: me => me.upgradeTank(Class.chk5)
+};
+defExports.chk5Minion = {
+    PARENT: [defExports.chk3],
+    LABEL: 'CHK-Ⅲ Minion',
+    TYPE: 'minion',
+    DAMAGE_CLASS: 0,
+    HITS_OWN_TYPE: 'hardWithBuffer',
+    FACING_TYPE: 'smoothToTarget',
+    CLEAR_ON_MASTER_UPGRADE: true,
+    CONTROLLERS: ['nearestDifferentMaster', 'mapAltToFire', 'mapTargetToGoal', 'canRepel', 'hangOutNearMaster']
+};
+defExports.chk5Drone = {
+	PARENT: [defExports.drone],
+	LABEL: 'Pulsar Lite',
+    SHAPE: 102,
+	WEAPON_COLOR: 2,
+    GUNS: [{
+        POSITION: [5, 7, -0.5, 4.5, 0, 180, 0]
+    }, {
+        POSITION: [8.5, 7.5, 1, 0, 0, 180, 0],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.arty, g.arty, g.skim, g.minion, g.much_more_recoil]),
+            TYPE: defExports.miniMissile,
+            STAT_CALCULATOR: gunCalcNames.sustained,
+			WAIT_TO_CYCLE: true
+        }
+    }]
+};
+defExports.chk5QuadralMachine = createTurret(defExports.twinDualMachine, {
+	label: 'Quadral Machine',
+	stats: [g.auto, g.bigger],
+	weaponColor: 2,
+    props: [{
+        POSITION: [.7, 0, 0, 0, 1],
+        SHAPE: 8,
+        COLOR: 4
+    }]
+});
+defExports.chk5PropA = {
+	SHAPE: 3,
+	COLOR: 4,
+	FACING_TYPE: 'toBond',
+	SYNC_TURRET_SKILLS: true,
+	HAS_NO_RECOIL: true,
+	TURRETS: [{
+		POSITION: [7.5, -2.75, 4.5, 0, 130, 1],
+		TYPE: defExports.chk5QuadralMachine
+	}, {
+		POSITION: [7.5, -2.75, -4.5, 0, 130, 1],
+		TYPE: defExports.chk5QuadralMachine
+	}],
+    GUNS: [{
+        POSITION: [1.6, 4.8, 1.1, 8, 9.5, 300, .75],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.drone, g.over, g.double_size, g.bigger, g.double_health, g.bit_slower]),
+            TYPE: defExports.chk5Drone,
+            AUTOFIRE: true,
+            SYNCS_SKILLS: true,
+            STAT_CALCULATOR: gunCalcNames.drone,
+            WAIT_TO_CYCLE: true,
+			MAX_CHILDREN: 1
+        }
+    }, {
+        POSITION: [1.6, 4.8, 1.1, 8, 3 + 1/6, 300, .5],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.drone, g.over, g.double_size, g.bigger, g.double_health, g.bit_slower]),
+            TYPE: defExports.chk5Drone,
+            AUTOFIRE: true,
+            SYNCS_SKILLS: true,
+            STAT_CALCULATOR: gunCalcNames.drone,
+            WAIT_TO_CYCLE: true,
+			MAX_CHILDREN: 1
+        }
+    }, {
+        POSITION: [1.6, 4.8, 1.1, 8, -3 - 1/6, 300, .25],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.drone, g.over, g.double_size, g.bigger, g.double_health, g.bit_slower]),
+            TYPE: defExports.chk5Drone,
+            AUTOFIRE: true,
+            SYNCS_SKILLS: true,
+            STAT_CALCULATOR: gunCalcNames.drone,
+            WAIT_TO_CYCLE: true,
+			MAX_CHILDREN: 2
+        }
+    }, {
+        POSITION: [1.6, 4.8, 1.1, 8, -9.5, 300, 0],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.drone, g.over, g.double_size, g.bigger, g.double_health, g.bit_slower]),
+            TYPE: defExports.chk5Drone,
+            AUTOFIRE: true,
+            SYNCS_SKILLS: true,
+            STAT_CALCULATOR: gunCalcNames.drone,
+            WAIT_TO_CYCLE: true,
+			MAX_CHILDREN: 2
+        }
+    }, {
+        POSITION: [9.8, 6.8, 1, 3, 6, 60, 0]
+    }, {
+        POSITION: [2.2, 10.75, 1, 12.8, 6, 60, .5],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.factory, g.half_reload, g.less_reload, g.triple_size, g.smaller, _hlt(.2), _spd(2.5)]),
+            TYPE: defExports.chk5Minion,
+            STAT_CALCULATOR: gunCalcNames.drone,
+            AUTOFIRE: true,
+            SYNCS_SKILLS: true,
+            WAIT_TO_CYCLE: true,
+			MAX_CHILDREN: 1
+        }
+    }, {
+        POSITION: [8.3, 9.25, 1, 3, 6, 60, 0]
+    }, {
+        POSITION: [9.8, 6.8, 1, 3, -6, 60, 0]
+    }, {
+        POSITION: [2.2, 10.75, 1, 12.8, -6, 60, 0],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.factory, g.half_reload, g.less_reload, g.triple_size, g.smaller, _hlt(.2), _spd(2.5)]),
+            TYPE: defExports.chk5Minion,
+            STAT_CALCULATOR: gunCalcNames.drone,
+            AUTOFIRE: true,
+            SYNCS_SKILLS: true,
+            WAIT_TO_CYCLE: true,
+			MAX_CHILDREN: 1
+        }
+    }, {
+        POSITION: [8.3, 9.25, 1, 3, -6, 60, 0]
+    }]
+};
+defExports.chk5PropB = cloneWithSettings(defExports.chk5PropA, {
+	GUNS: ((out = deepCopy(defExports.chk5PropA.GUNS)) => {
+		for (let i = 0; i < out.length; i++) {
+			out[i].POSITION[5] = (i < 4) ? 60 : 300;
+			out[i].POSITION[4] *= -1;
+		}
+		return out;
+	})()
+});
+defExports.chk5Hyperskimmer = createTurret(defExports.hyperSkimmer, {
+	label: 'Hyperskimmer',
+	stats: [g.auto, g.bigger],
+	hasNoRecoil: true,
+	weaponColor: 2
+});
+defExports.chk5Rocketeer = createTurret(defExports.rocketeer, {
+	label: 'Rocketeer',
+	stats: [g.auto, g.bigger],
+	hasNoRecoil: true,
+	weaponColor: 2
+});
+defExports.chk5TwinRocketeer = {
+    PARENT: [defExports.turretParent],
+    LABEL: 'Twin Rocketeer',
+	WEAPON_COLOR: 2,
+    GUNS: [{
+        POSITION: [10, 8.5, -0.5, 9.5, 5.5, 0, 0],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.arty, g.arty, g.rocketeer]),
+            TYPE: defExports.rocket,
+            STAT_CALCULATOR: gunCalcNames.sustained
+        }
+    }, {
+        POSITION: [16.5, 7.5, -1.3, 0, 5.5, 0, 0]
+    }, {
+        POSITION: [10, 8.5, -0.5, 9.5, -5.5, 0, .5],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.arty, g.arty, g.rocketeer]),
+            TYPE: defExports.rocket,
+            STAT_CALCULATOR: gunCalcNames.sustained
+        }
+    }, {
+        POSITION: [16.5, 7.5, -1.3, 0, -5.5, 0, 0]
+    }],
+	PROPS: [{
+		POSITION: [.65, 0, 0, 0, 1],
+		SHAPE: 8,
+		COLOR: 4
+	}]
+};
+defExports.chk5Speedbump = createTurret(defExports.steambump, {
+	label: 'Speedbump',
+	color: 4,
+	stats: [g.auto_turret],
+	hasNoRecoil: true,
+	weaponColor: 2
+});
+defExports.chk5Rocket = {
+    PARENT: [defExports.bullet],
+    LABEL: 'Missile',
+    BODY: { RANGE: 120 },
+    GUNS: [{
+        POSITION: [11, 10, 1.6, 2, 0, 240, .8],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.mach, g.blast, g.twin, g.bent, g.less_damage, g.one_third_reload, g.more_recoil]),
+            TYPE: [defExports.bullet, { PERSISTS_AFTER_DEATH: true }],
+            STAT_CALCULATOR: gunCalcNames.thruster,
+            AUTOFIRE: true
+        }
+    }, {
+        POSITION: [11, 10, 1.6, 2, 0, 120, .8],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.mach, g.blast, g.twin, g.bent, g.less_damage, g.one_third_reload, g.more_recoil]),
+            TYPE: [defExports.bullet, { PERSISTS_AFTER_DEATH: true }],
+            STAT_CALCULATOR: gunCalcNames.thruster,
+            AUTOFIRE: true
+        }
+    }, {
+        POSITION: [11, 10, 1.6, 3.5, 0, 225, .6],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.mach, g.blast, g.twin, g.bent, g.less_damage, g.one_third_reload, g.more_recoil]),
+            TYPE: [defExports.bullet, { PERSISTS_AFTER_DEATH: true }],
+            STAT_CALCULATOR: gunCalcNames.thruster,
+            AUTOFIRE: true
+        }
+    }, {
+        POSITION: [11, 10, 1.6, 3.5, 0, 135, .6],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.mach, g.blast, g.twin, g.bent, g.less_damage, g.one_third_reload, g.more_recoil]),
+            TYPE: [defExports.bullet, { PERSISTS_AFTER_DEATH: true }],
+            STAT_CALCULATOR: gunCalcNames.thruster,
+            AUTOFIRE: true
+        }
+    }, {
+        POSITION: [11, 10, 1.6, 5, 0, 210, .4],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.mach, g.blast, g.twin, g.bent, g.less_damage, g.one_third_reload, g.more_recoil]),
+            TYPE: [defExports.bullet, { PERSISTS_AFTER_DEATH: true }],
+            STAT_CALCULATOR: gunCalcNames.thruster,
+            AUTOFIRE: true
+        }
+    }, {
+        POSITION: [11, 10, 1.6, 5, 0, 150, .4],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.mach, g.blast, g.twin, g.bent, g.less_damage, g.one_third_reload, g.more_recoil]),
+            TYPE: [defExports.bullet, { PERSISTS_AFTER_DEATH: true }],
+            STAT_CALCULATOR: gunCalcNames.thruster,
+            AUTOFIRE: true
+        }
+    }, {
+        POSITION: [11, 10, 1.6, 6.5, 0, 195, .2],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.mach, g.blast, g.twin, g.bent, g.less_damage, g.one_third_reload, g.more_recoil]),
+            TYPE: [defExports.bullet, { PERSISTS_AFTER_DEATH: true }],
+            STAT_CALCULATOR: gunCalcNames.thruster,
+            AUTOFIRE: true
+        }
+    }, {
+        POSITION: [11, 10, 1.6, 6.5, 0, 165, .2],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.mach, g.blast, g.twin, g.bent, g.less_damage, g.one_third_reload, g.more_recoil]),
+            TYPE: [defExports.bullet, { PERSISTS_AFTER_DEATH: true }],
+            STAT_CALCULATOR: gunCalcNames.thruster,
+            AUTOFIRE: true
+        }
+    }, {
+        POSITION: [11, 10, 1.6, 8, 0, 180, 0],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.mach, g.blast, g.twin, g.bent, g.less_damage, g.one_third_reload, g.more_recoil]),
+            TYPE: [defExports.bullet, { PERSISTS_AFTER_DEATH: true }],
+            STAT_CALCULATOR: gunCalcNames.thruster,
+            AUTOFIRE: true
+        }
+    }, {
+        POSITION: [4, 9, 1.7, 5, 0, 0, 0],
+        PROPERTIES: { COLOR: 12 }
+    }, {
+        POSITION: [4, 8, 1.7, 7.5, 0, 0, 0],
+        PROPERTIES: { COLOR: 12 }
+    }, {
+        POSITION: [4, 7, 1.7, 10, 0, 0, 0],
+        PROPERTIES: { COLOR: 12 }
+    }, {
+        POSITION: [4, 6, 1.7, 12.5, 0, 0, 0],
+        PROPERTIES: { COLOR: 12 }
+    }, {
+        POSITION: [4, 5, 1.7, 15, 0, 0, 0],
+        PROPERTIES: { COLOR: 12 }
+    }, {
+        POSITION: [4, 4, 1.7, 17.5, 0, 0, 0],
+        PROPERTIES: { COLOR: 12  }
+    }, {
+        POSITION: [4, 3, 1.7, 20, 0, 0, 0],
+        PROPERTIES: { COLOR: 12 }
+    }, {
+        POSITION: [8, 4, 1.4, 6, 0, 0, 0],
+        PROPERTIES: {
+            AUTOFIRE: true,
+            SHOOT_SETTINGS: combineStats([g.lance, g.more_damage, g.more_damage, g.more_damage, g.more_damage]),
+            TYPE: defExports.lance
+        }
+    }, {
+        POSITION: [8, 4, 1.4, 8.5, 0, 0, 0],
+        PROPERTIES: {
+            AUTOFIRE: true,
+            SHOOT_SETTINGS: combineStats([g.lance, g.more_damage, g.more_damage, g.more_damage, g.more_damage]),
+            TYPE: defExports.lance
+        }
+    }, {
+        POSITION: [25, .3, -55, 0, 0, 0, 0]
+    }]
+};
+defExports.chk5 = {
+    PARENT: [defExports.genericTank],
+    LABEL: 'CHK-Ⅴ',
+    DANGER: 13,
+    SHAPE: 102,
+    COLOR: 4,
+    SIZE: 64,
+    BODY: {
+        FOV: base.FOV * 1.1,
+        HEALTH: 3200,
+        DAMAGE: base.DAMAGE * 2,
+        REGEN: base.REGEN * .25,
+        SPEED: base.SPEED * .25,
+        ACCELERATION: base.ACCEL * .25
+    },
+    UPGRADE_TOOLTIP: 'Press Q to switch tiers.',
+	GUNS: [{
+        POSITION: [5, 7, -.5, 7.2, 0, 180, 0]
+    }, {
+        POSITION: [5, 7, -.5, 6.7, 0, 180, 0]
+    }, {
+        POSITION: [5, 7, -.5, 6.2, 0, 180, 0]
+    }, {
+        POSITION: [5, 7, -.5, 5.7, 0, 180, 0]
+    }, {
+        POSITION: [5, 7, -.5, 5.2, 0, 180, 0]
+    }, {
+        POSITION: [5, 7, -.5, 4.7, 0, 180, 0]
+    }, {
+        POSITION: [5, 7, -.5, 4.2, 0, 180, 0]
+    }, {
+        POSITION: [5, 7, -.5, 3.7, 0, 180, 0]
+    }, {
+        POSITION: [5, 7, -.5, 3.2, 0, 180, 0]
+    }, {
+        POSITION: [10.75, 7.5, 1, -3, 0, 180, 0],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.arty, g.arty, g.skim, g.much_more_recoil, g.bigger, g.half_range]),
+            TYPE: defExports.chk5Rocket,
+            STAT_CALCULATOR: gunCalcNames.sustained,
+            COLOR_OVERRIDE: 2
+        }
+    }, {
+        POSITION: [9.5, 7.5, -1.3, -3, 0, 180, 0]
+	}],
+	TURRETS: [{
+		POSITION: [2.45, 8.5, 4.25, 36, 130, 0],
+		TYPE: defExports.chk5Hyperskimmer
+	}, {
+		POSITION: [2.45, 8.5, lerp(4.25, -4.25, 1/3), 36, 130, 0],
+		TYPE: defExports.chk5Hyperskimmer
+	}, {
+		POSITION: [2.45, 8.5, lerp(4.25, -4.25, 2/3), 36, 130, 0],
+		TYPE: defExports.chk5Hyperskimmer
+	}, {
+		POSITION: [2.45, 8.5, -4.25, 36, 130, 0],
+		TYPE: defExports.chk5Hyperskimmer
+	}, {
+		POSITION: [2.45, 8.5, 4.25, 324, 130, 0],
+		TYPE: defExports.chk5Hyperskimmer
+	}, {
+		POSITION: [2.45, 8.5, lerp(4.25, -4.25, 1/3), 324, 130, 0],
+		TYPE: defExports.chk5Hyperskimmer
+	}, {
+		POSITION: [2.45, 8.5, lerp(4.25, -4.25, 2/3), 324, 130, 0],
+		TYPE: defExports.chk5Hyperskimmer
+	}, {
+		POSITION: [2.45, 8.5, -4.25, 324, 130, 0],
+		TYPE: defExports.chk5Hyperskimmer
+	}, {
+		POSITION: [8.6, 11.6, 0, 108, 0, 1],
+		TYPE: defExports.chk5PropA
+	}, {
+		POSITION: [8.6, 11.6, 0, 252, 0, 1],
+		TYPE: defExports.chk5PropB
+	}, {
+		POSITION: [2.5, 5.5, -4, 168, 160, 1],
+		TYPE: defExports.chk5Rocketeer
+	}, {
+		POSITION: [2.5, 5.5, 4.1, 192, 160, 1],
+		TYPE: defExports.chk5Rocketeer
+	}, {
+		POSITION: [2.45, 5.75, 4.25, 36, 160, 1],
+		TYPE: defExports.chk5TwinRocketeer
+	}, {
+		POSITION: [2.45, 5.75, lerp(4.25, -4.25, 1/3), 36, 160, 1],
+		TYPE: defExports.chk5TwinRocketeer
+	}, {
+		POSITION: [2.45, 5.75, -4.25, 324, 160, 1],
+		TYPE: defExports.chk5TwinRocketeer
+	}, {
+		POSITION: [2.45, 5.75, lerp(-4.25, 4.25, 1/3), 324, 160, 1],
+		TYPE: defExports.chk5TwinRocketeer
+	}, {
+		POSITION: [6.5, 3.25, 0, 0, 360, 1],
+		TYPE: defExports.chk5Speedbump
+	}],
+	ON_Q: me => me.upgradeTank(Class.chk1)
 };
 defExports.vacuole = {
     PARENT: [defExports.genericTank],
@@ -90395,11 +90890,8 @@ defExports.flankHexaTrap = {
     PARENT: [defExports.genericTank],
     LABEL: 'Hexa Trap Guard',
     DANGER: 8,
-    BODY: {
-        FOV: base.FOV * 1.05
-    },
+    BODY: { FOV: base.FOV * 1.05 },
     STAT_NAMES: statNames.generic,
-    //SHAPE: 7,
     GUNS: [{
         POSITION: [20, 8, 1, 0, 0, 0, 0],
         PROPERTIES: {
@@ -90471,8 +90963,8 @@ defExports.newMegafort = {
         SPEED: base.SPEED * .7,
         FOV: base.FOV * 1.05
     },
-    STAT_NAMES: statNames.generic,
     FACING_TYPE: 'autospin',
+    STAT_NAMES: statNames.generic,
     TURRETS: [{
         POSITION: [12, 8, 0, 0, 190, 0],
         TYPE: defExports.trapper3gun
@@ -90535,9 +91027,7 @@ defExports.flankGuardBoxer = {
     PARENT: [defExports.genericTank],
     LABEL: 'Fatalitizer',
     DANGER: 8,
-    BODY: {
-        ACCELERATION: base.ACCEL * .8
-    },
+    BODY: { ACCELERATION: base.ACCEL * .8 },
     GUNS: [{
         POSITION: [20, 8, 1, 0, 5.5, 0, 0],
         PROPERTIES: {
@@ -90590,20 +91080,16 @@ defExports.flankGuardBoxer = {
 };
 const spreadshotMissileProps = {
     SHOOT_SETTINGS: combineStats([g.basic, g.gunner, g.arty, g.half_damage]),
-    TYPE: [defExports.bullet, {
-        LABEL: 'Secondary'
-    }],
+    TYPE: [defExports.bullet, { LABEL: 'Secondary' }],
     AUTOFIRE: true
 };
 defExports.spreadMissile = {
     PARENT: [defExports.bullet],
     LABEL: 'Missile',
     INDEPENDENT: true,
-    BODY: {
-        RANGE: 120
-    },
+    BODY: { RANGE: 120 },
     GUNS: [{
-        POSITION: [13, 4, 1, 0, -0.8, 105, 5 / 6],
+        POSITION: [13, 4, 1, 0, -.8, 105, 5 / 6],
         PROPERTIES: spreadshotMissileProps
     }, {
         POSITION: [14.5, 4, 1, 0, -1, 120, 2 / 3],
@@ -90646,9 +91132,7 @@ defExports.littleSpreadskimmer = {
     PARENT: [defExports.genericTank],
     LABEL: 'Bottler',
     DANGER: 8,
-    BODY: {
-        FOV: base.FOV * 1.05
-    },
+    BODY: { FOV: base.FOV * 1.05 },
     GUNS: [{
         POSITION: [17, 13, 1, 0, 0, 0, 0],
         PROPERTIES: {
@@ -90815,14 +91299,14 @@ defExports.sassafrasShotgun = {
     GUNS: [{
         POSITION: [4, 3, 1, 11, -3, 0, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.mach, g.sgun, g.auto]),
+            SHOOT_SETTINGS: combineStats([g.basic, g.mach, g.sgun, g.auto, g.bigger]),
             TYPE: defExports.bullet,
             TIMES_TO_FIRE: 3
         }
     }, {
         POSITION: [1, 4, 1, 12, -1, 0, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.mach, g.sgun, g.auto]),
+            SHOOT_SETTINGS: combineStats([g.basic, g.mach, g.sgun, g.auto, g.bigger]),
             TYPE: defExports.casing,
             TIMES_TO_FIRE: 6
         }
@@ -90896,11 +91380,10 @@ const sassafrasProps = {
 };
 defExports.sassafras = makeAuto({
     PARENT: [defExports.genericTank],
-    FACING_TYPE: 'autospin',
-    COLOR: 196,
+    DANGER: 9,
     SHAPE: 6,
+    COLOR: 196,
     SIZE: 30,
-    DANGER: 8,
     BODY: {
         HEALTH: 1000,
         DAMAGE: base.DAMAGE * 1.25,
@@ -90908,6 +91391,7 @@ defExports.sassafras = makeAuto({
         SPEED: base.SPEED * .3,
         ACCELERATION: base.ACCEL * .3
     },
+    FACING_TYPE: 'autospin',
     GUNS: [{
         POSITION: [3, 4, 1.6, 8, 0, 0, 0],
         PROPERTIES: sassafrasProps
@@ -90953,6 +91437,11 @@ defExports.sassafras = makeAuto({
     color: 9,
     angle: 0,
     size: 7
+});
+defExports.sassafrasAI = makeBossAI(defExports.sassafras, {
+    name: 'Sassafras',
+    value: 4e5,
+    skill: setSkill(0, 8, 8, 8, 8, 8, 7, 1, 0, 0)
 });
 defExports.tetrafras = makeAuto({
     PARENT: [defExports.genericTank],
@@ -91002,36 +91491,15 @@ defExports.tetrafras = makeAuto({
     angle: 0,
     size: 7
 });
-defExports.sassafrasAI = {
-    PARENT: [defExports.sassafras],
-    NAME: 'Sassafras',
-    TYPE: 'miniboss',
-    VARIES_IN_SIZE: true,
-    LEVEL: 60,
-    VALUE: 4e5,
-    CONTROLLERS: ['nearestDifferentMaster', 'minion', 'canRepel'],
-    AI: {
-        BLIND: true
-    },
-    HITS_OWN_TYPE: 'hard',
-    SKILL: setSkill(0, 8, 8, 8, 8, 8, 7, 1, 0, 0),
-    BROADCAST_MESSAGE: 'A Sassafras has been defeated!'
-};
 defExports.pentafrasTurret = {
     LABEL: '',
-    BODY: {
-        FOV: 1
-    },
-    COLOR: 16,
     GUNS: [{
         POSITION: [18, 12, 1, 0, 0, 180, 0]
     }, {
         POSITION: [2, 12, 1.1, 18, 0, 180, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.trap, g.block, g.auto_turret, g.bit_slow]),
-            TYPE: [defExports.block, {
-                LAYER: 6
-            }]
+            TYPE: [defExports.block, { LAYER: 6 }]
         }
     }, {
         POSITION: [15, 14, 1, 6, 0, 0, 0],
@@ -91636,39 +92104,6 @@ defExports.dualMachine = {
 };
 defExports.autoMultishot = makeAuto(defExports.multishot);
 defExports.multishotception = makeCeption(defExports.multishot, { label: 'Multiception' });
-defExports.twinDualMachine = {
-    PARENT: [defExports.genericTank],
-    LABEL: 'Quadral Machine',
-    DANGER: 8,
-    BODY: {
-        ACCELERATION: base.ACCEL * .7
-    },
-    GUNS: [{
-        POSITION: [14, 6.4, 1.38, 10, 5.7, 0, .25],
-        PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.mach, g.bigger, g.one_fourth_reload, g.less_damage]),
-            TYPE: defExports.bullet
-        }
-    }, {
-        POSITION: [14, 6.4, 1.38, 10, -5.7, 0, .75],
-        PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.mach, g.bigger, g.one_fourth_reload, g.less_damage]),
-            TYPE: defExports.bullet
-        }
-    }, {
-        POSITION: [14, 6.4, 1.38, 5, 5.7, 0, 0],
-        PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.mach, g.bigger, g.half_reload, g.less_damage, g.less_damage, g.less_damage]),
-            TYPE: defExports.bullet
-        }
-    }, {
-        POSITION: [14, 6.4, 1.38, 5, -5.7, 0, .5],
-        PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.mach, g.bigger, g.half_reload, g.less_damage, g.less_damage, g.less_damage]),
-            TYPE: defExports.bullet
-        }
-    }]
-};
 defExports.twinSpray = {
     PARENT: [defExports.genericTank],
     LABEL: 'Twin Sprayer',
@@ -92776,34 +93211,14 @@ defExports.machMegaArsenal = {
     }]
 };
 defExports.landmineSweeper = makeMinesweep(defExports.landmine, "Radar");
-defExports.nailerAI = {
-    PARENT: [defExports.nailer],
-    TYPE: 'miniboss',
-    VARIES_IN_SIZE: true,
-    LEVEL: 60,
-    VALUE: 4e5,
-    CONTROLLERS: ['nearestDifferentMaster', 'mapTargetToGoal' /*, 'fleeAtLowHealth'*/],
-    AI: {
-        BLIND: true
-    },
-    HITS_OWN_TYPE: 'hard',
-    SKILL: setSkill(0, 8, 5, 7, 7, 2, 5, 0, 0, 0),
-    BROADCAST_MESSAGE: 'A Nailer has been defeated!'
-};
-defExports.aquamarineAI = {
-    PARENT: [defExports.aquamarine],
-    TYPE: 'miniboss',
-    VARIES_IN_SIZE: true,
-    LEVEL: 60,
-    VALUE: 4e5,
-    CONTROLLERS: ['nearestDifferentMaster', 'mapTargetToGoal' /*, 'fleeAtLowHealth'*/],
-    AI: {
-        BLIND: true
-    },
-    HITS_OWN_TYPE: 'hard',
-    SKILL: setSkill(0, 8, 5, 7, 7, 8, 5, 0, 0, 0),
-    BROADCAST_MESSAGE: 'An Aquamarine has been defeated!'
-};
+defExports.nailerAI = makeBossAI(defExports.nailer, {
+    value: 4e5,
+    skill: setSkill(0, 8, 5, 7, 7, 2, 5, 0, 0, 0)
+});
+defExports.aquamarineAI = makeBossAI(defExports.aquamarine, {
+    value: 4e5,
+    skill: setSkill(0, 8, 5, 7, 7, 8, 5, 0, 0, 0)
+});
 defExports.turbine = {
     PARENT: [defExports.genericTank],
     LABEL: 'Turbine',
@@ -93100,11 +93515,8 @@ defExports.tripleLittleHunter = {
 for (let i = 0; i < 3; i++) defExports.tripleLittleHunter.GUNS = defExports.tripleLittleHunter.GUNS.concat(twinSubduerGuns(i * 120, g.spam));
 defExports.auto4gun2 = {
     LABEL: '',
-    BODY: {
-        FOV: 2
-    },
+    BODY: { FOV: 2 },
     CONTROLLERS: ['canRepel', 'onlyAcceptInArc', 'mapAltToFire', 'nearestDifferentMaster'],
-    COLOR: 16,
     GUNS: [{
         POSITION: [16, 4, 1, 0, -3.5, 0, 0],
         PROPERTIES: {
@@ -93120,9 +93532,11 @@ defExports.auto4gun2 = {
     }]
 };
 defExports.GK1_part_1 = {
-    SYNC_TURRET_SKILLS: true,
+    LABEL: '',
     SHAPE: 4,
     COLOR: 31,
+    FACING_TYPE: 'toBond',
+    SYNC_TURRET_SKILLS: true,
     GUNS: [{
         POSITION: [15, 12, 1, 0, 0, 0, 0],
         PROPERTIES: {
@@ -93202,9 +93616,11 @@ defExports.GK1_part_1 = {
     }]
 };
 defExports.GK1_part_2 = {
-    SYNC_TURRET_SKILLS: true,
+    LABEL: '',
     SHAPE: 4,
     COLOR: 31,
+    FACING_TYPE: 'toBond',
+    SYNC_TURRET_SKILLS: true,
     GUNS: [{
         POSITION: [15, 12, 1.4, 0, 0, 0, 0],
         PROPERTIES: {
@@ -93254,11 +93670,10 @@ defExports.GK1_part_2 = {
 defExports.greenBossTier1 = {
     PARENT: [defExports.genericTank],
     LABEL: 'GK-Ⅰ',
-    DANGER: 8,
-    SIZE: 26,
-    COLOR: 31,
+    DANGER: 9,
     SHAPE: 4,
-    FACING_TYPE: 'smoothWithMotion',
+    COLOR: 31,
+    SIZE: 26,
     BODY: {
         FOV: base.FOV * 1.2,
         SPEED: base.SPEED * .125,
@@ -93266,6 +93681,7 @@ defExports.greenBossTier1 = {
         HEALTH: 1000,
         DAMAGE: base.DAMAGE * 1.25
     },
+    FACING_TYPE: 'smoothWithMotion',
     UPGRADE_TOOLTIP: 'Press Q to switch tiers.',
     GUNS: [{
         POSITION: [13, 7, 1, 0, 5, 90, 0]
@@ -93320,9 +93736,11 @@ defExports.greenBossTier1 = {
     ON_Q: me => me.upgradeTank(Class.greenBossTier2)
 };
 defExports.GK2_part = {
-    SYNC_TURRET_SKILLS: true,
+    LABEL: '',
     SHAPE: 4,
     COLOR: 31,
+    FACING_TYPE: 'toBond',
+    SYNC_TURRET_SKILLS: true,
     GUNS: [{
         POSITION: [15, 12, 1.4, 0, 0, 0, 0],
         PROPERTIES: {
@@ -93386,11 +93804,10 @@ defExports.GK2_part = {
 defExports.greenBossTier2 = {
     PARENT: [defExports.genericTank],
     LABEL: 'GK-Ⅱ',
-    DANGER: 8,
-    SIZE: 32,
-    COLOR: 31,
+    DANGER: 10,
     SHAPE: 3,
-    FACING_TYPE: ['autospin', { SPEED: .0075 }],
+    COLOR: 31,
+    SIZE: 32,
     BODY: {
         FOV: base.FOV * 1.2,
         SPEED: base.SPEED * .12,
@@ -93399,6 +93816,7 @@ defExports.greenBossTier2 = {
         DAMAGE: base.DAMAGE * 1.25
     },
     UPGRADE_TOOLTIP: 'Press Q to switch tiers.',
+    FACING_TYPE: ['autospin', { SPEED: .0075 }],
     GUNS: [{
         POSITION: [5, 4, 1, 10.5, 0, 0, 0]
     }, {
@@ -93461,9 +93879,11 @@ defExports.greenBossTier2 = {
     ON_Q: me => me.upgradeTank(Class.greenBossTier3)
 };
 defExports.GK3_part = {
-    SYNC_TURRET_SKILLS: true,
+    LABEL: '',
     SHAPE: 4,
     COLOR: 31,
+    FACING_TYPE: 'toBond',
+    SYNC_TURRET_SKILLS: true,
     GUNS: [{
         POSITION: [20, 10.5, 1, 0, 0, 0, 0],
         PROPERTIES: {
@@ -93543,11 +93963,10 @@ defExports.GK3_part = {
 defExports.greenBossTier3 = {
     PARENT: [defExports.genericTank],
     LABEL: 'GK-Ⅲ',
-    DANGER: 8,
-    SIZE: 38,
+    DANGER: 10,
     COLOR: 31,
     SHAPE: 5,
-    FACING_TYPE: ['autospin', { SPEED: .004 }],
+    SIZE: 38,
     BODY: {
         FOV: base.FOV * 1.2,
         SPEED: base.SPEED * .11,
@@ -93555,6 +93974,8 @@ defExports.greenBossTier3 = {
         HEALTH: 1500,
         DAMAGE: base.DAMAGE * 1.3
     },
+    FACING_TYPE: ['autospin', { SPEED: .004 }],
+    UPGRADE_TOOLTIP: 'Press Q to switch tiers.',
     GUNS: [{
         POSITION: [0, 2, 1, 0, 0, 0, 0],
         PROPERTIES: {
@@ -93566,7 +93987,6 @@ defExports.greenBossTier3 = {
             MAX_CHILDREN: 8
         }
     }],
-    UPGRADE_TOOLTIP: 'Press Q to switch tiers.',
     TURRETS: [{
         POSITION: [15.45, 16.55, 0, 180, 0, 0],
         TYPE: defExports.GK3_part
@@ -93652,8 +94072,8 @@ defExports.hyperionWardenTurret = {
 };
 defExports.hyperion = makeAuto(makeHybrid({
     PARENT: [defExports.genericTank],
-    SIZE: 40,
     DANGER: 8,
+    SIZE: 40,
     BODY: {
         HEALTH: 1000,
         DAMAGE: base.DAMAGE * 1.25,
@@ -93680,17 +94100,13 @@ defExports.boostMissile = {
     PARENT: [defExports.bullet],
     LABEL: 'Missile',
     INDEPENDENT: true,
-    BODY: {
-        RANGE: 120
-    },
+    BODY: { RANGE: 120 },
     GUNS: [{
         POSITION: [13, 6, 1, 0, -2.75, 120, .5],
         PROPERTIES: {
             AUTOFIRE: true,
             SHOOT_SETTINGS: combineStats([g.basic, g.skim, g.hyper]),
-            TYPE: [defExports.bullet, {
-                PERSISTS_AFTER_DEATH: true
-            }],
+            TYPE: [defExports.bullet, { PERSISTS_AFTER_DEATH: true }],
             STAT_CALCULATOR: gunCalcNames.thruster
         }
     }, {
@@ -93698,9 +94114,7 @@ defExports.boostMissile = {
         PROPERTIES: {
             AUTOFIRE: true,
             SHOOT_SETTINGS: combineStats([g.basic, g.skim, g.hyper]),
-            TYPE: [defExports.bullet, {
-                PERSISTS_AFTER_DEATH: true
-            }],
+            TYPE: [defExports.bullet, { PERSISTS_AFTER_DEATH: true }],
             STAT_CALCULATOR: gunCalcNames.thruster
         }
     }, {
@@ -93708,9 +94122,7 @@ defExports.boostMissile = {
         PROPERTIES: {
             AUTOFIRE: true,
             SHOOT_SETTINGS: combineStats([g.basic, g.skim, g.hyper]),
-            TYPE: [defExports.bullet, {
-                PERSISTS_AFTER_DEATH: true
-            }],
+            TYPE: [defExports.bullet, { PERSISTS_AFTER_DEATH: true }],
             STAT_CALCULATOR: gunCalcNames.thruster
         }
     }, {
@@ -93718,9 +94130,7 @@ defExports.boostMissile = {
         PROPERTIES: {
             AUTOFIRE: true,
             SHOOT_SETTINGS: combineStats([g.basic, g.skim, g.hyper]),
-            TYPE: [defExports.bullet, {
-                PERSISTS_AFTER_DEATH: true
-            }],
+            TYPE: [defExports.bullet, { PERSISTS_AFTER_DEATH: true }],
             STAT_CALCULATOR: gunCalcNames.thruster
         }
     }]
@@ -93729,9 +94139,7 @@ defExports.alphaskimmer = {
     PARENT: [defExports.genericTank],
     LABEL: 'Alphaskimmer',
     DANGER: 8,
-    BODY: {
-        FOV: base.FOV * 1.1
-    },
+    BODY: { FOV: base.FOV * 1.1 },
     GUNS: [{
         POSITION: [10, 14, -0.5, 9, 0, 0, 0]
     }, {
@@ -93770,10 +94178,9 @@ defExports.megaCrushCrasher = {
     EVOLUTIONS: [],
 };
 defExports.necromancerAutoGun = {
-    PARENT: [defExports.auto3gun],
-    STAT_NAMES: statNames.necro,
     SHAPE: 4,
     MAX_CHILDREN: 14,
+    STAT_NAMES: statNames.necro,
     GUNS: [{
         POSITION: [5, 12, 1.2, 8, 0, 90, 0],
         PROPERTIES: {
@@ -93816,11 +94223,10 @@ defExports.necromancerAutoGun = {
 };
 defExports.puzzlePieceBoss = makeAuto({
     PARENT: [defExports.genericTank],
-    SIZE: 40,
-    DANGER: 8,
+    DANGER: 9,
     SHAPE: 242,
     COLOR: 202,
-    FACING_TYPE: 'autospin',
+    SIZE: 40,
     BODY: {
         HEALTH: 1000,
         DAMAGE: base.DAMAGE * 1.25,
@@ -93828,6 +94234,7 @@ defExports.puzzlePieceBoss = makeAuto({
         SPEED: base.SPEED * .3,
         ACCELERATION: base.ACCEL * .3
     },
+    FACING_TYPE: 'autospin',
     TURRETS: [{
         POSITION: [5.5, 0, 11.55, 0, 360, 1],
         TYPE: defExports.barricadeAutoGun
@@ -95125,12 +95532,13 @@ for (let i = 0; i < 20; i++) defExports.iconsagona.TURRETS = defExports.iconsago
     POSITION: [1.475, 6.7, 0, i * 18 + 9, 100, 1],
     TYPE: defExports.streamlinerAutoGun3
 });
-defExports.conquistadorTurret = deepCopy(defExports.machine3gun),
-    defExports.conquistadorTurret.PROPS = [{
+defExports.conquistadorTurret = cloneWithSettings(defExports.machine3gun, {
+    PROPS: [{
         POSITION: [.5, 0, 0, 0, 1],
         SHAPE: 0,
         COLOR: 18
-    }];
+    }]
+});
 defExports.conquistador = {
     PARENT: [defExports.genericTank],
     LABEL: 'Conquistador',
@@ -95191,21 +95599,10 @@ for (let i = 0; i < 3; i++) {
         TYPE: defExports.conquistadorTurret
     });
 }
-defExports.conquistadorAI = {
-    PARENT: [defExports.conquistador],
-    TYPE: 'miniboss',
-    VARIES_IN_SIZE: true,
-    LEVEL: 60,
-    VALUE: 4e5,
-    CONTROLLERS: ['nearestDifferentMaster', 'mapTargetToGoal'],
-    //CONTROLLERS: ['nearestDifferentMaster', 'minion'/*, 'fleeAtLowHealth'*/, 'canRepel'],
-    AI: {
-        BLIND: true
-    },
-    HITS_OWN_TYPE: 'hard',
-    SKILL: setSkill(0, 5, 5, 7, 7, 8, 0, 6, 5, 0),
-    BROADCAST_MESSAGE: 'A Conquistador has been defeated!'
-};
+defExports.conquistadorAI = makeBossAI(defExports.conquistador, {
+    value: 4e5,
+    skill: setSkill(0, 5, 5, 7, 7, 8, 0, 6, 5, 0)
+});
 defExports.tripletDualMachine = {
     PARENT: [defExports.genericTank],
     LABEL: 'Quadralet',
@@ -98843,6 +99240,7 @@ defExports.constBody1 = {
     LABEL: '',
     COLOR: 13,
     SHAPE: 4,
+    FACING_TYPE: 'toBond',
     INDEPENDENT: true
 };
 defExports.constBody2 = {
@@ -98907,17 +99305,11 @@ defExports.constellation = {
 		TYPE: defExports.constGun
 	}]
 };
-defExports.constAI = {
-    PARENT: [defExports.constellation],
-    TYPE: 'miniboss',
-    LEVEL: 60,
-    VALUE: 3e5,
-    CONTROLLERS: ['nearestDifferentMaster', 'mapTargetToGoal'],
-    AI: { BLIND: true },
-    HITS_OWN_TYPE: 'hard',
-    SKILL: setSkill(0, 8, 9, 7, 7, 7, 8, 0, 0, 0),
-	ON_DEAD: function({ sockets, ran, Entity }) {
-		sockets.broadcast("A Constellation may have been defeated, but the battle is not over yet…");
+defExports.constellationAI = makeBossAI(defExports.constellation, {
+    value: 3e5,
+    skill: setSkill(0, 8, 9, 7, 7, 7, 8, 0, 0, 0),
+    broadcastMessage: "A Constellation may have been defeated, but the battle is not over yet…",
+    onDead: function({ sockets, ran, Entity }) {
 		let x = this.x,
 			y = this.y;
 		setTimeout(() => {
@@ -98952,7 +99344,7 @@ defExports.constAI = {
 			core.settings.broadcastMessage = "A Constellation Core has been defeated!";
 		}, 7500);
 	}
-};
+});
 defExports.vanTurret = {
     PARENT: [defExports.auto3gun],
     CONTROLLERS: ['canRepel', 'onlyAcceptInArc', 'mapAltToFire'],
@@ -99208,8 +99600,9 @@ defExports.bowCore = makeAuto({
 });
 defExports.bowSegment = {
     LABEL: 'Mount',
-    COLOR: 199,
     SHAPE: 275,
+    COLOR: 199,
+    FACING_TYPE: 'toBond',
     GUNS: [{
         POSITION: [4.2, 8.65, -0.8, 7.35, 0, 315, 0],
         PROPERTIES: {
@@ -99398,28 +99791,28 @@ defExports.recoilBooster = {
     }, {
         POSITION: [13, 8, 1, 0, -1, 135, .5],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.flank, g.tri, g.thruster, g.much_more_recoil, g.much_more_recoil, g.much_more_recoil]),
+            SHOOT_SETTINGS: combineStats([g.basic, g.flank, g.tri, g.thruster, g.tons_more_recoil]),
             TYPE: defExports.bullet,
             STAT_CALCULATOR: gunCalcNames.thruster
         }
     }, {
         POSITION: [13, 8, 1, 0, 1, 225, .5],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.flank, g.tri, g.thruster, g.much_more_recoil, g.much_more_recoil, g.much_more_recoil]),
+            SHOOT_SETTINGS: combineStats([g.basic, g.flank, g.tri, g.thruster, g.tons_more_recoil]),
             TYPE: defExports.bullet,
             STAT_CALCULATOR: gunCalcNames.thruster
         }
     }, {
         POSITION: [16, 8, 1, 0, 0, 145, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.flank, g.tri, g.thruster, g.much_more_recoil, g.much_more_recoil, g.much_more_recoil]),
+            SHOOT_SETTINGS: combineStats([g.basic, g.flank, g.tri, g.thruster, g.tons_more_recoil]),
             TYPE: defExports.bullet,
             STAT_CALCULATOR: gunCalcNames.thruster
         }
     }, {
         POSITION: [16, 8, 1, 0, 0, 215, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.flank, g.tri, g.thruster, g.much_more_recoil, g.much_more_recoil, g.much_more_recoil]),
+            SHOOT_SETTINGS: combineStats([g.basic, g.flank, g.tri, g.thruster, g.tons_more_recoil]),
             TYPE: defExports.bullet,
             STAT_CALCULATOR: gunCalcNames.thruster
         }
@@ -100150,25 +100543,25 @@ defExports.binaryAxolotl = {
     GUNS: [{
         POSITION: [20, 5, 1, 0, -5.5, 0, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.twin, g.hunter, g.hunter2]),
+            SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.hunter, g.hunter2, g.double]),
             TYPE: defExports.bullet
         }
     }, {
         POSITION: [17, 8, 1, 0, -5.5, 0, .15],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.twin, g.hunter]),
+            SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.hunter, g.double]),
             TYPE: defExports.bullet
         }
     }, {
         POSITION: [20, 5, 1, 0, 5.5, 0, .5],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.twin, g.hunter, g.hunter2]),
+            SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.hunter, g.hunter2, g.double]),
             TYPE: defExports.bullet
         }
     }, {
         POSITION: [17, 8, 1, 0, 5.5, 0, .65],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.twin, g.hunter]),
+            SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.hunter, g.double]),
             TYPE: defExports.bullet
         }
     }, {
@@ -100192,7 +100585,7 @@ defExports.binaryAxolotl = {
     }, {
         POSITION: [12.75, 8, 1, 8, 0, 180, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.spread1, g.flank]),
+            SHOOT_SETTINGS: combineStats([g.basic, g.spread1, g.double]),
             TYPE: defExports.bullet,
             LABEL: 'Primary'
         }
@@ -100720,21 +101113,46 @@ defExports.cicadaAuto4 = {
         TYPE: defExports.auto4gun
     }]
 };
-defExports.foamSpraygun = {
+defExports.spongeBullet = (() => {
+    let properties = {
+        AUTOFIRE: true,
+        WAIT_TO_CYCLE: true,
+        SHOOT_SETTINGS: combineStats([g.basic, g.gunner, g.less_reload, g.one_fourth_reload, g.meta, g.half_spread, g.lower_power, g.half_damage, g.half_speed]),
+        TYPE: defExports.bullet
+    };
+    return {
+        PARENT: [defExports.bullet],
+        LABEL: 'Bubble',
+        HAS_NO_RECOIL: true,
+        GUNS: function(out = []) {
+            for (let i = 0; i < 4; i++) out.push({
+                POSITION: [0, 2.5, 1, 0, 0, lerp(-45, 45, i/4), i/8],
+                PROPERTIES: properties
+            });
+            for (let i = 0; i < 4; i++) out.push({
+                POSITION: [0, 2.5, 1, 0, 0, lerp(45, -45, i/4), (i + 4)/8],
+                PROPERTIES: properties
+            });
+            return out;
+        }()
+    }
+})();
+defExports.bubbleSpray = {
     PARENT: [defExports.genericTank],
     LABEL: 'Sponge',
     DANGER: 8,
+    BODY: { ACCELERATION: base.ACCEL * .85 },
     GUNS: [{
-        POSITION: [20, 7, -1.3, 0, 0, 0, 0],
+        POSITION: [23, 6.5, 1, 0, 0, 0, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.mach, g.spray, g.gunner, g.more_reload, g.bit_less_reload, g.less_damage]),
-            TYPE: defExports.foamBullet
+            SHOOT_SETTINGS: combineStats([g.basic, g.mach, g.spray, g.gunner, g.half_reload, g.damage_p30]),
+            TYPE: defExports.spongeBullet
         }
     }, {
-        POSITION: [9, 10, 1.4, 8, 0, 0, 0],
+        POSITION: [12, 9, 1.2, 8, 0, 0, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.mach, g.mach_smaller, g.more_reload, g.less_damage]),
-            TYPE: defExports.bullet
+            SHOOT_SETTINGS: combineStats([g.basic, g.mach, g.half_reload, g.damage_p30]),
+            TYPE: [defExports.bubbleBullet, { GUN_STAT_SCALE: g.one_fourth_reload }]
         }
     }]
 };
@@ -100863,141 +101281,63 @@ defExports.bulwarkSubmachine = {
         }
     }]
 };
-g.groundwire = [3, 2, .1, 1.1, 2, 2, 3, .9, .7, .575, 1, .1, 1];
-g.groundwireBullet = [1, 2, 3, 1, .55, .925/*.85*/, 1.5, .5, 1.2, .45, 1, 2, 1];//buffed
-defExports.groundwireBullet = {
-    PARENT: [defExports.missile],
-    LABEL: 'Spark',
-    HITS_OWN_TYPE: 'hardOnlyDrones',
-    SHAPE: 6,
-    GUNS: [{
-        POSITION: [14, 6, 1, 0, 0, 0, 3],
-        PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.basic, g.groundwireBullet]),
-            TYPE: [defExports.bullet, {
-                PERSISTS_AFTER_DEATH: true
-            }]
-        }
-    }, {
-        POSITION: [14, 6, 1, 0, 0, 1, 3.1],
-        PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.basic, g.groundwireBullet]),
-            TYPE: [defExports.bullet, {
-                PERSISTS_AFTER_DEATH: true
-            }]
-        }
-    }, {
-        POSITION: [14, 6, 1, 0, 0, -1, 3.2],
-        PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.basic, g.groundwireBullet]),
-            TYPE: [defExports.bullet, {
-                PERSISTS_AFTER_DEATH: true
-            }]
-        }
-    }, {
-        POSITION: [14, 6, 1, 0, 0, 2, 3.3],
-        PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.basic, g.groundwireBullet]),
-            TYPE: [defExports.bullet, {
-                PERSISTS_AFTER_DEATH: true
-            }]
-        }
-    }, {
-        POSITION: [14, 6, 1, 0, 0, -2, 3.4],
-        PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.basic, g.groundwireBullet]),
-            TYPE: [defExports.bullet, {
-                PERSISTS_AFTER_DEATH: true
-            }]
-        }
-    }, {
-        POSITION: [14, 6, 1, 0, 0, 3, 3.5],
-        PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.basic, g.groundwireBullet]),
-            TYPE: [defExports.bullet, {
-                PERSISTS_AFTER_DEATH: true
-            }]
-        }
-    }, {
-        POSITION: [14, 6, 1, 0, 0, -3, 3.6],
-        PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.basic, g.groundwireBullet]),
-            TYPE: [defExports.bullet, {
-                PERSISTS_AFTER_DEATH: true
-            }]
-        }
-    }, {
-        POSITION: [14, 6, 1, 0, 0, 4, 3.7],
-        PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.basic, g.groundwireBullet]),
-            TYPE: [defExports.bullet, {
-                PERSISTS_AFTER_DEATH: true
-            }]
-        }
-    }, {
-        POSITION: [14, 6, 1, 0, 0, 0, 3.8],
-        PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.basic, g.groundwireBullet]),
-            TYPE: [defExports.bullet, {
-                PERSISTS_AFTER_DEATH: true
-            }]
-        }
-    }]
-};
+defExports.groundwireBullet1 = cloneWithSettings(defExports.sparkBullet1, { GUN_STAT_SCALE: [g.one_third_reload, g.half_damage, g.less_damage] });
+defExports.groundwireBullet2 = cloneWithSettings(defExports.sparkBullet2, { GUN_STAT_SCALE: [g.one_third_reload, g.half_damage, g.less_damage] });
 defExports.miniSpark = {
     PARENT: [defExports.genericTank],
     LABEL: 'Groundwire',
     DANGER: 8,
     BODY: {
-        FOV: base.FOV * 1.2
+        FOV: base.FOV * 1.2,
+        ACCELERATION: base.ACCEL * .775,
+        SPEED: base.SPEED * .85
     },
+    VARIABLES: { nextSpark: 1 },
     GUNS: [{
-        POSITION: [30, 1.5, 1, 0, 2.5, 0, .334],
+        POSITION: [30, 2.5, 1, 0, 3.5, 0, .25],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.vulc, g.groundwire]),
-            TYPE: [defExports.groundwireBullet, {
-                MOTION_TYPE: 'glide'
-            }],
-            STAT_CALCULATOR: gunCalcNames.sustained
+            SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.arty, g.arty, g.skim, g.vulc, g.groundwire]),
+            TYPE: defExports.missile,
+            STAT_CALCULATOR: gunCalcNames.sustained,
+            ON_FIRE: function(gun, gunInfo) {
+                gun.bulletTypes = [Class[`groundwireBullet${gun.body.variables.nextSpark}`]];
+                gun.fire(gunInfo);
+                gun.nextSpark = (gun.body.variables.nextSpark == 1) ? 2 : 1;
+            }
         }
     }, {
-        POSITION: [30, 1.5, 1, 0, -2.5, 0, .667],
+        POSITION: [30, 2.5, 1, 0, -3.5, 0, .75],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.vulc, g.groundwire]),
-            TYPE: [defExports.groundwireBullet, {
-                MOTION_TYPE: 'glide'
-            }],
-            STAT_CALCULATOR: gunCalcNames.sustained
+            SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.arty, g.arty, g.skim, g.vulc, g.groundwire]),
+            TYPE: defExports.missile,
+            STAT_CALCULATOR: gunCalcNames.sustained,
+            ON_FIRE: function(gun, gunInfo) {
+                gun.bulletTypes = [Class[`groundwireBullet${gun.body.variables.nextSpark}`]];
+                gun.fire(gunInfo);
+                gun.nextSpark = (gun.body.variables.nextSpark == 1) ? 2 : 1;
+            }
         }
     }, {
-        POSITION: [30, 1.5, 1, 0, 0, 0, 0],
+        POSITION: [30, 2.5, 1, 0, 0, 0, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.vulc, g.groundwire]),
-            TYPE: [defExports.groundwireBullet, {
-                MOTION_TYPE: 'glide'
-            }],
-            STAT_CALCULATOR: gunCalcNames.sustained
+            SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.arty, g.arty, g.skim, g.vulc, g.groundwire, g.double_reload]),
+            TYPE: defExports.missile,
+            STAT_CALCULATOR: gunCalcNames.sustained,
+            ON_FIRE: function(gun, gunInfo) {
+                gun.bulletTypes = [Class[`groundwireBullet${gun.body.variables.nextSpark}`]];
+                gun.fire(gunInfo);
+                gun.nextSpark = (gun.body.variables.nextSpark == 1) ? 2 : 1;
+            }
         }
     }, {
-        POSITION: [12, 10, 1, 0, 0, 0, 0]
+        POSITION: [12, 13, 1, 0, 0, 0, 0]
     }, {
-        POSITION: [2.5, 10, -1.2, 22.5, 0, 0, 0]
+        POSITION: [2.5, 13, -1.2, 22.5, 0, 0, 0]
     }, {
-        POSITION: [2.5, 10, 1.2, 20, 0, 0, 0]
+        POSITION: [2.5, 13, 1.2, 19, 0, 0, 0]
     }]
 };
-defExports.pellet5 = makeAutoN(defExports.pellet, 5, 'Pelleter-5', {
-    stats: [g.more_damage]
-});
+defExports.pellet5 = makeAutoN(defExports.pellet, 5, 'Pelleter-5', { stats: [g.more_damage] });
 defExports.miniFlankCruiser = {
     PARENT: [defExports.genericTank],
     LABEL: 'Flank Swarm',
@@ -104543,54 +104883,59 @@ defExports.bombProjectile = {
     PARENT: [defExports.bullet],
     LABEL: 'Bomb',
     FACING_TYPE: 'turnWithSpeed',
+    STOP_ON_DEATH: true,
     GUNS: [{
         POSITION: [28, 2, 1, 0, 0, 0, 0],
-        PROPERTIES: {
-            COLOR: 9
-        }
+        PROPERTIES: { COLOR: 9 }
     }, {
         POSITION: [20, 10, 1, 0, 0, 0, 0],
-        PROPERTIES: {
-            COLOR: 9
-        }
-    }]
+        PROPERTIES: { COLOR: 9 }
+    }, ...function(out = []) {
+        for (let i = 0; i < 15; i++) out.push({
+            POSITION: [0, 4, 1, 0, 0, 24 * (i + .5), 0],
+            PROPERTIES: {
+                SHOOT_SETTINGS: combineStats([g.basic, g.minion, g.no_spread, g.damage_m30, g.half_speed, g.bit_slow, g.half_range]),
+                TYPE: [defExports.bullet, { PERSISTS_AFTER_DEATH: true }],
+                CAN_SHOOT: false,
+                SHOOT_ON_DEATH: true,
+                SKIN: 15
+            }
+        }, {
+            POSITION: [0, 4, 1, 0, 0, 24 * i, 0],
+            PROPERTIES: {
+                SHOOT_SETTINGS: combineStats([g.basic, g.minion, g.no_spread, g.damage_m30, g.half_speed, g.half_range]),
+                TYPE: [defExports.bullet, { PERSISTS_AFTER_DEATH: true }],
+                CAN_SHOOT: false,
+                SHOOT_ON_DEATH: true,
+                SKIN: 15
+            }
+        });
+        return out;
+    }()]
 };
-for (let i = 0; i < 30; i++) defExports.bombProjectile.GUNS.push({
-    POSITION: [i > 10 ? 2 : 7, 3.5, 1, 0, 0, i > 10 ? i * 20 : i * 18, 99],
-    PROPERTIES: {
-        SHOOT_SETTINGS: combineStats([g.basic, g.weak, g.less_power, g.less_power]),
-        TYPE: [defExports.bullet, {
-            PERSISTS_AFTER_DEATH: true
-        }],
-        SHOOT_ON_DEATH: true
-    }
-});
 defExports.bomb = {
     PARENT: [defExports.genericTank],
     LABEL: 'Bomb',
     DANGER: 7,
     BODY: {
+        FOV: base.FOV * 1.1,
         ACCELERATION: base.ACCEL * .7,
         SPEED: base.SPEED * .8
     },
     GUNS: [{
         POSITION: [21, 14, 1, 0, 0, 0, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.smaller, g.bomb]),
+            SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.bomb]),
             TYPE: defExports.bombProjectile
         }
     }, {
         POSITION: [24, 8, 1, 0, 0, 0, 0]
     }, {
         POSITION: [18, 10.88, 1, 0, 0, 0, 0],
-        PROPERTIES: {
-            SKIN: 6
-        }
+        PROPERTIES: { SKIN: 6 }
     }, {
         POSITION: [18, 10.88, 1, 0, 0, 0, 0],
-        PROPERTIES: {
-            SKIN: 5
-        }
+        PROPERTIES: { SKIN: 5 }
     }]
 };
 defExports.nukeProjectile = {
@@ -104598,11 +104943,10 @@ defExports.nukeProjectile = {
     LABEL: 'Bomb',
     FACING_TYPE: 'turnWithSpeed',
     HAS_NO_RECOIL: true,
+    STOP_ON_DEATH: true,
     GUNS: [{
         POSITION: [28, 2, 1, 0, 0, 0, 0],
-        PROPERTIES: {
-            COLOR: 9
-        }
+        PROPERTIES: { COLOR: 9 }
     }, {
         POSITION: [20, 10, 1, 0, 0, 0, 0],
         PROPERTIES: {
@@ -104611,27 +104955,50 @@ defExports.nukeProjectile = {
             COLOR: 9,
             AUTOFIRE: true
         }
-    }]
+    }, ...function(out = []) {
+        for (let i = 0; i < 30; i++) out.push({
+            POSITION: [0, 5, 1, 0, 0, 12 * i, 0],
+            PROPERTIES: {
+                SHOOT_SETTINGS: combineStats([g.basic, g.minion, g.no_spread, g.half_speed, g.bit_slower, g.half_range]),
+                TYPE: [defExports.bullet, { PERSISTS_AFTER_DEATH: true }],
+                CAN_SHOOT: false,
+                SHOOT_ON_DEATH: true
+            }
+        });
+        for (let i = 0; i < 20; i++) out.push({
+            POSITION: [0, 5, 1, 0, 0, 18 * i, 0],
+            PROPERTIES: {
+                SHOOT_SETTINGS: combineStats([g.basic, g.minion, g.no_spread, g.half_speed, g.bit_slow, g.half_range]),
+                TYPE: [defExports.bullet, { PERSISTS_AFTER_DEATH: true }],
+                CAN_SHOOT: false,
+                SHOOT_ON_DEATH: true
+            }
+        });
+        for (let i = 0; i < 10; i++) out.push({
+            POSITION: [0, 5, 1, 0, 0, 36 * i, 0],
+            PROPERTIES: {
+                SHOOT_SETTINGS: combineStats([g.basic, g.minion, g.no_spread, g.half_speed, g.half_range]),
+                TYPE: [defExports.bullet, { PERSISTS_AFTER_DEATH: true }],
+                CAN_SHOOT: false,
+                SHOOT_ON_DEATH: true
+            }
+        });
+        return out;
+    }()]
 };
-for (let i = 0; i < 60; i++) defExports.nukeProjectile.GUNS.push({
-    POSITION: [i > 20 ? 2 : (i > 40 ? 4 : 8), 3.5, 1, 0, 0, i * 6, 99],
-    PROPERTIES: {
-        SHOOT_SETTINGS: combineStats([g.basic, g.weak, g.half_damage, g.half_damage]),
-        TYPE: [defExports.bullet, {
-            PERSISTS_AFTER_DEATH: true
-        }],
-        SHOOT_ON_DEATH: true
-    }
-});
 defExports.nuclearBomb = {
     PARENT: [defExports.genericTank],
     LABEL: 'Nuclear Bomb',
     DANGER: 8,
-    BODY: { ACCELERATION: base.ACCEL * .75 },
+    BODY: {
+        FOV: base.FOV * 1.1,
+        ACCELERATION: base.ACCEL * .65,
+        SPEED: base.SPEED * .75
+    },
     GUNS: [{
         POSITION: [21, 18.5, 1, 0, 0, 0, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.smaller, g.one_fifth_reload, g.one_fifth_reload, g.less_power, g.half_damage, g.half_damage]),
+            SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.destroy, g.bomb, g.more_reload, g.fast]),
             TYPE: defExports.nukeProjectile
         }
     }, {
@@ -105779,11 +106146,9 @@ defExports.centurion = {
 };
 defExports.nkSingle = createTurret(defExports.single, {
     label: 'Single',
-    stats: [g.auto, g.bigger],
-    hasNoRecoil: true
+    stats: [g.auto, g.bigger]
 });
 defExports.nkTopSingle = deepCopy(defExports.single),
-    defExports.nkTopSingle.HAS_NO_RECOIL = true,
     applyStats(defExports.nkTopSingle.GUNS, [g.auto_turret]);
 defExports.nk1 = makeAuto({
     PARENT: [defExports.genericTank],
@@ -105799,6 +106164,7 @@ defExports.nk1 = makeAuto({
         DENSITY: base.DENSITY * 2
     },
     FACING_TYPE: ['autospin', { SPEED: .0125 }],
+    HAS_NO_RECOIL: true,
     UPGRADE_TOOLTIP: 'Press Q to switch tiers.',
     TURRETS: function(out = []) {
         for (let i = 0; i < 4; i++) out.push({
@@ -105815,7 +106181,6 @@ defExports.nk1 = makeAuto({
 });
 defExports.nkLongSingle = {
     LABEL: 'Long Single',
-    HAS_NO_RECOIL: true,
     GUNS: [{
         POSITION: [31, 8, 1, 0, 0, 0, 0],
         PROPERTIES: {
@@ -105832,7 +106197,6 @@ defExports.nk2 = makeAuto({
     SHAPE: 8,
     COLOR: 221,
     SIZE: 32,
-    STAT_NAMES: statNames.generic,
     BODY: {
         FOV: base.FOV * .85,
         SPEED: 1.3,
@@ -105841,6 +106205,7 @@ defExports.nk2 = makeAuto({
         DENSITY: base.DENSITY * 2
     },
     FACING_TYPE: ['autospin', { SPEED: .0075 }],
+    HAS_NO_RECOIL: true,
     UPGRADE_TOOLTIP: 'Press Q to switch tiers.',
     TURRETS: function(out = []) {
         for (let i = 0; i < 8; i++) out.push({
@@ -105858,7 +106223,6 @@ defExports.nk2 = makeAuto({
 defExports.nkAssassin = {
     PARENT: [defExports.turretParent],
     LABEL: 'Assassin',
-    HAS_NO_RECOIL: true,
     GUNS: [{
         POSITION: [27, 8, 1, 0, 0, 0, 0],
         PROPERTIES: {
@@ -105872,7 +106236,6 @@ defExports.nkAssassin = {
 defExports.nkTwinWardenBase = {
     LABEL: 'Twin Warden',
     BODY: { FOV: base.FOV * 1.5 },
-    HAS_NO_RECOIL: true,
     GUNS: [{
         POSITION: [23.6, 7.5, 1, 0, 5.4, 0, 0],
         PROPERTIES: {
@@ -105910,6 +106273,7 @@ defExports.nk3 = makeAuto({
         DENSITY: base.DENSITY * 2
     },
     FACING_TYPE: ['autospin', { SPEED: .0075 }],
+    HAS_NO_RECOIL: true,
     UPGRADE_TOOLTIP: 'Press Q to switch tiers.',
     TURRETS: function(out = []) {
         for (let i = 0; i < 4; i++) out.push({
@@ -105929,8 +106293,7 @@ defExports.nk3 = makeAuto({
 });
 defExports.nkCruiser = createTurret(defExports.cruiser, {
     label: 'Cruiser',
-    stats: [g.auto, g.bigger],
-    hasNoRecoil: true
+    stats: [g.auto, g.bigger]
 });
 defExports.nk4 = {
     PARENT: [defExports.genericTank],
@@ -105948,6 +106311,7 @@ defExports.nk4 = {
     },
     FACING_TYPE: ['autospin', { SPEED: .004 }],
     STAT_NAMES: statNames.generic,
+    HAS_NO_RECOIL: true,
     UPGRADE_TOOLTIP: 'Press Q to switch tiers.',
     TURRETS: function(out = []) {
         for (let i = 0; i < 4; i++) {
@@ -105969,7 +106333,6 @@ defExports.nk4 = {
 defExports.nkSealer = {
     PARENT: [defExports.turretParent],
     LABEL: 'Sealer',
-    HAS_NO_RECOIL: true,
     GUNS: [...function(out = []) {
         for (let i = 0; i < 5; i++) out.push({
             POSITION: [23 - i * 2, 8, 1, 0, 0, 0, i / 5],
@@ -105998,6 +106361,7 @@ defExports.nk5 = {
         DENSITY: base.DENSITY * 2
     },
     FACING_TYPE: ['autospin', { SPEED: .004 }],
+    HAS_NO_RECOIL: true,
     UPGRADE_TOOLTIP: 'Press Q to switch tiers.',
     TURRETS: function(out = []) {
         for (let i = 0; i < 4; i++) out.push({
@@ -106040,7 +106404,6 @@ defExports.nkIncognito = createTurret({
 defExports.nkUltraWarden = {
     PARENT: [defExports.turretParent],
     LABEL: 'Ultra Warden',
-    HAS_NO_RECOIL: true,
     GUNS: [{
         POSITION: [40.5, 8, 1, 0, 0, 0, 0],
         PROPERTIES: {
@@ -106068,6 +106431,8 @@ defExports.nk6 = {
     },
     ALPHA: .499,
     FACING_TYPE: ['autospin', { SPEED: .004 }],
+    STAT_NAMES: statNames.generic,
+    HAS_NO_RECOIL: true,
     UPGRADE_TOOLTIP: 'Press Q to switch tiers.',
     TURRETS: function(out = []) {
         for (let i = 0; i < 4; i++) out.push({
@@ -106100,6 +106465,312 @@ defExports.nk6 = {
         });
         return out;
     }(),
+    ON_Q: me => me.upgradeTank(Class.nk1)
+};
+defExports.nkStationAssassin = {
+    PARENT: [defExports.turretParent],
+    LABEL: 'Heavy Assassin',
+    BODY: { FOV: 3 },
+    GUNS: [{
+        POSITION: [35, 13, 1, 0, 0, 0, 0],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.sniper, g.assassin, g.auto, g.snipe3, g.pound]),
+            TYPE: defExports.bullet
+        }
+    }, {
+        POSITION: [9, 13, -1.5, 4, 0, 0, 0]
+    }]
+};
+defExports.nkStation = {
+	PARENT: [defExports.minion],
+	LABEL: 'Station',
+	SHAPE: 7,
+	BODY: {
+		FOV: base.FOV * 1.25,
+		HEALTH: base.HEALTH * 3,
+		SHIELD: base.SHIELD * 2,
+		SPEED: 0,
+		ACCELERATION: 0,
+		DENSITY: base.DENSITY * 3
+	},
+	AI: {
+		SKYNET: true,
+		NO_LEAD: true
+	},
+	HAS_NO_RECOIL: true,
+	GUNS: [{
+		POSITION: [5, 5.25, 1.3, 10.5, 0, 360/7 * .5, 0],
+		PROPERTIES: {
+			SHOOT_SETTINGS: combineStats([g.drone, g.over, g.bigger]),
+			TYPE: defExports.drone,
+			AUTOFIRE: true,
+			SYNCS_SKILLS: true,
+			STAT_CALCULATOR: gunCalcNames.drone,
+			WAIT_TO_CYCLE: true,
+			MAX_CHILDREN: 4
+		}
+	}, {
+		POSITION: [5, 5.25, 1.3, 9.5, 0, 360/7 * 3.5, 0],
+		PROPERTIES: {
+			SHOOT_SETTINGS: combineStats([g.drone, g.over, g.bigger]),
+			TYPE: defExports.drone,
+			AUTOFIRE: true,
+			SYNCS_SKILLS: true,
+			STAT_CALCULATOR: gunCalcNames.drone,
+			WAIT_TO_CYCLE: true,
+			MAX_CHILDREN: 4
+		}
+	}, {
+		POSITION: [5, 5.25, 1.3, 10.5, 0,  360/7 * 6.5, 0],
+		PROPERTIES: {
+			SHOOT_SETTINGS: combineStats([g.drone, g.over, g.bigger]),
+			TYPE: defExports.drone,
+			AUTOFIRE: true,
+			SYNCS_SKILLS: true,
+			STAT_CALCULATOR: gunCalcNames.drone,
+			WAIT_TO_CYCLE: true,
+			MAX_CHILDREN: 4
+		}
+	}, ...((out = []) => {
+		for (let i = .5; i < 7.5; i++) out.push({
+			POSITION: [11.75 + (i === .5 || i === 6.5), 8, 1, 0, 0, 360/7 * i, 0]
+		});
+		return out;
+	})()],
+	TURRETS: [{
+		POSITION: [6, 11.5, 0, 360/7 * 1.5, 170, 0],
+		TYPE: defExports.nkStationAssassin
+	}, {
+		POSITION: [6, 11.5, 0, 360/7 * 2.5, 170, 0],
+		TYPE: defExports.nkStationAssassin
+	}, {
+		POSITION: [6, 11.5, 0, 360/7 * 4.5, 170, 0],
+		TYPE: defExports.nkStationAssassin
+	}, {
+		POSITION: [6, 11.5, 0, 360/7 * 5.5, 170, 0],
+		TYPE: defExports.nkStationAssassin
+	}],
+	PROPS: [{
+		POSITION: [.55, 0, 0, 180, 1],
+		SHAPE: 7,
+		COLOR: '#F32698'
+	}]
+};
+defExports.nkTwinSealer = {
+    PARENT: [defExports.turretParent],
+    LABEL: 'Twin Sealer',
+    GUNS: [...((out = []) => {
+        for (let i = 0; i < 5; i++) out.push({
+            POSITION: [23 - i * 2, 6, 1, 0, 4.4, 0, i/5],
+            PROPERTIES: {
+                SHOOT_SETTINGS: combineStats([g.basic, g.sniper, g.assassin, g.mini, g.stream, g.twin, g.single]),
+                TYPE: defExports.bullet
+            }
+        }, {
+            POSITION: [23 - i * 2, 6, 1, 0, -4.4, 0, (i + .5)/5],
+            PROPERTIES: {
+                SHOOT_SETTINGS: combineStats([g.basic, g.sniper, g.assassin, g.mini, g.stream, g.twin, g.single]),
+                TYPE: defExports.bullet
+            }
+        });
+        return out;
+    })(), {
+        POSITION: [8.5, 15, -1.2, 3.5, 0, 0, 0]
+    }]
+};
+defExports.nkDualAssassin = {
+	PARENT: [defExports.turretParent],
+    LABEL: 'Dual Assassin',
+    BODY: { FOV: 3 },
+    GUNS: [{
+        POSITION: [29, 7.5, 1, 0, 0, 0, 0],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.sniper, g.assassin, g.auto, g.snipe3]),
+            TYPE: defExports.bullet
+        }
+    }, {
+        POSITION: [26, 7.5, 1, 0, 0, 0, .5],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.sniper, g.assassin, g.auto, g.snipe3]),
+            TYPE: defExports.bullet
+        }
+    }, {
+        POSITION: [5, 7.5, -1.5, 8, 0, 0, 0]
+    }]
+};
+defExports.nkColossus = {
+	PARENT: [defExports.turretParent],
+	LABEL: 'Heavy Colossus',
+	AI: { FULL_VIEW: true },
+	GUNS: [{
+		POSITION: [35.5, 2.75, 1, 0, 8, 0, 0]
+	}, {
+		POSITION: [35.5, 2.75, 1, 0, -8, 0, 0]
+	}, {
+		POSITION: [37.5, 2.75, 1, 0, 6.75, 0, 0]
+	}, {
+		POSITION: [37.5, 2.75, 1, 0, -6.75, 0, 0]
+	}, {
+        POSITION: [9, 16.5, -1.2, 2, 0, 0, 0]
+    }, {
+		POSITION: [1.5, 14.5, 1, 9.5, 0, 0, 0],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.sniper, g.assassin, g.railgun, g.pound, g.destroy, g.auto_turret, g.mach_smaller, g.bit_slower]),
+            WAIT_TO_CYCLE: true,
+            TYPE: defExports.bullet,
+			SKIN: 15
+        }
+    }, {
+		POSITION: [1.5, 14.5, 1, 13.5, 0, 0, .0046875],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.sniper, g.assassin, g.railgun, g.pound, g.destroy, g.auto_turret, g.fake]),
+            WAIT_TO_CYCLE: true,
+            TYPE: defExports.bullet
+        }
+    }, {
+		POSITION: [1.5, 14.5, 1, 17.5, 0, 0, .009375],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.sniper, g.assassin, g.railgun, g.pound, g.destroy, g.auto_turret, g.fake]),
+            WAIT_TO_CYCLE: true,
+            TYPE: defExports.bullet
+        }
+    }, {
+		POSITION: [1.5, 14.5, 1, 21.5, 0, 0, .0140625],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.sniper, g.assassin, g.railgun, g.pound, g.destroy, g.auto_turret, g.fake]),
+            WAIT_TO_CYCLE: true,
+            TYPE: defExports.bullet
+        }
+    }, {
+		POSITION: [1.5, 14.5, 1, 25.5, 0, 0, .01875],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.sniper, g.assassin, g.railgun, g.pound, g.destroy, g.auto_turret, g.fake]),
+            WAIT_TO_CYCLE: true,
+            TYPE: defExports.bullet
+        }
+    }, {
+		POSITION: [1.5, 14.5, 1, 29.5, 0, 0, .0234375],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.sniper, g.assassin, g.railgun, g.pound, g.destroy, g.auto_turret, g.fake]),
+            WAIT_TO_CYCLE: true,
+            TYPE: defExports.bullet
+        }
+    }, {
+		POSITION: [1.5, 14.5, 1, 33.5, 0, 0, .028125],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.sniper, g.assassin, g.railgun, g.pound, g.destroy, g.auto_turret, g.fake]),
+            WAIT_TO_CYCLE: true,
+            TYPE: defExports.bullet
+        }
+    }, {
+		POSITION: [40, 2.75, 1, 0, 0, 0, 0]
+	}],
+	PROPS: [{
+		POSITION: [.65, 0, 0, 0, 1],
+		SHAPE: 0,
+		COLOR: 18
+	}]
+};
+defExports.nk6Alt = {
+    PARENT: [defExports.genericTank],
+    LABEL: 'NK-Ⅵ',
+    DANGER: 14,
+    SHAPE: 14,
+    COLOR: 221,
+    SIZE: 108,
+    BODY: {
+        FOV: base.FOV * .8,
+        SPEED: 1.1,
+        ACCELERATION: .2,
+        HEALTH: 5000,
+		SHIELD: 875,
+		REGEN: base.REGEN * .2
+    },
+    FACING_TYPE: ['autospin', { SPEED: .004 }],
+    STAT_NAMES: statNames.generic,
+    HAS_NO_RECOIL: true,
+    UPGRADE_TOOLTIP: 'Press Q to switch tiers.',
+	GUNS: [...((
+		out = [],
+		a1 = [360/14, 360/14 * 6, 360/14 * 8, 360/14 * 13],
+		a2 = [360/14 * 3, 360/14 * 4, 360/14 * 10, 360/14 * 11]
+	) => {
+		for (let i = 0; i < 4; i++) out.push({
+			POSITION: [2.4, .9, 1.6, 9, .85, a1[i], 0],
+			PROPERTIES: {
+				SHOOT_SETTINGS: combineStats([g.drone, g.over, g.much_bigger, g.stronger, g.stronger]),
+				TYPE: defExports.drone,
+				AUTOFIRE: true,
+				SYNCS_SKILLS: true,
+				STAT_CALCULATOR: gunCalcNames.drone,
+				WAIT_TO_CYCLE: true,
+				MAX_CHILDREN: 1
+			}
+		}, {
+			POSITION: [2.4, .9, 1.6, 9, -.85, a1[i], .5],
+			PROPERTIES: {
+				SHOOT_SETTINGS: combineStats([g.drone, g.over, g.much_bigger, g.stronger, g.stronger]),
+				TYPE: defExports.drone,
+				AUTOFIRE: true,
+				SYNCS_SKILLS: true,
+				STAT_CALCULATOR: gunCalcNames.drone,
+				WAIT_TO_CYCLE: true,
+				MAX_CHILDREN: 1
+			}
+		});
+		for (let i = 0; i < 4; i++) out.push({
+			POSITION: [11.85, 2.25, 1, 0, 0, a2[i], 0]
+		}, {
+			POSITION: [.5, 2.75, 1, 11.85, 0, a2[i], (i % 2) ? .5 : 0],
+			PROPERTIES: {
+				SHOOT_SETTINGS: combineStats([g.factory, g.half_reload, g.near_double_size, convert({ health: 5, speed: 3, maxSpeed: 0, resist: 2 })]),
+				TYPE: defExports.nkStation,
+				STAT_CALCULATOR: gunCalcNames.drone,
+				AUTOFIRE: true,
+				SYNCS_SKILLS: true,
+				WAIT_TO_CYCLE: true,
+				MAX_CHILDREN: 2
+			}
+		}, {
+			POSITION: [11.25, 2.75, 1, 0, 0, a2[i], 0]
+		});
+		for (let i = 0; i < 14; i++) out.push({
+        	POSITION: [3, 3.25, -1.5, 7.5, 0, 360/14 * i, 0]
+		});
+		return out;
+	})()],
+	TURRETS: [...((out = []) => {
+		for (let i = 0; i < 3; i++) out.push({
+			POSITION: [2.85, 10.3, 0, 360/7 * i + 360/14 * 12, 140, 0],
+			TYPE: defExports.nkTwinSealer
+		}, {
+			POSITION: [2.85, 10.3, 0, 360/7 * i + 360/14 * 5, 140, 0],
+			TYPE: defExports.nkTwinSealer
+		});
+		for (let i = 0; i < 7; i++) out.push({
+			POSITION: [1, 8.6, 0, 360/7 * i, 120, 1],
+			TYPE: defExports.auto7gun
+		});
+		for (let i = 0; i < 7; i++) out.push({
+			POSITION: [1, 8.95, 1.35, 360/7 * i + 360/14, 120, 1],
+			TYPE: defExports.auto7gun
+		}, {
+			POSITION: [1, 8.95, -1.35, 360/7 * i + 360/14, 120, 1],
+			TYPE: defExports.auto7gun
+		});
+		for (let i = 0; i < 7; i++) out.push({
+			POSITION: [1.5, 4.7, 0, 360/7 * i, 150, 1],
+			TYPE: defExports.twinAutoGun4
+		});
+		for (let i = 0; i < 7; i++) out.push({
+			POSITION: [2.4, 6.75, 0, 360/7 * i + 360/14, 120, 1],
+			TYPE: defExports.nkDualAssassin
+		});
+		return out;
+	})(), {
+		POSITION: [4.8, 0, 0, 0, 360, 1],
+		TYPE: defExports.nkColossus
+	}],
     ON_Q: me => me.upgradeTank(Class.nk1)
 };
 defExports.superbird = {
@@ -107292,7 +107963,7 @@ defExports.inoculist = {
     }, {
         POSITION: [0, 5, 1, 0, 0, 0, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.destroy, g.inoculist]),
+            SHOOT_SETTINGS: combineStats([g.explosion, g.inoculist]),
             TYPE: defExports.inoculistExplosion,
             STAT_CALCULATOR: gunCalcNames.sustained
         }
@@ -108642,40 +109313,49 @@ defExports.arenaCPredatorMachine = makeAuto(makeAutoN(defExports.xPredator, 3), 
 defExports.eggBossTier1AI = makeBossAI(defExports.eggBossTier1, {
     value: 4e5,
     controllers: ['nearestDifferentMaster', 'mapTargetToGoal', 'fleeAtLowHealth'],
-    evolutions: [['eggBossTier1To2', 100]]
+    evolutions: [['eggBossTier1To2', 100]],
+    broadcastMessage: 'The Egg King has been defeated!'
 });
 defExports.eggBossTier2AI = makeBossAI(defExports.eggBossTier2, {
     value: 6e5,
-    controllers: ['nearestDifferentMaster', 'mapTargetToGoal', 'fleeAtLowHealth']
+    controllers: ['nearestDifferentMaster', 'mapTargetToGoal', 'fleeAtLowHealth'],
+    broadcastMessage: 'The Egg King has been defeated!'
 });
 defExports.eggBossTier3AI = makeBossAI(defExports.eggBossTier3, {
     value: 8e5,
-    controllers: ['nearestDifferentMaster', 'mapTargetToGoal']
+    controllers: ['nearestDifferentMaster', 'mapTargetToGoal'],
+    broadcastMessage: 'The Egg King has been defeated!'
 });
 defExports.eggBossTier4AI = makeBossAI(defExports.eggBossTier4, {
     value: 1e6,
-    controllers: ['nearestDifferentMaster', 'mapTargetToGoal']
+    controllers: ['nearestDifferentMaster', 'mapTargetToGoal'],
+    broadcastMessage: 'The Egg King has been defeated!'
 });
 defExports.eggBossTier5AI = makeBossAI(defExports.eggBossTier5, {
     value: 5e6,
-    controllers: ['nearestDifferentMaster', 'mapTargetToGoal']
+    controllers: ['nearestDifferentMaster', 'mapTargetToGoal'],
+    broadcastMessage: 'The Egg King has been defeated!'
 });
 defExports.eggQueenTier1AI = makeBossAI(defExports.eggQueenTier1, {
     value: 4e5,
     controllers: ['nearestDifferentMaster', 'mapTargetToGoal', 'fleeAtLowHealth'],
-    evolutions: [['eggQueenTier1To2', 100]]
+    evolutions: [['eggQueenTier1To2', 100]],
+    broadcastMessage: 'The Egg Queen has been defeated!'
 });
 defExports.eggQueenTier2AI = makeBossAI(defExports.eggQueenTier2, {
     value: 6e5,
-    controllers: ['nearestDifferentMaster', 'mapTargetToGoal', 'fleeAtLowHealth']
+    controllers: ['nearestDifferentMaster', 'mapTargetToGoal', 'fleeAtLowHealth'],
+    broadcastMessage: 'The Egg Queen has been defeated!'
 });
 defExports.eggQueenTier3AI = makeBossAI(defExports.eggQueenTier3, {
     value: 8e5,
-    controllers: ['nearestDifferentMaster', 'mapTargetToGoal']
+    controllers: ['nearestDifferentMaster', 'mapTargetToGoal'],
+    broadcastMessage: 'The Egg Queen has been defeated!'
 });
 defExports.eggQueenTier4AI = makeBossAI(defExports.eggQueenTier4, {
     value: 1e6,
-    controllers: ['nearestDifferentMaster', 'mapTargetToGoal']
+    controllers: ['nearestDifferentMaster', 'mapTargetToGoal'],
+    broadcastMessage: 'The Egg Queen has been defeated!'
 });
 defExports.streamMiniSwarmer = {
     PARENT: [defExports.genericTank],
@@ -110218,7 +110898,7 @@ defExports.soulless2Auto5 = createTurret(defExports.auto5, {
 defExports.soulless2 = {
     PARENT: [defExports.genericTank],
     LABEL: 'SOULLESS-Ⅱ',
-    DANGER: 9,
+    DANGER: 10,
     SHAPE: 6,
     COLOR: 34,
     SIZE: 36,
@@ -110364,6 +111044,7 @@ defExports.soulless3Skimmer = createTurret(defExports.skimmer, {
 defExports.soulless3 = {
 	PARENT: [defExports.genericTank],
 	LABEL: 'SOULLESS-Ⅲ',
+    DANGER: 11,
 	SHAPE: 6,
 	COLOR: 34,
 	SIZE: 48,
@@ -110600,6 +111281,7 @@ defExports.soulless4Middle = {
 defExports.soulless4 = {
 	PARENT: [defExports.genericTank],
 	LABEL: 'SOULLESS-Ⅳ',
+    DANGER: 12,
 	SHAPE: 12,
 	COLOR: 34,
 	SIZE: 82,
@@ -110821,11 +111503,12 @@ defExports.soulless5Industrialist = createTurret({
 defExports.soulless5 = {
 	PARENT: [defExports.genericTank],
 	LABEL: 'SOULLESS-Ⅴ',
+    DANGER: 13,
 	SHAPE: 12,
 	COLOR: 34,
 	SIZE: 115,
     BODY: {
-        FOV: base.FOV * .55,
+        FOV: base.FOV * .6,
         SPEED: .4,
         ACCELERATION: .05,
         HEALTH: 6000
@@ -110848,6 +111531,182 @@ defExports.soulless5 = {
 	}, {
 		POSITION: [5.5, 0, 0, 0, 360, 1],
 		TYPE: defExports.soulless5Industrialist
+	}],
+    ON_Q: me => me.upgradeTank(defExports.soulless6)
+};
+defExports.soulless6MinionA = {
+	PARENT: [defExports.soulless1],
+    LABEL: 'SOULLESS-Ⅰ Minion',
+    TYPE: 'minion',
+    DAMAGE_CLASS: 0,
+    HITS_OWN_TYPE: 'hardWithBuffer',
+    CLEAR_ON_MASTER_UPGRADE: true,
+    CONTROLLERS: ['nearestDifferentMaster', 'mapAltToFire', 'minion', 'canRepel', 'hangOutNearMaster']
+};
+defExports.soulless6Industrialist = {
+	PARENT: [defExports.turretParent],
+	LABEL: '',
+    MAX_CHILDREN: 1,
+    GUNS: [{
+        POSITION: [17.5, 12.5, 1, 0, 0, 0, 0]
+    }, {
+        POSITION: [14.5, 17, 1, 0, 0, 0, 0]
+    }, {
+        POSITION: [3, 17, 1, 17.5, 0, 0, 0],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.blank, convert({ reload: 288, recoil: 0, shudder: 0, size: 1.275, health: .25, speed: 10, maxSpeed: 1.5, spray: 0, resist: .5 })]),
+            TYPE: defExports.soulless6MinionA,
+            STAT_CALCULATOR: gunCalcNames.drone,
+            AUTOFIRE: true,
+            SYNCS_SKILLS: true,
+			WAIT_TO_CYCLE: true
+        }
+    }]
+};
+defExports.soulless6TwinSprayception = createTurret(makeCeption(defExports.twinSpray, {
+	label: 'Twin Sprayception'
+}), {
+	label: 'Twin Sprayception',
+	color: 7,
+	stats: [g.auto, g.bigger]
+});
+defExports.soulless6XSmotherer = {
+	PARENT: [defExports.turretParent],
+	LABEL: 'X-Smotherer',
+	COLOR: 7,
+	GUNS: ((out = []) => {
+		for (let i = 0; i < 9; i++) out.push({
+			POSITION: [lerp(27, 15, i/8), 8, 1, 0, 0, 0, i/9],
+			PROPERTIES: {
+				SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.stream, g.smother, g.auto, g.bigger]),
+				TYPE: defExports.bullet
+			}
+		});
+		return out;
+	})()
+};
+defExports.soulless6Andromeda = createTurret(defExports.streamMiniSwarmer, {
+	label: 'Andromeda',
+	color: 7
+});
+defExports.soulless6HeavyPlaner = {
+    PARENT: [defExports.turretParent],
+    LABEL: 'Heavy Planer',
+	COLOR: 7,
+    GUNS: [{
+        POSITION: [24, 11, 1, 0, 0, 0, 0]
+    }, {
+        POSITION: [10, 18, 1, 21, 0, 0, 0],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.destroy, g.anni, g.steam, g.sniper, g.turret]),
+            TYPE: defExports.bullet
+        }
+    }, {
+        POSITION: [9, 11, -1.6, 6, 0, 0, 0]
+    }]
+};
+defExports.soulless6Top = {
+	SHAPE: 12,
+	COLOR: 34,
+	FACING_TYPE: ['autospin', { SPEED: -.005 }],
+	TURRETS: ((out = []) => {
+		for (let i = 0; i < 6; i++) out.push({
+			POSITION: [2.4, 9.9, 1.3, 60 * i + 30, 110, 0],
+			TYPE: defExports.soulless6Andromeda
+		}, {
+			POSITION: [2.4, 9.9, -1.3, 60 * i + 30, 110, 0],
+			TYPE: defExports.soulless6Andromeda
+		});
+		for (let i = 0; i < 6; i++) out.push({
+			POSITION: [2.4, 9.9, 1.3, 60 * i, 110, 0],
+			TYPE: defExports.soulless6HeavyPlaner
+		}, {
+			POSITION: [2.4, 9.9, -1.3, 60 * i, 110, 0],
+			TYPE: defExports.soulless6HeavyPlaner
+		});
+		return out;
+	})()
+};
+defExports.soulless6MinionB = {
+	PARENT: [defExports.soulless4],
+    LABEL: 'SOULLESS-Ⅳ Minion',
+    TYPE: 'minion',
+    DAMAGE_CLASS: 0,
+    HITS_OWN_TYPE: 'hardWithBuffer',
+    CLEAR_ON_MASTER_UPGRADE: true,
+    CONTROLLERS: ['nearestDifferentMaster', 'mapAltToFire', 'minion', 'canRepel', 'hangOutNearMaster']
+};
+defExports.soulless6DualIndustrialist = {
+	PARENT: [defExports.turretParent],
+	LABEL: '',
+	COLOR: 34,
+	AI: { FULL_VIEW: true },
+    MAX_CHILDREN: 2,
+    GUNS: [{
+        POSITION: [22, 12, 1, 0, 0, 0, 0]
+    }, {
+        POSITION: [14, 17, 1, 0, 0, 0, 0]
+    }, {
+        POSITION: [4, 18.5, 1, 16, 0, 0, 0],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.blank, convert({ reload: 432, recoil: 0, shudder: 0, size: 1.6, health: .25, speed: 10, maxSpeed: 2.5, spray: 0, resist: .5 })]),
+            TYPE: defExports.soulless6MinionB,
+            STAT_CALCULATOR: gunCalcNames.drone,
+            AUTOFIRE: true,
+            SYNCS_SKILLS: true,
+			WAIT_TO_CYCLE: true
+        }
+    }, {
+        POSITION: [4, 20, 1, 22, 0, 0, .5],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.blank, convert({ reload: 432, recoil: 0, shudder: 0, size: 1.6, health: .25, speed: 10, maxSpeed: 1.25, spray: 0, resist: .5 })]),
+            TYPE: defExports.soulless6MinionB,
+            STAT_CALCULATOR: gunCalcNames.drone,
+            AUTOFIRE: true,
+            SYNCS_SKILLS: true,
+			WAIT_TO_CYCLE: true
+        }
+    }]
+};
+defExports.soulless6 = {
+	PARENT: [defExports.genericTank],
+	LABEL: 'SOULLESS-Ⅵ',
+	DANGER: 14,
+	SHAPE: 24,
+	COLOR: 34,
+	SIZE: 175,
+    BODY: {
+        FOV: base.FOV * .55,
+        SPEED: .3,
+        ACCELERATION: .02,
+        HEALTH: 8000
+    },
+	FACING_TYPE: ['autospin', { SPEED: .005 }],
+    STAT_NAMES: statNames.generic,
+	HAS_NO_RECOIL: true,
+    UPGRADE_TOOLTIP: 'Press Q to switch tiers.',
+	TURRETS: [...((out = []) => {
+		for (let i = 0; i < 12; i++) out.push({
+			POSITION: [1.1, 8.5, .65, 30 * i, 100, 1],
+			TYPE: defExports.soulless6TwinSprayception
+		}, {
+			POSITION: [1.1, 8.5, -.65, 30 * i, 100, 1],
+			TYPE: defExports.soulless6TwinSprayception
+		}, {
+			POSITION: [1.7, 7.9, 0, 30 * i + 15, 100, 1],
+			TYPE: defExports.soulless6XSmotherer
+		});
+		for (let i = 0; i < 24; i++) out.push({
+			POSITION: [2.4, 9.9, 0, 15 * i, 110, 0],
+			TYPE: defExports.soulless6Industrialist
+		});
+		return out;
+	})(), {
+		POSITION: [10.5, 0, 0, 0, 360, 1],
+		TYPE: defExports.soulless6Top
+	}, {
+		POSITION: [4.5, 0, 0, 0, 360, 1],
+		TYPE: defExports.soulless6DualIndustrialist
 	}],
     ON_Q: me => me.upgradeTank(defExports.soulless1)
 };
@@ -110900,6 +111759,7 @@ defExports.orthoTri1 = {
     LABEL: '',
     SHAPE: 3,
     COLOR: 2,
+    FACING_TYPE: 'toBond',
     SYNC_TURRET_SKILLS: true,
     TURRETS: [{
         POSITION: [11, 0, 0, 0, 361, 1],
@@ -110913,6 +111773,7 @@ defExports.orthoTri2 = {
     LABEL: '',
     SHAPE: 3,
     COLOR: 2,
+    FACING_TYPE: 'toBond',
     SYNC_TURRET_SKILLS: true,
     TURRETS: [{
         POSITION: [11, 0, 9, 0, 190, 0],
@@ -110932,6 +111793,7 @@ defExports.orthoTri3 = {
     LABEL: '',
     SHAPE: 3,
     COLOR: 2,
+    FACING_TYPE: 'toBond',
     SYNC_TURRET_SKILLS: true,
     TURRETS: [{
         POSITION: [4.85, 6.7, 0, 0, 360, 1],
@@ -110948,6 +111810,7 @@ defExports.orthoQuad1 = {
     LABEL: '',
     SHAPE: 4,
     COLOR: 2,
+    FACING_TYPE: 'toBond',
     SYNC_TURRET_SKILLS: true,
     MAX_CHILDREN: 6,
     GUNS: [{
@@ -110970,6 +111833,7 @@ defExports.orthoQuad3 = {
     LABEL: '',
     SHAPE: 4,
     COLOR: 2,
+    FACING_TYPE: 'toBond',
     SYNC_TURRET_SKILLS: true,
     TURRETS: [{
         POSITION: [4.85, 6.7, -5, 90, 160, 1],
@@ -110990,34 +111854,58 @@ defExports.ortho = {
     LABEL: '3-Ortho',
     COLOR: 2,
     SIZE: 13,
+    BODY: {
+        FOV: base.FOV * 1.15,
+        SPEED: base.SPEED * .5,
+        HEALTH: 200,
+        SHIELD: base.SHIELD * 1.25,
+        DAMAGE: base.DAMAGE * 2
+    },
     FACING_TYPE: 'smoothWithMotion',
-    TURRETS: []
-};
-for (let i = 0; i < 2; i++) {
-    let angle = i * 180;
-    defExports.ortho.TURRETS = defExports.ortho.TURRETS.concat({
-        POSITION: [16, 18.45, -11.5, angle + 90, 0, 1],
+    TURRETS: [{
+        POSITION: [16, 18.45, -11.5, 90, 0, 1],
         TYPE: defExports.orthoTri2
     }, {
-        POSITION: [16, 29.75, 0, angle, 0, 1],
+        POSITION: [16, 29.75, 0, 0, 0, 1],
         TYPE: defExports.orthoTri3
     }, {
-        POSITION: [25, 11.5, 0, angle, 0, 1],
+        POSITION: [25, 11.5, 0, 0, 0, 1],
         TYPE: defExports.orthoQuad3
     }, {
-        POSITION: [25, 33.5, -26, angle + 60, 0, 1],
+        POSITION: [25, 33.5, -26, 60, 0, 1],
         TYPE: defExports.orthoQuad2
     }, {
-        POSITION: [25, 33.5, 26, angle - 60, 0, 1],
+        POSITION: [25, 33.5, 26, 60, 0, 1],
         TYPE: defExports.orthoQuad1
     }, {
-        POSITION: [16, 45, 33, angle - 30, 0, 1],
+        POSITION: [16, 45, 33, 30, 0, 1],
         TYPE: defExports.orthoTri1
     }, {
-        POSITION: [16, -7.25, 33, angle + 30, 0, 1],
+        POSITION: [16, -7.25, 33, 30, 0, 1],
         TYPE: defExports.orthoTri1
-    });
-}
+    }, {
+        POSITION: [16, 18.45, -11.5, 270, 0, 1],
+        TYPE: defExports.orthoTri2
+    }, {
+        POSITION: [16, 29.75, 0, 180, 0, 1],
+        TYPE: defExports.orthoTri3
+    }, {
+        POSITION: [25, 11.5, 0, 180, 0, 1],
+        TYPE: defExports.orthoQuad3
+    }, {
+        POSITION: [25, 33.5, -26, 240, 0, 1],
+        TYPE: defExports.orthoQuad2
+    }, {
+        POSITION: [25, 33.5, 26, 120, 0, 1],
+        TYPE: defExports.orthoQuad1
+    }, {
+        POSITION: [16, 45, 33, 150, 0, 1],
+        TYPE: defExports.orthoTri1
+    }, {
+        POSITION: [16, -7.25, 33, 210, 0, 1],
+        TYPE: defExports.orthoTri1
+    }]
+};
 defExports.autoOverSHunterGuard = makeAuto({
     PARENT: [defExports.genericTank],
     LABEL: 'Over-S-Hunt-Guard',
@@ -111125,6 +112013,7 @@ defExports.jetPellet = {
     LABEL: 'Pelleter',
     SHAPE: 4,
     COLOR: 31,
+    FACING_TYPE: 'toBond',
     GUNS: [{
         POSITION: [17, 2, 1, 0, 3, 0, 0],
         PROPERTIES: {
@@ -111143,55 +112032,56 @@ defExports.jetPellet = {
 };
 defExports.jetProp = {
     SHAPE: 4,
-    COLOR: 31
+    COLOR: 31,
+    FACING_TYPE: 'toBond'
 };
 defExports.jetBoss = {
     PARENT: [defExports.genericTank],
     LABEL: 'The Jet',
-    DANGER: 8,
+    DANGER: 9,
+    COLOR: 31,
+    SIZE: 22,
     BODY: {
         HEALTH: 1000,
         REGEN: base.REGEN * .5,
         ACCELERATION: base.ACCEL * .5,
         PUSHABILITY: .4
     },
-    COLOR: 31,
-    SIZE: 22,
     GUNS: [{
-        POSITION: [20, 7, 1.3, 0, 0, 0, 0],
-        PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.mach, g.spray, g.gunner, g.no_recoil]),
-            TYPE: defExports.bullet
-        }
-    }, {
         POSITION: [9, 10, 1.6, 8, 2, 16, .5],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.mach, g.blast, g.twin, g.bent, g.no_recoil]),
+            SHOOT_SETTINGS: combineStats([g.basic, g.mach, g.blast, g.twin, g.bent, g.flank, g.tri, g.tri_front, g.no_recoil]),
             TYPE: defExports.bullet
         }
     }, {
         POSITION: [9, 10, 1.6, 8, -2, -16, .5],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.mach, g.blast, g.twin, g.bent, g.no_recoil]),
+            SHOOT_SETTINGS: combineStats([g.basic, g.mach, g.blast, g.twin, g.bent, g.flank, g.tri, g.tri_front, g.no_recoil]),
+            TYPE: defExports.bullet
+        }
+    }, {
+        POSITION: [20, 7, 1.3, 0, 0, 0, 0],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.mach, g.spray, g.gunner, g.flank, g.tri, g.tri_front, g.no_recoil]),
             TYPE: defExports.bullet
         }
     }, {
         POSITION: [11, 10, 1.6, 8, 0, 0, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.mach, g.blast, g.twin, g.bent, g.no_recoil]),
+            SHOOT_SETTINGS: combineStats([g.basic, g.mach, g.blast, g.twin, g.bent, g.flank, g.tri, g.tri_front, g.no_recoil]),
             TYPE: defExports.bullet
         }
     }, {
         POSITION: [16, 8, 1.3, 0, 0, 150, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.flank, g.tri, g.thruster, g.double_reload]),
+            SHOOT_SETTINGS: combineStats([g.basic, g.flank, g.tri, g.thruster, g.rocket_thrust]),
             TYPE: defExports.bullet,
             STAT_CALCULATOR: gunCalcNames.thruster
         }
     }, {
         POSITION: [16, 8, 1.3, 0, 0, 210, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.flank, g.tri, g.thruster, g.double_reload]),
+            SHOOT_SETTINGS: combineStats([g.basic, g.flank, g.tri, g.thruster, g.rocket_thrust]),
             TYPE: defExports.bullet,
             STAT_CALCULATOR: gunCalcNames.thruster
         }
@@ -111421,17 +112311,12 @@ defExports.mini2 = {
 defExports.attackMissilerMissile = {
     PARENT: [defExports.bullet],
     LABEL: 'Anaconda',
-    INDEPENDENT: true,
-    BODY: {
-        RANGE: 120
-    },
+    BODY: { RANGE: 120 },
     GUNS: [{
         POSITION: [7, 10, 1.6, 8, 3, 212, 2 / 3],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.mach, g.blast, g.twin, g.bent, g.less_damage, g.one_third_reload, g.more_recoil]),
-            TYPE: [defExports.bullet, {
-                PERSISTS_AFTER_DEATH: true
-            }],
+            TYPE: [defExports.bullet, { PERSISTS_AFTER_DEATH: true }],
             STAT_CALCULATOR: gunCalcNames.thruster,
             AUTOFIRE: true
         }
@@ -111439,9 +112324,7 @@ defExports.attackMissilerMissile = {
         POSITION: [7, 10, 1.6, 8, -3, 148, 2 / 3],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.mach, g.blast, g.twin, g.bent, g.less_damage, g.one_third_reload, g.more_recoil]),
-            TYPE: [defExports.bullet, {
-                PERSISTS_AFTER_DEATH: true
-            }],
+            TYPE: [defExports.bullet, { PERSISTS_AFTER_DEATH: true }],
             STAT_CALCULATOR: gunCalcNames.thruster,
             AUTOFIRE: true
         }
@@ -111449,9 +112332,7 @@ defExports.attackMissilerMissile = {
         POSITION: [9, 10, 1.6, 8, 2, 196, 1 / 3],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.mach, g.blast, g.twin, g.bent, g.less_damage, g.one_third_reload, g.more_recoil]),
-            TYPE: [defExports.bullet, {
-                PERSISTS_AFTER_DEATH: true
-            }],
+            TYPE: [defExports.bullet, { PERSISTS_AFTER_DEATH: true }],
             STAT_CALCULATOR: gunCalcNames.thruster,
             AUTOFIRE: true
         }
@@ -111459,9 +112340,7 @@ defExports.attackMissilerMissile = {
         POSITION: [9, 10, 1.6, 8, -2, 164, 1 / 3],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.mach, g.blast, g.twin, g.bent, g.less_damage, g.one_third_reload, g.more_recoil]),
-            TYPE: [defExports.bullet, {
-                PERSISTS_AFTER_DEATH: true
-            }],
+            TYPE: [defExports.bullet, { PERSISTS_AFTER_DEATH: true }],
             STAT_CALCULATOR: gunCalcNames.thruster,
             AUTOFIRE: true
         }
@@ -111469,9 +112348,7 @@ defExports.attackMissilerMissile = {
         POSITION: [11, 10, 1.6, 8, 0, 180, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.mach, g.blast, g.twin, g.bent, g.less_damage, g.one_third_reload, g.more_recoil]),
-            TYPE: [defExports.bullet, {
-                PERSISTS_AFTER_DEATH: true
-            }],
+            TYPE: [defExports.bullet, { PERSISTS_AFTER_DEATH: true }],
             STAT_CALCULATOR: gunCalcNames.thruster,
             AUTOFIRE: true
         }
@@ -111548,7 +112425,6 @@ defExports.awp24 = {
     SHAPE: 3,
     COLOR: 13,
     SIZE: 13,
-    FACING_TYPE: 'smoothWithMotion',
     BODY: {
         FOV: base.FOV * 1.25,
         SPEED: base.SPEED * .5,
@@ -111556,6 +112432,7 @@ defExports.awp24 = {
         SHIELD: base.SHIELD * 1.25,
         DAMAGE: base.DAMAGE * 2
     },
+    FACING_TYPE: 'smoothWithMotion',
     TURRETS: [{
         POSITION: [11, 0, -9, 0, 190, 0],
         TYPE: [defExports.basic, {
@@ -111628,9 +112505,7 @@ defExports.grudge = {
     }],
     GUNS: [{
         POSITION: [8, 8, 1, 13, 0, 0, 0],
-        PROPERTIES: {
-            SKIN: 3
-        }
+        PROPERTIES: { SKIN: 3 }
     }, {
         POSITION: [18, 14.5, 1, 0, 0, 0, 0],
         PROPERTIES: {
@@ -111643,9 +112518,7 @@ defExports.eonBlue = {
     PARENT: [defExports.genericTank],
     LABEL: 'Eon Blue',
     DANGER: 8,
-    BODY: {
-        SPEED: base.SPEED * .85
-    },
+    BODY: { SPEED: base.SPEED * .85 },
     GUNS: [{
         POSITION: [16, 4, 1, 0, -3, -20, .5],
         PROPERTIES: {
@@ -111885,17 +112758,13 @@ defExports.autoHybridHewnPellet = makeAuto(defExports.hybridHewnPellet, { label:
 defExports.kingAutoGun = {
     PARENT: [defExports.autoTurret],
     LABEL: 'Planer',
-    BODY: {
-        FOV: 1.3
-    },
+    BODY: { FOV: 1.3 },
     COLOR: 225,
     CONTROLLERS: ['nearestDifferentMaster'],
     HAS_NO_RECOIL: true,
     GUNS: [{
         POSITION: [24, 8, 1, 0, 0, 0, 0],
-        PROPERTIES: {
-            COLOR: 225
-        }
+        PROPERTIES: { COLOR: 225 }
     }, {
         POSITION: [10, 14, 1, 22, 0, 0, 0],
         PROPERTIES: {
@@ -111905,18 +112774,16 @@ defExports.kingAutoGun = {
         }
     }, {
         POSITION: [5, 8, -1.6, 8, 0, 0, 0],
-        PROPERTIES: {
-            COLOR: 225
-        }
+        PROPERTIES: { COLOR: 225 }
     }]
 };
 defExports.king = {
     PARENT: [defExports.genericTank],
     LABEL: 'The King',
-    SIZE: 54,
-    DANGER: 8,
+    DANGER: 9,
     SHAPE: 288,
     COLOR: 224,
+    SIZE: 54,
     BODY: {
         FOV: base.FOV * 1.15,
         HEALTH: 3500,
@@ -112069,26 +112936,53 @@ defExports.squireArrow = {
 };
 defExports.explosiveNokia = {
     PARENT: [defExports.bullet],
-    LABEL: 'IED',
-    CONTROLLERS: ['rlyfastspin2'],
+    LABEL: 'Nokia',
     SHAPE: 10004,
+    FACING_TYPE: ['autospin', { SPEED: .175 }],
     GUNS: [{
-        POSITION: [0, 0, 1, 0, 0, 0, 100],
+        POSITION: [0, 4.75, 1, 0, 0, 0, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.low_power, g.half_size, g.no_speed]),
-            TYPE: [defExports.bullet, {
-                PERSISTS_AFTER_DEATH: true,
-                CONTROLLERS: ['sizething']
+            SHOOT_SETTINGS: combineStats([g.explosion, g.ied_implosion]),
+            TYPE: [defExports.newExplosion, {
+                LABEL: 'Implosion',
+                MOTION_TYPE: ['grow', {
+                    RATE: -2,
+                    FOLLOW_SOURCE: true
+                }]
             }],
-            AUTOFIRE: true,
+            STAT_CALCULATOR: gunCalcNames.sustained,
+            CAN_SHOOT: false,
             SHOOT_ON_DEATH: true,
-            SKIN: 256
+            SKIN: 15
+        }
+    }, {
+        POSITION: [0, 4.75, 1, 0, 0, 0, 0],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.explosion, g.ied_implosion]),
+            TYPE: [defExports.kineticRing, {
+                MOTION_TYPE: ['grow', {
+                    RATE: -14,
+                    FOLLOW_SOURCE: true
+                }]
+            }],
+            STAT_CALCULATOR: gunCalcNames.sustained,
+            CAN_SHOOT: false,
+            SKIN: 15
         }
     }],
-    FACING_TYPE: 'toTarget',
-    CAN_GO_OUTSIDE_ROOM: true,
-    HITS_OWN_TYPE: 'never',
-    DIE_AT_RANGE: true
+    VARIABLES: { ringsToShoot: 2 },
+    ON_TICK: me => {
+        if (me.isAlive()) {
+            if (me.variables.ringsToShoot == 2 && me.range <= me.RANGE / 4 * 2) {
+                me.variables.ringsToShoot--;
+                fireGun(me.guns[1]);
+            }
+            if (me.variables.ringsToShoot == 1 && me.range <= me.RANGE / 4) {
+                me.variables.ringsToShoot--;
+                fireGun(me.guns[1]);
+            }
+        }
+    }
 };
 defExports.IED = {
     PARENT: [defExports.genericTank],
@@ -112096,13 +112990,13 @@ defExports.IED = {
     GUNS: [{
         POSITION: [15, 14, 1, 0, 0, 0, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.intercept]),
+            SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.intercept, g.less_reload]),
             TYPE: defExports.explosiveNokia
         }
     }, {
         POSITION: [18, 12, 1, 0, 0, 0, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.intercept, g.fake]),
+            SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.intercept, g.less_reload, g.fake]),
             TYPE: defExports.bullet,
             COLOR: 0
         }
@@ -112150,26 +113044,18 @@ defExports.snowball = {
             SHOOT_SETTINGS: combineStats([g.basic, g.sniper, g.assassin, g.more_health, g.less_pen]),
             TYPE: [defExports.freezerBullet, {
                 MOTION_TYPE: 'snowball',
-                ON_DEALT_DAMAGE: (me, them) => {
-                    ice(them, 1.5, 1);
-                }
+                ON_DEALT_DAMAGE: (me, them) => ice(them, 1.5, 1)
             }]
         }
     }, {
         POSITION: [20.667, 6.75, 1, 0, 0, 0, 0],
-        PROPERTIES: {
-            COLOR: 217
-        }
+        PROPERTIES: { COLOR: 217 }
     }, {
         POSITION: [17.667, 6.75, 1, 0, 0, 0, 0],
-        PROPERTIES: {
-            COLOR: 217
-        }
+        PROPERTIES: { COLOR: 217 }
     }, {
         POSITION: [14.667, 6.75, 1, 0, 0, 0, 0],
-        PROPERTIES: {
-            COLOR: 217
-        }
+        PROPERTIES: { COLOR: 217 }
     }, {
         POSITION: [5, 8.5, -1.6, 8, 0, 0, 0]
     }],
@@ -112182,15 +113068,13 @@ defExports.barSpinnerGun = {
         POSITION: [18, 8, 1, 0, 0, 90, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.double_reload, g.auto, g.more_power, g.more_power]),
-            TYPE: [defExports.bullet, { MOTION_TYPE: 'accelerate' }],
-            TYPE: defExports.bullet
+            TYPE: [defExports.bullet, { MOTION_TYPE: 'accelerate' }]
         }
     }, {
         POSITION: [18, 8, 1, 0, 0, 270, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.double_reload, g.auto, g.more_power, g.more_power]),
-            TYPE: [defExports.bullet, { MOTION_TYPE: 'accelerate' }],
-            TYPE: defExports.bullet
+            TYPE: [defExports.bullet, { MOTION_TYPE: 'accelerate' }]
         }
     }],
     PROPS: [{
@@ -112223,69 +113107,53 @@ defExports.velocipedeBullet2 = {
         RANGE: 90,
         SPEED: 0
     },
-    MOTION_TYPE: 'decelfast',
-    GUNS: []
+    MOTION_TYPE: ['glide', { DAMP: .02 }],
+    GUNS: ((out = []) => {
+        for (let i = -.5; i < 1.5; i++) out.push({
+            POSITION: [0, 10.5, 1.2, 7, 0, i * 45, 0],
+            PROPERTIES: {
+                SHOOT_SETTINGS: combineStats([[16, 0, .001, 3, 2, .75, .3, 8, 5, 1, 1, .00001, 1]]),
+                TYPE: [defExports.bullet, { PERSISTS_AFTER_DEATH: true }],
+                CAN_SHOOT: false,
+                SHOOT_ON_DEATH: true
+            }
+        });
+        return out;
+    })()
 };
-for (let i = -.5; i < 1.5; i++) defExports.velocipedeBullet2.GUNS = defExports.velocipedeBullet2.GUNS.concat({
-    POSITION: [0, 10.5, 1.2, 7, 0, i * 45, 1e99],
-    PROPERTIES: {
-        SHOOT_SETTINGS: combineStats([
-            [16, 0, .001, 3, 2, .75, .3, 8, 5, 1, 1, .00001, 1]
-        ]),
-        TYPE: [defExports.bullet, {
-            PERSISTS_AFTER_DEATH: true,
-            MOTION_TYPE: 'epicness',
-        }],
-        SHOOT_ON_DEATH: true,
-        STAT_CALCULATOR: gunCalcNames.swarm,
-        AUTOFIRE: true
-    }
-});
 defExports.terminusTurret = {
     PARENT: [defExports.genericTank],
-    CONTROLLERS: ['mRot'],
-    FACING_TYPE: 'toTarget',
     LABEL: 'Turret',
-    BODY: {
-        FOV: 1
-    },
-    COLOR: 16,
-    BODY: {
-        HEALTH: base.HEALTH * .8,
-        SHIELD: base.SHIELD * .8,
-        DENSITY: base.DENSITY * .6
-    },
-    DANGER: 6,
+    CONTROLLERS: ['mRot'],
+    AI: { FULL_VIEW: true },
     GUNS: [{
         POSITION: [20, 6, 1, 0, 0, 0, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([
-                [16, 0, .1, 1, 1, .75, 1, .0001, 0, .01, 1, .0001, 1]
-            ]),
+            SHOOT_SETTINGS: combineStats([[16, 0, 0, 1, 1, .75, 1, .0001, 0, .01, 1, 0, 1]]),
             TYPE: defExports.bullet,
-            LABEL: gunCalcNames.thruster,
             COLOR: 226
         }
     }, {
         POSITION: [16, 10, 1, 0, 0, 0, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([
-                [16, 0, .1, 1, 1, .75, 1, .0001, 0, .01, 1, .0001, 1]
-            ]),
+            SHOOT_SETTINGS: combineStats([[16, 0, 0, 1, 1, .75, 1, .0001, 0, .01, 1, 0, 1]]),
             TYPE: defExports.velocipedeBullet2,
-            LABEL: gunCalcNames.thruster,
             SKIN: 14
         }
     }]
 };
 defExports.dream = {
-    PARENT: [defExports.genericTank],
-    LABEL: 'Terminus ring',
+    LABEL: 'Ring',
     SHAPE: 146,
     FACING_TYPE: 'toTarget',
     CONTROLLERS: ['spin'],
-    GUNS: [],
-    TURRETS: []
+    TURRETS: ((out = []) => {
+        for (let i = 0; i < 360; i += 360 / 8) out.push({
+            POSITION: [4, 10.5, 0, i, 360, 1],
+            TYPE: defExports.terminusTurret
+        });
+        return out;
+    })()
 };
 defExports.velocipedeBullet3 = {
     PARENT: [defExports.bullet],
@@ -112294,43 +113162,36 @@ defExports.velocipedeBullet3 = {
         RANGE: 90,
         SPEED: 0
     },
-    MOTION_TYPE: 'decelfast',
-    GUNS: [],
+    MOTION_TYPE: ['glide', { DAMP: .02 }],
+    GUNS: ((out = []) => {
+        for (let i = -1.5; i < 2.5; i++) out.push({
+            POSITION: [0, 10.5, 1.2, 7, 0, i * 20, 0],
+            PROPERTIES: {
+                SHOOT_SETTINGS: combineStats([[8, 0, 0, 1, 2, .75, .3, 15, 15, 1, 1, 0, 1]]),
+                TYPE: [defExports.bullet, { PERSISTS_AFTER_DEATH: true }],
+                CAN_SHOOT: false,
+                SHOOT_ON_DEATH: true
+            }
+        });
+        return out;
+    })()
 };
-for (let i = -1.5; i < 2.5; i++) defExports.velocipedeBullet3.GUNS = defExports.velocipedeBullet3.GUNS.concat({
-    POSITION: [0, 10.5, 1.2, 7, 0, i * 20, 1e99],
-    PROPERTIES: {
-        SHOOT_SETTINGS: combineStats([
-            [8, 0, .001, 1, 2, .75, .3, 15, 15, 1, 1, .00001, 1]
-        ]),
-        TYPE: [defExports.bullet, {
-            PERSISTS_AFTER_DEATH: true
-        }],
-        SHOOT_ON_DEATH: true,
-        STAT_CALCULATOR: gunCalcNames.swarm,
-        AUTOFIRE: true
-    }
-});
-for (let i = 0; i < 360; i += 360 / 8) defExports.dream.TURRETS = defExports.dream.TURRETS.concat({
-    POSITION: [4, 10.5, 0, i, 360, 1],
-    TYPE: [defExports.terminusTurret]
-});
 defExports.testingthing = {
     PARENT: [defExports.genericTank],
     LABEL: 'Terminus',
-    SIZE: 20,
     COLOR: 28,
-    FACING_TYPE: 'smoothWithMotion',
+    SIZE: 20,
     BODY: {
         ACCELERATION: base.ACCEL * .5,
         SPEED: 1.325,
         FOV: base.FOV * 1.1,
         HEALTH: 1000
     },
+    FACING_TYPE: 'smoothWithMotion',
     GUNS: [{
         POSITION: [18, 8, 1, 0, 0, 0, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([[5, 0, .1, 1, 1, .75, 1, .0001, 0, .01, 1, .0001, 1]]),
+            SHOOT_SETTINGS: combineStats([[5, 0, 0, 1, 1, .75, 1, .0001, 0, .01, 1, 0, 1]]),
             TYPE: defExports.velocipedeBullet3
         }
     }],
@@ -113184,6 +114045,7 @@ defExports.shovelShield = {
         STEALTH: 1,
         DENSITY: 1e4
     },
+    FACING_TYPE: 'toBond'
 };
 defExports.backShield = {
     PARENT: [defExports.genericTank],
@@ -113311,53 +114173,43 @@ defExports.hiddenGunnerFlank = {
 defExports.explodingDrone = {
     PARENT: [defExports.drone],
     GUNS: [{
-        POSITION: [2, 5, 1, 0, 0, 0, 1e99],
+        POSITION: [2, 5, 1, 0, 0, 0, 0],
         PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.basic, g.weak, g.low_power]),
-            TYPE: [defExports.bullet, {
-                PERSISTS_AFTER_DEATH: true
-            }],
+            CAN_SHOOT: false,
+            SHOOT_SETTINGS: combineStats([g.basic, g.gunner, g.minion]),
+            TYPE: [defExports.bullet, { PERSISTS_AFTER_DEATH: true }],
             SHOOT_ON_DEATH: true
         }
     }, {
-        POSITION: [2, 5, 1, 0, 0, 72, 1e99],
+        POSITION: [2, 5, 1, 0, 0, 72, 0],
         PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.basic, g.weak, g.low_power]),
-            TYPE: [defExports.bullet, {
-                PERSISTS_AFTER_DEATH: true
-            }],
+            CAN_SHOOT: false,
+            SHOOT_SETTINGS: combineStats([g.basic, g.gunner, g.minion]),
+            TYPE: [defExports.bullet, { PERSISTS_AFTER_DEATH: true }],
             SHOOT_ON_DEATH: true
         }
     }, {
-        POSITION: [2, 5, 1, 0, 0, 144, 1e99],
+        POSITION: [2, 5, 1, 0, 0, 144, 0],
         PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.basic, g.weak, g.low_power]),
-            TYPE: [defExports.bullet, {
-                PERSISTS_AFTER_DEATH: true
-            }],
+            CAN_SHOOT: false,
+            SHOOT_SETTINGS: combineStats([g.basic, g.gunner, g.minion]),
+            TYPE: [defExports.bullet, { PERSISTS_AFTER_DEATH: true }],
             SHOOT_ON_DEATH: true
         }
     }, {
-        POSITION: [2, 5, 1, 0, 0, 216, 1e99],
+        POSITION: [2, 5, 1, 0, 0, 216, 0],
         PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.basic, g.weak, g.low_power]),
-            TYPE: [defExports.bullet, {
-                PERSISTS_AFTER_DEATH: true
-            }],
+            CAN_SHOOT: false,
+            SHOOT_SETTINGS: combineStats([g.basic, g.gunner, g.minion]),
+            TYPE: [defExports.bullet, { PERSISTS_AFTER_DEATH: true }],
             SHOOT_ON_DEATH: true
         }
     }, {
-        POSITION: [2, 5, 1, 0, 0, 288, 1e99],
+        POSITION: [2, 5, 1, 0, 0, 288, 0],
         PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.basic, g.weak, g.low_power]),
-            TYPE: [defExports.bullet, {
-                PERSISTS_AFTER_DEATH: true
-            }],
+            CAN_SHOOT: false,
+            SHOOT_SETTINGS: combineStats([g.basic, g.gunner, g.minion]),
+            TYPE: [defExports.bullet, { PERSISTS_AFTER_DEATH: true }],
             SHOOT_ON_DEATH: true
         }
     }]
@@ -116410,43 +117262,47 @@ defExports.akita = {
             TYPE: defExports.bullet
         }
     }, {
-        POSITION: [15.5, 5.5, 1, 0, -2, 160, .5],
+        POSITION: [17.5, 5, 1, 0, -2, 160, .5],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.bent, g.fake, _rld(9)]),
+            SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.bent, g.pound, g.shrapnel, g.fake, g.less_reload]),
             TYPE: defExports.bullet
         }
     }, {
         POSITION: [16, 8, 1, 0, -2, 160, .5],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.bent, g.bit_slow, _rld(9)]),
+            SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.bent, g.pound, g.shrapnel, g.less_reload, g.bit_slow]),
             TYPE: defExports.miniNukeShoe
         }
     }, {
-        POSITION: [15.5, 5.5, 1, 0, 2, 200, .5],
+        POSITION: [8, 8, -1.4, 4, -2, 160, 0]
+    }, {
+        POSITION: [17.5, 5, 1, 0, 2, 200, .5],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.bent, g.fake, _rld(9)]),
+            SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.bent, g.pound, g.shrapnel, g.fake, g.less_reload]),
             TYPE: defExports.bullet
         }
     }, {
         POSITION: [16, 8, 1, 0, 2, 200, .5],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.bent, g.bit_slow, _rld(9)]),
+            SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.bent, g.pound, g.shrapnel, g.less_reload, g.bit_slow]),
             TYPE: defExports.miniNukeShoe
         }
     }, {
-        POSITION: [18.5, 5.5, 1, 0, 0, 180, 0],
+        POSITION: [8, 8, -1.4, 4, 2, 200, 0]
+    }, {
+        POSITION: [19.5, 7, 1, 0, 0, 180, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.bent, g.fake, _rld(9)]),
+            SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.bent, g.pound, g.shrapnel, g.fake, g.less_reload]),
             TYPE: defExports.bullet
         }
     }, {
-        POSITION: [19, 8, 1, 0, 0, 180, 0],
+        POSITION: [18, 9.5, 1, 0, 0, 180, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.bent, g.bit_slow, _rld(9)]),
+            SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.bent, g.pound, g.shrapnel, g.less_reload, g.bit_slow]),
             TYPE: defExports.miniNukeShoe
         }
     }, {
-        POSITION: [11, 20, 1, 0, 0, 180, 0]
+        POSITION: [8, 9.5, -1.4, 5, 0, 180, 0]
     }]
 };
 defExports.acidTriplet = {
@@ -117408,9 +118264,7 @@ defExports.bigBangGun = {
         POSITION: [24, 17, 1.1, 0, 0, 0, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.destroy, g.fast, g.fast, g.more_range]),
-            TYPE: [defExports.bullet, {
-                MOTION_TYPE: 'bong'
-            }]
+            TYPE: [defExports.bullet, { MOTION_TYPE: ['grow', { RATE: 4 }] }]
         }
     }, {
         POSITION: [5, 15, 1.2, 9, 0, 180, 0]
@@ -117515,27 +118369,21 @@ defExports.accelSilo = {
         POSITION: [26, 8, 1, 0, 0, 0, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.sniper, g.less_range, g.bit_slow]),
-            TYPE: [defExports.bullet, {
-                MOTION_TYPE: 'accelerate'
-            }],
+            TYPE: [defExports.bullet, { MOTION_TYPE: 'accelerate' }],
             COLOR: 188
         }
     }, {
         POSITION: [22, 8, 1, 0, 0, 0, 1 / 3],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.sniper, g.less_range, g.bit_slow]),
-            TYPE: [defExports.bullet, {
-                MOTION_TYPE: 'accelerate'
-            }],
+            TYPE: [defExports.bullet, { MOTION_TYPE: 'accelerate' }],
             COLOR: 187
         }
     }, {
         POSITION: [18, 8, 1, 0, 0, 0, 2 / 3],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.sniper, g.less_range, g.bit_slow]),
-            TYPE: [defExports.bullet, {
-                MOTION_TYPE: 'accelerate'
-            }],
+            TYPE: [defExports.bullet, { MOTION_TYPE: 'accelerate' }],
             COLOR: 186
         }
     }, {
@@ -118019,7 +118867,7 @@ defExports.fogbox = {
             POSITION: [14, 3, 4, 0, 0, i * 90, 0],
             PROPERTIES: {
                 AUTOFIRE: true,
-                SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.pure_gunner, g.machgun, g.less_reload, g.less_range]),
+                SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.pure_gunner, g.machgun, g.meta, g.less_range]),
                 TYPE: [defExports.bullet, { PERSISTS_AFTER_DEATH: true }]
             }
         });
@@ -118251,27 +119099,21 @@ defExports.accelHotshot = {
         POSITION: [22, 12, 1, 0, 0, 0, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.hotshot, g.more_spread, g.less_range]),
-            TYPE: [defExports.bullet, {
-                MOTION_TYPE: 'accelerate'
-            }],
+            TYPE: [defExports.bullet, { MOTION_TYPE: 'accelerate' }],
             COLOR: 188
         }
     }, {
         POSITION: [19, 12, 1, 0, 0, 0, 1 / 3],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.hotshot, g.more_spread, g.less_range]),
-            TYPE: [defExports.bullet, {
-                MOTION_TYPE: 'accelerate'
-            }],
+            TYPE: [defExports.bullet, { MOTION_TYPE: 'accelerate' }],
             COLOR: 187
         }
     }, {
         POSITION: [16, 12, 1, 0, 0, 0, 2 / 3],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.hotshot, g.more_spread, g.less_range]),
-            TYPE: [defExports.bullet, {
-                MOTION_TYPE: 'accelerate'
-            }],
+            TYPE: [defExports.bullet, { MOTION_TYPE: 'accelerate' }],
             COLOR: 186
         }
     }]
@@ -118296,27 +119138,21 @@ defExports.accelMiniHunter = {
         POSITION: [23, 6, 1, 0, 0, 0, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.sniper, g.hunter, g.hunter2, g.mini, g.less_range, g.bit_slow]),
-            TYPE: [defExports.bullet, {
-                MOTION_TYPE: 'accelerate'
-            }],
+            TYPE: [defExports.bullet, { MOTION_TYPE: 'accelerate' }],
             COLOR: 188
         }
     }, {
         POSITION: [21, 6, 1, 0, 0, 0, 1 / 3],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.sniper, g.hunter, g.hunter2, g.mini, g.less_range, g.bit_slow]),
-            TYPE: [defExports.bullet, {
-                MOTION_TYPE: 'accelerate'
-            }],
+            TYPE: [defExports.bullet, { MOTION_TYPE: 'accelerate' }],
             COLOR: 187
         }
     }, {
         POSITION: [19, 6, 1, 0, 0, 0, 2 / 3],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.sniper, g.hunter, g.hunter2, g.mini, g.less_range, g.bit_slow]),
-            TYPE: [defExports.bullet, {
-                MOTION_TYPE: 'accelerate'
-            }],
+            TYPE: [defExports.bullet, { MOTION_TYPE: 'accelerate' }],
             COLOR: 186
         }
     }, {
@@ -118330,27 +119166,21 @@ defExports.accelMiniHunter = {
         POSITION: [17, 10, 1, 0, 0, 0, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.sniper, g.hunter, g.mini, g.less_range, g.bit_slow]),
-            TYPE: [defExports.bullet, {
-                MOTION_TYPE: 'accelerate'
-            }],
+            TYPE: [defExports.bullet, { MOTION_TYPE: 'accelerate' }],
             COLOR: 188
         }
     }, {
         POSITION: [15, 10, 1, 0, 0, 0, 1 / 3],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.sniper, g.hunter, g.mini, g.less_range, g.bit_slow]),
-            TYPE: [defExports.bullet, {
-                MOTION_TYPE: 'accelerate'
-            }],
+            TYPE: [defExports.bullet, { MOTION_TYPE: 'accelerate' }],
             COLOR: 187
         }
     }, {
         POSITION: [13, 10, 1, 0, 0, 0, 2 / 3],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.sniper, g.hunter, g.mini, g.less_range, g.bit_slow]),
-            TYPE: [defExports.bullet, {
-                MOTION_TYPE: 'accelerate'
-            }],
+            TYPE: [defExports.bullet, { MOTION_TYPE: 'accelerate' }],
             COLOR: 186
         }
     }]
@@ -118375,27 +119205,21 @@ defExports.accelInvisiMini = {
         POSITION: [21, 8, -1.75, 0, 0, 0, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.less_range, g.bit_slow]),
-            TYPE: [defExports.bullet, {
-                MOTION_TYPE: 'accelerate'
-            }],
+            TYPE: [defExports.bullet, { MOTION_TYPE: 'accelerate' }],
             COLOR: 188
         }
     }, {
         POSITION: [19, 8, -1.75, 0, 0, 0, 1 / 3],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.less_range, g.bit_slow]),
-            TYPE: [defExports.bullet, {
-                MOTION_TYPE: 'accelerate'
-            }],
+            TYPE: [defExports.bullet, { MOTION_TYPE: 'accelerate' }],
             COLOR: 187
         }
     }, {
         POSITION: [17, 8, -1.75, 0, 0, 0, 2 / 3],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.less_range, g.bit_slow]),
-            TYPE: [defExports.bullet, {
-                MOTION_TYPE: 'accelerate'
-            }],
+            TYPE: [defExports.bullet, { MOTION_TYPE: 'accelerate' }],
             COLOR: 186
         }
     }]
@@ -118420,9 +119244,7 @@ defExports.accelMiniClicker = {
         POSITION: [24, 4, 1, 0, 0, 0, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.sniper, g.click, g.mini, g.stronger, g.less_range, g.bit_slow]),
-            TYPE: [defExports.bullet, {
-                MOTION_TYPE: 'accelerate'
-            }],
+            TYPE: [defExports.bullet, { MOTION_TYPE: 'accelerate' }],
             COLOR: 188,
             TIMES_TO_FIRE: 3
         }
@@ -118430,9 +119252,7 @@ defExports.accelMiniClicker = {
         POSITION: [22, 4, 1, 0, 0, 0, 1 / 3],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.sniper, g.click, g.mini, g.stronger, g.less_range, g.bit_slow]),
-            TYPE: [defExports.bullet, {
-                MOTION_TYPE: 'accelerate'
-            }],
+            TYPE: [defExports.bullet, { MOTION_TYPE: 'accelerate' }],
             COLOR: 187,
             TIMES_TO_FIRE: 3
         }
@@ -118440,9 +119260,7 @@ defExports.accelMiniClicker = {
         POSITION: [20, 4, 1, 0, 0, 0, 2 / 3],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.sniper, g.click, g.mini, g.stronger, g.less_range, g.bit_slow]),
-            TYPE: [defExports.bullet, {
-                MOTION_TYPE: 'accelerate'
-            }],
+            TYPE: [defExports.bullet, { MOTION_TYPE: 'accelerate' }],
             COLOR: 186,
             TIMES_TO_FIRE: 3
         }
@@ -118472,27 +119290,21 @@ defExports.accelFlooder = {
         POSITION: [14, 8, 1.4, 8, 0, 0, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.mach, g.mini, g.less_range, g.bit_slow]),
-            TYPE: [defExports.bullet, {
-                MOTION_TYPE: 'accelerate'
-            }],
+            TYPE: [defExports.bullet, { MOTION_TYPE: 'accelerate' }],
             COLOR: 188
         }
     }, {
         POSITION: [14, 8, 1.4, 4, 0, 0, 1 / 3],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.mach, g.mini, g.less_range, g.bit_slow]),
-            TYPE: [defExports.bullet, {
-                MOTION_TYPE: 'accelerate'
-            }],
+            TYPE: [defExports.bullet, { MOTION_TYPE: 'accelerate' }],
             COLOR: 187
         }
     }, {
         POSITION: [14, 8, 1.4, 0, 0, 0, 2 / 3],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.mach, g.mini, g.less_range, g.bit_slow]),
-            TYPE: [defExports.bullet, {
-                MOTION_TYPE: 'accelerate'
-            }],
+            TYPE: [defExports.bullet, { MOTION_TYPE: 'accelerate' }],
             COLOR: 186
         }
     }]
@@ -118519,27 +119331,21 @@ defExports.accelMiniRifle = {
         POSITION: [24, 7, 1, 0, 0, 0, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.sniper, g.rifle, g.mini, g.less_range, g.bit_slow]),
-            TYPE: [defExports.bullet, {
-                MOTION_TYPE: 'accelerate'
-            }],
+            TYPE: [defExports.bullet, { MOTION_TYPE: 'accelerate' }],
             COLOR: 188
         }
     }, {
         POSITION: [22, 7, 1, 0, 0, 0, 1 / 3],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.sniper, g.rifle, g.mini, g.less_range, g.bit_slow]),
-            TYPE: [defExports.bullet, {
-                MOTION_TYPE: 'accelerate'
-            }],
+            TYPE: [defExports.bullet, { MOTION_TYPE: 'accelerate' }],
             COLOR: 187
         }
     }, {
         POSITION: [20, 7, 1, 0, 0, 0, 2 / 3],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.sniper, g.rifle, g.mini, g.less_range, g.bit_slow]),
-            TYPE: [defExports.bullet, {
-                MOTION_TYPE: 'accelerate'
-            }],
+            TYPE: [defExports.bullet, { MOTION_TYPE: 'accelerate' }],
             COLOR: 186
         }
     }]
@@ -123174,7 +123980,7 @@ defExports.eggBossTier6 = {
 			boss.parent = self;
 			boss.source = self;
             boss.name ||= names[i];
-            boss.settings.independent = true;
+            boss.settings.independent = boss.settings.clearOnMasterUpgrade = true;
             boss.define(bosses[i]);
             boss.defineController('hangOutNearMaster');
             boss.setEvolution([]);
@@ -124350,6 +125156,7 @@ defExports.splitterPentagon = {
 defExports.splitterPentagonprop = {
     SHAPE: 296,
     COLOR: 5,
+    FACING_TYPE: 'toBond'
 };
 defExports.splitterSplitterPentagon = {
     PARENT: [defExports.food],
@@ -124368,10 +125175,16 @@ defExports.splitterSplitterPentagon = {
     DRAW_HEALTH: true,
     GIVE_KILL_MESSAGE: true,
     PROPS: [{
-        POSITION: [0.6, 0, 0, 0, 1],
-        SHAPE: 5,
+        POSITION: [.6, 0, 0, 0, 1],
+        SHAPE: 5
     }],
-    TURRETS: [],
+    TURRETS: ((out = []) => {
+        for (let i = 0; i < 5; i++) out.push({
+            POSITION: [10, 8, 0, 72 * i, 0, 0],
+            TYPE: defExports.splitterPentagonprop
+        });
+        return out;
+    })(),
 	ON_DEAD: function ({ sockets, ran, Entity }) {
 		let x = this.x,
 			y = this.y,
@@ -124399,10 +125212,6 @@ defExports.splitterSplitterPentagon = {
 		}
 	}
 };
-for (let i = 0; i < 5; i++) defExports.splitterSplitterPentagon.TURRETS.push({
-    POSITION: [10, 8, 0, i * 72, 0, 0],
-    TYPE: defExports.splitterPentagonprop
-});
 defExports.splitterBetaPentagon = {
     PARENT: [defExports.food],
     LABEL: 'Beta Splitter Pentagon',
@@ -124777,7 +125586,6 @@ defExports.squareGunSentry = {
     }]
 };
 defExports.squareGunSentryAI = makeSentryAI(defExports.squareGunSentry, {
-    removePreviousControllers: ['moveInCircles'],
     evolutions: [
         ['', 85],
         ['twinkleSentryAI', 15]
@@ -125108,6 +125916,7 @@ defExports.xyvTurret = makeAuto({
     PARENT: [defExports.autoTurret],
     SHAPE: 133,
     COLOR: 5,
+    FACING_TYPE: 'toBond',
     SYNC_TURRET_SKILLS: true,
     TURRETS: [{
         POSITION: [3, 15, 0, 0, 170, 0],
@@ -125201,7 +126010,7 @@ defExports.xyvTurret = makeAuto({
 defExports.eliteXyv = {
     PARENT: [defExports.genericTank],
     LABEL: 'Elite Implosionist',
-    DANGER: 8,
+    DANGER: 10,
     SHAPE: 3,
     COLOR: 5,
     SIZE: 100,
@@ -126328,26 +127137,13 @@ defExports.awp39Sentry = {
     }]
 };
 defExports.awp39SentryAI = makeSentryAI(defExports.awp39Sentry);
-defExports.missileMagnetar = {
-    PARENT: [defExports.missile],
-    GUNS: [{
-        POSITION: [6, 10.5, 1.5, 9, 0, 180, 7.5],
-        PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.basic, g.mach, g.rocket]),
-            TYPE: [defExports.bullet, { PERSISTS_AFTER_DEATH: true }],
-            STAT_CALCULATOR: gunCalcNames.thruster,
-            COLOR_OVERRIDE: 2
-        }
-    }]
-};
 defExports.magnetar = {
     PARENT: [defExports.genericTank],
     LABEL: 'Magnetar',
-    SIZE: 20,
-    DANGER: 8,
+    DANGER: 9,
     SHAPE: 102,
     COLOR: 14,
+    SIZE: 20,
     BODY: {
         FOV: base.FOV * 1.15,
         HEALTH: 1200,
@@ -126356,51 +127152,25 @@ defExports.magnetar = {
         SPEED: base.SPEED * .3,
         ACCELERATION: base.ACCEL * .3
     },
+    WEAPON_COLOR: 2,
     GUNS: [{
         POSITION: [8, 7.5, -0.5, 1.5, 0, 180, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.arty, g.arty, g.skim]),
-            TYPE: defExports.missileMagnetar,
-            STAT_CALCULATOR: gunCalcNames.sustained,
-            COLOR_OVERRIDE: 2
+            SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.arty, g.arty, g.skim, g.more_reload, g.much_more_recoil]),
+            TYPE: defExports.rocket,
+            STAT_CALCULATOR: gunCalcNames.sustained
         }
     }, {
         POSITION: [10.5, 6.5, -1.5, -4, 0, 180, 0]
     }]
 };
-defExports.missileQuasar = {
-    PARENT: [defExports.missile],
-    FACING_TYPE: ['autospin', { // fastSpin
-        SPEED: .075,
-        CAN_REVERSE: true
-    }],
-    GUNS: [{
-        POSITION: [14, 6, 1, 0, 0, 90, 0],
-        PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.basic, g.skim, g.twist_missile]),
-            TYPE: [defExports.bullet, { PERSISTS_AFTER_DEATH: true }],
-            STAT_CALCULATOR: gunCalcNames.thruster,
-            COLOR_OVERRIDE: 2,
-        }
-    }, {
-        POSITION: [14, 6, 1, 0, 0, 270, 0],
-        PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.basic, g.skim, g.twist_missile]),
-            TYPE: [defExports.bullet, { PERSISTS_AFTER_DEATH: true }],
-            STAT_CALCULATOR: gunCalcNames.thruster,
-            COLOR_OVERRIDE: 2,
-        }
-    }]
-};
 defExports.quasar = {
     PARENT: [defExports.genericTank],
     LABEL: 'Quasar',
-    SIZE: 23,
-    DANGER: 8,
+    DANGER: 9,
     SHAPE: 102,
     COLOR: 0,
+    SIZE: 23,
     BODY: {
         FOV: base.FOV * 1.15,
         HEALTH: 1200,
@@ -126409,16 +127179,16 @@ defExports.quasar = {
         SPEED: base.SPEED * .3,
         ACCELERATION: base.ACCEL * .3
     },
+    WEAPON_COLOR: 2,
     GUNS: [{
         POSITION: [2, 7, -0.75, 7, 0, 180, 0]
     }, {
         POSITION: [7.5, 7.5, -1.4, 0, 0, 180, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.arty, g.arty, g.skim, g.twister]),
-            TYPE: defExports.missileQuasar,
+            SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.arty, g.arty, g.skim, g.twister, g.more_reload, g.much_more_recoil]),
+            TYPE: defExports.spinMissile,
             STAT_CALCULATOR: gunCalcNames.sustained,
-            DUO_FIRE: true,
-            COLOR_OVERRIDE: 2,
+            DUO_FIRE: true
         }
     }]
 };
@@ -131527,7 +132297,7 @@ defExports.builderSwitchblade = {
         POSITION: [2, 12, 1.1, 18, 0, 180, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.trap, g.block, g.more_range]),
-            TYPE: defExports.oldBlock,
+            TYPE: defExports.block,
             STAT_CALCULATOR: gunCalcNames.trap
         }
     }]
@@ -133258,7 +134028,7 @@ defExports.buildTrapperHunter = {
         POSITION: [2, 12, 1.1, 18, 0, 180, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.trap, g.block, g.more_range]),
-            TYPE: defExports.oldBlock,
+            TYPE: defExports.block,
             STAT_CALCULATOR: gunCalcNames.trap
         }
     }]
@@ -133502,7 +134272,7 @@ defExports.swarmRocket = {
     }, {
         POSITION: [9, 8.5, .6, 7, 0, 90, 1],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.swarm, g.antimeta, g.one_third_reload]),
+            SHOOT_SETTINGS: combineStats([g.swarm, g.antimeta, g.one_fourth_reload, g.more_damage]),
             TYPE: defExports.swarm,
             AUTOFIRE: true,
             STAT_CALCULATOR: gunCalcNames.drone
@@ -133510,7 +134280,7 @@ defExports.swarmRocket = {
     }, {
         POSITION: [9, 8.5, .6, 7, 0, 270, 1],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.swarm, g.antimeta, g.one_third_reload]),
+            SHOOT_SETTINGS: combineStats([g.swarm, g.antimeta, g.one_fourth_reload, g.more_damage]),
             TYPE: defExports.swarm,
             AUTOFIRE: true,
             STAT_CALCULATOR: gunCalcNames.drone
@@ -133559,14 +134329,10 @@ defExports.skimketster0 = {
         }
     }, {
         POSITION: [1, 1, 1, 0, 0, 0, 0],
-        PROPERTIES: {
-            SKIN: 15
-        }
+        PROPERTIES: { SKIN: 15 }
     }, {
         POSITION: [14, 3.5, 1, 0, 0, 0, 0],
-        PROPERTIES: {
-            COLOR: 245
-        }
+        PROPERTIES: { COLOR: 245 }
     }]
 };
 defExports.skimketster30 = {
@@ -133589,23 +134355,17 @@ defExports.skimketster30 = {
         POSITION: [16.5, 11.5, -1.5, 0, 0, 0, 0]
     }, {
         POSITION: [1, 1, 1, 0, 0, 0, 0],
-        PROPERTIES: {
-            SKIN: 15
-        }
+        PROPERTIES: { SKIN: 15 }
     }, {
         POSITION: [14, 3.5, 1, 0, 0, 0, 0],
-        PROPERTIES: {
-            COLOR: 261
-        }
+        PROPERTIES: { COLOR: 261 }
     }]
 };
 defExports.skimketster60 = {
     PARENT: [defExports.genericTank],
     LABEL: 'Vympel',
     DANGER: 8,
-    BODY: {
-        FOV: base.FOV * 1.1
-    },
+    BODY: { FOV: base.FOV * 1.1 },
     GUNS: [{
         POSITION: [10, 13, -.5, 9, 0, 0, 0]
     }, {
@@ -133618,15 +134378,10 @@ defExports.skimketster60 = {
         }
     }, {
         POSITION: [1, 1, 1, 0, 0, 0, 0],
-        PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.fake]),
-            SKIN: 15
-        }
+        PROPERTIES: { SKIN: 15 }
     }, {
         POSITION: [14, 3.5, 1, 0, 0, 0, 0],
-        PROPERTIES: {
-            COLOR: 276
-        }
+        PROPERTIES: { COLOR: 276 }
     }]
 };
 makeAnimTankBest("vympel", "Vympel", [
@@ -133642,25 +134397,19 @@ defExports.twinMiniGrower = {
     PARENT: [defExports.genericTank],
     LABEL: 'Twini Grower',
     DANGER: 6,
-    BODY: {
-        FOV: base.FOV * 1.05
-    },
+    BODY: { FOV: base.FOV * 1.05 },
     GUNS: [{
         POSITION: [22, 9, 1, 0, 5.5, 0, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.mini_grower, g.twin, g.less_reload, g.bit_more_reload]),
-            TYPE: [defExports.bullet, {
-                MOTION_TYPE: 'miniGrower'
-            }],
+            TYPE: [defExports.bullet, { MOTION_TYPE: 'miniGrower' }],
             STAT_CALCULATOR: gunCalcNames.sustained
         }
     }, {
         POSITION: [22, 9, 1, 0, -5.5, 0, .5],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.mini_grower, g.twin, g.less_reload, g.bit_more_reload]),
-            TYPE: [defExports.bullet, {
-                MOTION_TYPE: 'miniGrower'
-            }],
+            TYPE: [defExports.bullet, { MOTION_TYPE: 'miniGrower' }],
             STAT_CALCULATOR: gunCalcNames.sustained
         }
     }, {
@@ -133836,9 +134585,7 @@ defExports.ledZeppelin31 = {
         POSITION: [5, 11, 1, 16, 0, 180, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.shield]),
-            TYPE: [defExports.bullet, {
-                ALPHA: 0
-            }],
+            TYPE: [defExports.bullet, { ALPHA: 0 }],
             AUTOFIRE: true,
             SKIN: 15
         }
@@ -133850,28 +134597,24 @@ defExports.ledZeppelin31 = {
         POSITION: [5, 11, 1, 14, 0, 120, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.shield]),
-            TYPE: [defExports.bullet, {
-                ALPHA: 0
-            }],
+            TYPE: [defExports.bullet, { ALPHA: 0 }],
             AUTOFIRE: true,
             SKIN: 15
         }
     }, {
         POSITION: [5, 11, 1, 14, 0, 120, 0]
     }, {
-        POSITION: [14, 3, 1, 0, 0, -120, 0]
+        POSITION: [14, 3, 1, 0, 0, 240, 0]
     }, {
-        POSITION: [5, 11, 1, 14, 0, -120, 0],
+        POSITION: [5, 11, 1, 14, 0, 240, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.shield]),
-            TYPE: [defExports.bullet, {
-                ALPHA: 0
-            }],
+            TYPE: [defExports.bullet, { ALPHA: 0 }],
             AUTOFIRE: true,
             SKIN: 15
         }
     }, {
-        POSITION: [5, 11, 1, 14, 0, -120, 0]
+        POSITION: [5, 11, 1, 14, 0, 240, 0]
     }],
     ON_ALT: (me) => animate(me, 'ledZeppelin', 31, 14, false)
 };
@@ -133937,7 +134680,7 @@ defExports.tasLittleCannon = {
     GUNS: [{
         POSITION: [17, 3, 1, 0, -5.5, 0, .25],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.gunner, g.arty, g.double_reload, g.less_reload, g.auto_turret]),
+            SHOOT_SETTINGS: combineStats([g.basic, g.gunner, g.arty, g.auto_turret, g.double_reload, g.less_reload]),
             TYPE: [defExports.bulletLayer6, { PERSISTS_AFTER_DEATH: true }],
             LABEL: 'Secondary',
             COLOR_OVERRIDE: 32
@@ -133945,7 +134688,7 @@ defExports.tasLittleCannon = {
     }, {
         POSITION: [17, 3, 1, 0, 5.5, 0, .75],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.gunner, g.arty, g.double_reload, g.less_reload, g.auto_turret]),
+            SHOOT_SETTINGS: combineStats([g.basic, g.gunner, g.arty, g.auto_turret, g.double_reload, g.less_reload]),
             TYPE: [defExports.bulletLayer6, { PERSISTS_AFTER_DEATH: true }],
             LABEL: 'Secondary',
             COLOR_OVERRIDE: 32
@@ -134035,35 +134778,22 @@ defExports.turretAssistedSummoner = {
         TYPE: defExports.tasLittleCannon
     }]
 };
-defExports.turretAssistedSummonerAI = {
-    PARENT: [defExports.turretAssistedSummoner],
-    TYPE: 'miniboss',
-    LEVEL: 60,
-    VARIES_IN_SIZE: true,
-    CONTROLLERS: ['nearestDifferentMaster', 'minion', 'canRepel'],
-    AI: {
-        NO_LEAD: true
-    },
-    HITS_OWN_TYPE: 'hard',
-    VALUE: 3e5,
-    SKILL: setSkill(2, 9, 3, 6, 6, 5, 9, 1, 2, 2),
-    BROADCAST_MESSAGE: 'A TAS2_56 has been defeated!'
-};
+defExports.turretAssistedSummonerAI = makeBossAI(defExports.turretAssistedSummoner, {
+    value: 3e5,
+    skill: setSkill(2, 9, 3, 6, 6, 5, 9, 1, 2, 2),
+    broadcastMessage: 'A Turret-Assisted Summoner has been defeated!'
+});
 defExports.boomSnake = {
     PARENT: [defExports.bullet],
     LABEL: 'Snake',
-    INDEPENDENT: true,
-    BODY: {
-        RANGE: 120
-    },
+    BODY: { RANGE: 120 },
+    STOP_ON_DEATH: true,
     GUNS: [{
         POSITION: [6, 12, 1.4, 8, 0, 180, 0],
         PROPERTIES: {
             AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.basic, g.sniper, g.hunter, g.hunter2, g.snake, g.snake_skin, g.more_damage]),
-            TYPE: [defExports.bullet, {
-                PERSISTS_AFTER_DEATH: true
-            }],
+            SHOOT_SETTINGS: combineStats([g.basic, g.sniper, g.hunter, g.hunter2, g.snake, g.snake_skin]),
+            TYPE: [defExports.bullet, { PERSISTS_AFTER_DEATH: true }],
             STAT_CALCULATOR: gunCalcNames.thruster
         }
     }, {
@@ -134072,23 +134802,23 @@ defExports.boomSnake = {
             AUTOFIRE: true,
             NEGATIVE_RECOIL: true,
             SHOOT_SETTINGS: combineStats([g.basic, g.sniper, g.hunter, g.hunter2, g.snake]),
-            TYPE: [defExports.bullet, {
-                PERSISTS_AFTER_DEATH: true
-            }],
+            TYPE: [defExports.bullet, { PERSISTS_AFTER_DEATH: true }],
             STAT_CALCULATOR: gunCalcNames.thruster
         }
-    }]
+    }, ...function(out = []) {
+        for (let i = 0; i < 10; i++) out.push({
+            POSITION: [3, 5, 1, 0, 0, 36 * i, 0],
+            PROPERTIES: {
+                CAN_SHOOT: false,
+                SHOOT_ON_DEATH: true,
+                SHOOT_SETTINGS: combineStats([g.basic, g.skim, g.skim_missile, g.antimeta]),
+                TYPE: [defExports.bullet, { PERSISTS_AFTER_DEATH: true }]
+            }
+        });
+        return out;
+    }()],
+    ON_ALT: me => me.kill()
 };
-for (let i = 0; i < 10; i++) defExports.boomSnake.GUNS.push({
-    POSITION: [15, 3.5, 1, -5.2, 0, i * 36, 99],
-    PROPERTIES: {
-        SHOOT_SETTINGS: combineStats([g.splatter, g.smaller]),
-        TYPE: [defExports.bullet, {
-            PERSISTS_AFTER_DEATH: true
-        }],
-        SHOOT_ON_DEATH: true
-    }
-});
 defExports.sidewindBoom = {
     PARENT: [defExports.genericTank],
     LABEL: 'Doomer',
@@ -134098,12 +134828,13 @@ defExports.sidewindBoom = {
         SPEED: base.SPEED * .8,
         FOV: base.FOV * 1.3
     },
+    TOOLTIP: 'Right click or press shift to destroy your Snakes.',
     GUNS: [{
         POSITION: [10, 11, -0.5, 14, 0, 0, 0]
     }, {
         POSITION: [21, 12, -1.1, 0, 0, 0, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.sniper, g.hunter, g.sidewind, g.more_damage]),
+            SHOOT_SETTINGS: combineStats([g.basic, g.sniper, g.hunter, g.sidewind]),
             TYPE: defExports.boomSnake,
             STAT_CALCULATOR: gunCalcNames.sustained
         }
@@ -134457,9 +135188,7 @@ defExports.accelAscend = {
         POSITION: [10.25, 19.5, 1, 0, 0, 0, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.destroy, g.sonic]),
-            TYPE: [defExports.descenderBullet, {
-                MOTION_TYPE: 'sonicAccel'
-            }]
+            TYPE: [defExports.descenderBullet, { MOTION_TYPE: 'sonicAccel' }]
         }
     }],
     PROPS: [{
@@ -134476,19 +135205,14 @@ defExports.accelAscend = {
 defExports.donutMissile = {
     PARENT: [defExports.bullet],
     LABEL: 'Missile',
-    INDEPENDENT: true,
     SHAPE: 156,
-    BODY: {
-        RANGE: 120
-    },
+    BODY: { RANGE: 120 },
     GUNS: [{
         POSITION: [4, 6, 1, 10, -2, 130, 0],
         PROPERTIES: {
             AUTOFIRE: true,
             SHOOT_SETTINGS: combineStats([g.basic, g.skim, g.skim_missile, g.more_recoil]),
-            TYPE: [defExports.bullet, {
-                PERSISTS_AFTER_DEATH: true
-            }],
+            TYPE: [defExports.bullet, { PERSISTS_AFTER_DEATH: true }],
             STAT_CALCULATOR: gunCalcNames.thruster
         }
     }, {
@@ -134496,9 +135220,7 @@ defExports.donutMissile = {
         PROPERTIES: {
             AUTOFIRE: true,
             SHOOT_SETTINGS: combineStats([g.basic, g.skim, g.skim_missile, g.more_recoil]),
-            TYPE: [defExports.bullet, {
-                PERSISTS_AFTER_DEATH: true
-            }],
+            TYPE: [defExports.bullet, { PERSISTS_AFTER_DEATH: true }],
             STAT_CALCULATOR: gunCalcNames.thruster
         }
     }]
@@ -134507,15 +135229,13 @@ defExports.donutSkimmer = {
     PARENT: [defExports.genericTank],
     LABEL: 'Munchkin',
     DANGER: 8,
-    BODY: {
-        FOV: base.FOV * 1.1
-    },
+    BODY: { FOV: base.FOV * 1.1 },
     GUNS: [{
         POSITION: [10, 14, -0.5, 9, 0, 0, 0]
     }, {
         POSITION: [17, 15, 1, 0, 0, 0, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.arty, g.arty, g.skim, g.lots_more_recoil, g.lots_more_recoil, g.more_recoil]),
+            SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.arty, g.arty, g.skim, g.tons_more_recoil]),
             TYPE: defExports.donutMissile,
             STAT_CALCULATOR: gunCalcNames.sustained
         }
@@ -134550,9 +135270,7 @@ defExports.donutIntercept = {
         POSITION: [26.5, 3.625, 1, 0, 0, 0, 0]
     }, {
         POSITION: [8, 8, 1, 13, 0, 0, 0],
-        PROPERTIES: {
-            SKIN: 3
-        }
+        PROPERTIES: { SKIN: 3 }
     }, {
         POSITION: [18, 14.5, 1, 0, 0, 0, 0],
         PROPERTIES: {
@@ -135383,7 +136101,7 @@ defExports.rngTrapper = {
                     combineStats([g.trap, g.more_range, g.less_spread]),
                     combineStats([g.trap, g.more_range])
                 ]);
-                fireGun(gun.body.master.guns[1]);
+                fireGun(gun.body.guns[1]);
             },
             STAT_CALCULATOR: gunCalcNames.trap,
             DUO_FIRE: true
@@ -135454,7 +136172,7 @@ defExports.rainbowTrapper = {
                     Class.trap,
                     Class.woolymilkcapTrap,
                     Class.explodeTrap,
-                    Class.boomerang,
+                    Class.boomerang
                 ], [
                     combineStats([g.trap, g.less_spread]),
                     combineStats([g.trap, g.stronger]),
@@ -135475,7 +136193,7 @@ defExports.rainbowTrapper = {
                     combineStats([g.trap, g.bit_slow]),
                     combineStats([g.trap, g.bigger, g.bigger, g.slow, g.slow]),
                 ]);
-                fireGun(gun.body.master.guns[1]);
+                fireGun(gun.body.guns[1]);
             },
             COLOR: 23,
             STAT_CALCULATOR: gunCalcNames.trap,
@@ -135532,7 +136250,7 @@ defExports.workshop = {
                     combineStats([g.trap, g.twin, g.flank, g.less_range, g.block, g.quadtrap]),
                     combineStats([g.trap, g.block, g.migrate])
                 ]);
-                fireGun(gun.body.master.guns[1]);
+                fireGun(gun.body.guns[1]);
             },
             STAT_CALCULATOR: gunCalcNames.trap,
             DESTROY_OLDEST_CHILD: true,
@@ -135861,14 +136579,10 @@ defExports.par30 = {
         }
     }, {
         POSITION: [26, 5, 1, 0, -7.5, 0, 0],
-        PROPERTIES: {
-            SKIN: 10
-        }
+        PROPERTIES: { SKIN: 10 }
     }, {
         POSITION: [26, 5, 1, 0, 7.5, 0, 0],
-        PROPERTIES: {
-            SKIN: 9
-        }
+        PROPERTIES: { SKIN: 9 }
     }],
     ON_ALT: (me) => animate(me, 'par', 30, 14, false)
 };
@@ -136312,7 +137026,7 @@ defExports.awp1Turret2 = {
     PARENT: [defExports.auto3gun],
     BODY: {
         ACCELERATION: base.ACCEL * .75,
-        SPEED: base.speed * .8
+        SPEED: base.SPEED * .8
     },
     INDEPENDENT: true,
     GUNS: [{
@@ -137952,7 +138666,7 @@ defExports.dazzler = {
         POSITION: [9, 8, 1, 5, 0, 180, 0],
         PROPERTIES: {
             COLOR: 13,
-            SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.destroy, [11, 8/*9.75*/, 1, 0.3, 2, 0.15, 1, 0, 0, 1.15, 1, 1, 1]]),
+            SHOOT_SETTINGS: combineStats([g.explosion, g.inoculist]),
             TYPE: defExports.inoculistExplosion,
             STAT_CALCULATOR: gunCalcNames.sustained,
             ALT_FIRE: true,
@@ -138191,8 +138905,6 @@ defExports.everdeath = {
     }]
 };
 defExports.fieryGunHandTurret0 = createTurret({
-    PARENT: [defExports.auto3gun],
-    COLOR: 187,
     SHAPE: 212,
     GUNS: [{
         POSITION: [1, 4, 1, 31, -22, 0, 0],
@@ -138201,7 +138913,10 @@ defExports.fieryGunHandTurret0 = createTurret({
             TYPE: defExports.realBullet
         }
     }]
-}, { label: "Pistol" });
+}, {
+    label: "Pistol",
+    color: 187
+});
 defExports.fieryGunHand = {
     PARENT: [defExports.genericTank],
     LABEL: "Fiery Gun Hand",
@@ -139077,10 +139792,10 @@ defExports.motorcycle = {
         }
     }]
 };
-defExports.toolbeltTwin = createTurret(defExports.twin, { stat: [g.turret, g.one_fifth_reload, g.more_speed] });
-defExports.toolbeltSniper = createTurret(defExports.sniper, { stat: [g.turret, g.one_fifth_reload, g.more_speed] });
-defExports.toolbeltMachine = createTurret(defExports.machine, { stat: [g.turret, g.one_fifth_reload, g.more_speed] });
-defExports.toolbeltPounder = createTurret(defExports.pounder, { stat: [g.turret, g.one_fifth_reload, g.more_speed] });
+defExports.toolbeltTwin = createTurret(defExports.twin, { stats: [g.turret, g.one_fifth_reload, g.more_speed] });
+defExports.toolbeltSniper = createTurret(defExports.sniper, { stats: [g.turret, g.one_fifth_reload, g.more_speed] });
+defExports.toolbeltMachine = createTurret(defExports.machine, { stats: [g.turret, g.one_fifth_reload, g.more_speed] });
+defExports.toolbeltPounder = createTurret(defExports.pounder, { stats: [g.turret, g.one_fifth_reload, g.more_speed] });
 defExports.toolbeltBase = {
     PARENT: [defExports.genericTank],
     LABEL: "Base",
@@ -139394,7 +140109,7 @@ defExports.crusader = {
     }],
     PROPS: [makeAura(302)]
 };
-defExports.worldDestroyer = (function () {
+defExports.worldDestroyer = (function() {
     return {
         PARENT: [defExports.genericTank],
         LABEL: "World Destroyer",
@@ -140686,7 +141401,7 @@ defExports.newAegis = {
         POSITION: [18, 18, 0, 120, 0, 1],
         TYPE: defExports.backShieldTurret
     }, {
-        POSITION: [18, 18, 0, -120, 0, 1],
+        POSITION: [18, 18, 0, 240, 0, 1],
         TYPE: defExports.backShieldTurret
     }]
 };
@@ -140839,7 +141554,7 @@ defExports.amuletTurret = {
     GUNS: [{
         POSITION: [18, 10, -1.4, 0, 0, 0, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.swarm, g.battle, g.carrier]),
+            SHOOT_SETTINGS: combineStats([g.swarm, g.battle, g.carrier]),
             TYPE: defExports.bullet
         }
     }]
@@ -141247,28 +141962,27 @@ defExports.acolyte = {
 };
 defExports.icyBattleswarm = {
     PARENT: [defExports.swarm],
-    ON_DEALT_DAMAGE: (me, them) => {
-        ice(them, 1, 1);
-    },
-    GUNS: [],
+    ON_DEALT_DAMAGE: (me, them) => ice(them, 1, 1),
+    GUNS: ((out = []) => {
+        for (let i = 0; i < 4; i++) out.push({
+            POSITION: [6, 8, 1, 0, 0, i * 90, 0],
+            PROPERTIES: {
+                SHOOT_SETTINGS: combineStats([g.basic, g.gunner, g.low_power, g.more_damage, g.stronger]),
+                TYPE: [defExports.realBullet, {
+                    PERSISTS_AFTER_DEATH: true,
+                    ON_DEALT_DAMAGE: (me, them) => ice(them, 1, 1)
+                }],
+                CAN_SHOOT: false,
+                SHOOT_ON_DEATH: true
+            }
+        });
+        return out;
+    })(),
     TURRETS: [{
         POSITION: [10, 0, 0, 0, 0, 1],
-        TYPE: [defExports.eggBossCircleProp, {
-            COLOR: 217
-        }]
-    }],
-    //PROPS: [makeAura(217)]
+        TYPE: [defExports.eggBossCircleProp, { COLOR: 217 }]
+    }]
 };
-for (let i = 0; i < 4; i++) defExports.icyBattleswarm.GUNS.push({
-    POSITION: [6, 8, 1, 0, 0, i * 90, 99],
-    PROPERTIES: {
-        SHOOT_SETTINGS: combineStats([g.basic, g.gunner, g.low_power, g.more_damage, g.stronger]),
-        TYPE: [defExports.realBullet, {
-            PERSISTS_AFTER_DEATH: true
-        }],
-        SHOOT_ON_DEATH: true
-    }
-});
 defExports.icyBattlepod = {
     PARENT: [defExports.genericTank],
     LABEL: 'Despacito',
@@ -141298,14 +142012,10 @@ for (let i = 0; i < 2; i++) defExports.icyBattlepod.GUNS.push({
     }
 }, {
     POSITION: [9, 9, .6, 3, 0, i * 180, 0],
-    PROPERTIES: {
-        COLOR: 217
-    }
+    PROPERTIES: { COLOR: 217 }
 }, {
     POSITION: [9, 9, .6, 3, 0, i * 180 + 90, 0],
-    PROPERTIES: {
-        COLOR: 217
-    }
+    PROPERTIES: { COLOR: 217 }
 });
 defExports.boomerHurricane0 = {
     PARENT: [defExports.genericTank],
@@ -141654,8 +142364,8 @@ defExports.inverter = { // should be able to invert movement of enemies
 };
 defExports.hewnDoubleLofi = {
     PARENT: [defExports.genericTank],
-    DANGER: 8,
     LABEL: 'Superior',
+    DANGER: 8,
     GUNS: [{
         POSITION: [17, 3, 1, 0, -5.5, -14, .25],
         PROPERTIES: {
@@ -142266,240 +142976,57 @@ defExports.sniperClockwork = {
         }]
     }]
 };
-defExports.foamBulletSwarm = {
-    PARENT: [defExports.bullet],
-    LABEL: 'Bubble',
-    GUNS: [{
-        POSITION: [1, 4, 1, 0, 0, -45, 1],
-        PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.swarm, g.weak, g.no_recoil, g.half_damage, g.less_damage, g.double_size]),
-            TYPE: defExports.autoSwarm
-        }
-    }, {
-        POSITION: [1, 4, 1, 0, 0, -25, 1.071],
-        PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.swarm, g.weak, g.no_recoil, g.half_damage, g.less_damage, g.double_size]),
-            TYPE: defExports.autoSwarm
-        }
-    }, {
-        POSITION: [1, 4, 1, 0, 0, -5, 1.143],
-        PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.swarm, g.weak, g.no_recoil, g.half_damage, g.less_damage, g.double_size]),
-            TYPE: defExports.autoSwarm
-        }
-    }, {
-        POSITION: [1, 4, 1, 0, 0, 0, 1.214],
-        PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.swarm, g.weak, g.no_recoil, g.half_damage, g.less_damage, g.double_size]),
-            TYPE: defExports.autoSwarm
-        }
-    }, {
-        POSITION: [1, 4, 1, 0, 0, 5, 1.286],
-        PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.swarm, g.weak, g.no_recoil, g.half_damage, g.less_damage, g.double_size]),
-            TYPE: defExports.autoSwarm
-        }
-    }, {
-        POSITION: [1, 4, 1, 0, 0, 25, 1.357],
-        PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.swarm, g.weak, g.no_recoil, g.half_damage, g.less_damage, g.double_size]),
-            TYPE: defExports.autoSwarm
-        }
-    }, {
-        POSITION: [1, 4, 1, 0, 0, 45, 1.429],
-        PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.swarm, g.weak, g.no_recoil, g.half_damage, g.less_damage, g.double_size]),
-            TYPE: defExports.autoSwarm
-        }
-    }, {
-        POSITION: [1, 4, 1, 0, 0, 45, 1.5],
-        PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.swarm, g.weak, g.no_recoil, g.half_damage, g.less_damage, g.double_size]),
-            TYPE: defExports.autoSwarm
-        }
-    }, {
-        POSITION: [1, 4, 1, 0, 0, 25, 1.571],
-        PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.swarm, g.weak, g.no_recoil, g.half_damage, g.less_damage, g.double_size]),
-            TYPE: defExports.autoSwarm
-        }
-    }, {
-        POSITION: [1, 4, 1, 0, 0, 5, 1.643],
-        PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.swarm, g.weak, g.no_recoil, g.half_damage, g.less_damage, g.double_size]),
-            TYPE: defExports.autoSwarm
-        }
-    }, {
-        POSITION: [1, 4, 1, 0, 0, 0, 1.714],
-        PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.swarm, g.weak, g.no_recoil, g.half_damage, g.less_damage, g.double_size]),
-            TYPE: defExports.autoSwarm
-        }
-    }, {
-        POSITION: [1, 4, 1, 0, 0, -5, 1.786],
-        PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.swarm, g.weak, g.no_recoil, g.half_damage, g.less_damage, g.double_size]),
-            TYPE: defExports.autoSwarm
-        }
-    }, {
-        POSITION: [1, 4, 1, 0, 0, -25, 1.857],
-        PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.swarm, g.weak, g.no_recoil, g.half_damage, g.less_damage, g.double_size]),
-            TYPE: defExports.autoSwarm
-        }
-    }, {
-        POSITION: [1, 4, 1, 0, 0, -45, 1.929],
-        PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.swarm, g.weak, g.no_recoil, g.half_damage, g.less_damage, g.double_size]),
-            TYPE: defExports.autoSwarm
-        }
-    }, {
-        POSITION: [1, 4, 1, 0, 0, 160, 1], // 2
-        PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.swarm, g.weak, g.no_recoil, g.half_damage, g.less_damage, g.double_size]),
-            TYPE: defExports.autoSwarm
-        }
-    }, {
-        POSITION: [1, 4, 1, 0, 0, 200, 1.5], // 2.071
-        PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.swarm, g.weak, g.no_recoil, g.half_damage, g.less_damage, g.double_size]),
-            TYPE: defExports.autoSwarm
-        }
-    }]
-};
-defExports.foamBulletBee = {
-    PARENT: [defExports.bullet],
-    LABEL: 'Bubble',
-    GUNS: [{
-        POSITION: [1, 4, 1, 0, 0, -45, 1],
-        PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.swarm, g.hive, g.bees, g.weak, g.no_recoil, g.half_damage, g.less_damage, g.double_size]),
-            TYPE: defExports.beeAI
-        }
-    }, {
-        POSITION: [1, 4, 1, 0, 0, -25, 1.071],
-        PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.swarm, g.hive, g.bees, g.weak, g.no_recoil, g.half_damage, g.less_damage, g.double_size]),
-            TYPE: defExports.beeAI
-        }
-    }, {
-        POSITION: [1, 4, 1, 0, 0, -5, 1.143],
-        PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.swarm, g.hive, g.bees, g.weak, g.no_recoil, g.half_damage, g.less_damage, g.double_size]),
-            TYPE: defExports.beeAI
-        }
-    }, {
-        POSITION: [1, 4, 1, 0, 0, 0, 1.214],
-        PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.swarm, g.hive, g.bees, g.weak, g.no_recoil, g.half_damage, g.less_damage, g.double_size]),
-            TYPE: defExports.beeAI
-        }
-    }, {
-        POSITION: [1, 4, 1, 0, 0, 5, 1.286],
-        PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.swarm, g.hive, g.bees, g.weak, g.no_recoil, g.half_damage, g.less_damage, g.double_size]),
-            TYPE: defExports.beeAI
-        }
-    }, {
-        POSITION: [1, 4, 1, 0, 0, 25, 1.357],
-        PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.swarm, g.hive, g.bees, g.weak, g.no_recoil, g.half_damage, g.less_damage, g.double_size]),
-            TYPE: defExports.beeAI
-        }
-    }, {
-        POSITION: [1, 4, 1, 0, 0, 45, 1.429],
-        PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.swarm, g.hive, g.bees, g.weak, g.no_recoil, g.half_damage, g.less_damage, g.double_size]),
-            TYPE: defExports.beeAI
-        }
-    }, {
-        POSITION: [1, 4, 1, 0, 0, 45, 1.5],
-        PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.swarm, g.hive, g.bees, g.weak, g.no_recoil, g.half_damage, g.less_damage, g.double_size]),
-            TYPE: defExports.beeAI
-        }
-    }, {
-        POSITION: [1, 4, 1, 0, 0, 25, 1.571],
-        PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.swarm, g.hive, g.bees, g.weak, g.no_recoil, g.half_damage, g.less_damage, g.double_size]),
-            TYPE: defExports.beeAI
-        }
-    }, {
-        POSITION: [1, 4, 1, 0, 0, 5, 1.643],
-        PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.swarm, g.hive, g.bees, g.weak, g.no_recoil, g.half_damage, g.less_damage, g.double_size]),
-            TYPE: defExports.beeAI
-        }
-    }, {
-        POSITION: [1, 4, 1, 0, 0, 0, 1.714],
-        PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.swarm, g.hive, g.bees, g.weak, g.no_recoil, g.half_damage, g.less_damage, g.double_size]),
-            TYPE: defExports.beeAI
-        }
-    }, {
-        POSITION: [1, 4, 1, 0, 0, -5, 1.786],
-        PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.swarm, g.hive, g.bees, g.weak, g.no_recoil, g.half_damage, g.less_damage, g.double_size]),
-            TYPE: defExports.beeAI
-        }
-    }, {
-        POSITION: [1, 4, 1, 0, 0, -25, 1.857],
-        PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.swarm, g.hive, g.bees, g.weak, g.no_recoil, g.half_damage, g.less_damage, g.double_size]),
-            TYPE: defExports.beeAI
-        }
-    }, {
-        POSITION: [1, 4, 1, 0, 0, -45, 1.929],
-        PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.swarm, g.hive, g.bees, g.weak, g.no_recoil, g.half_damage, g.less_damage, g.double_size]),
-            TYPE: defExports.beeAI
-        }
-    }, {
-        POSITION: [1, 4, 1, 0, 0, 160, 1], // 2
-        PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.swarm, g.hive, g.bees, g.weak, g.no_recoil, g.half_damage, g.less_damage, g.double_size]),
-            TYPE: defExports.beeAI
-        }
-    }, {
-        POSITION: [1, 4, 1, 0, 0, 200, 1.5], // 2.071
-        PROPERTIES: {
-            AUTOFIRE: true,
-            SHOOT_SETTINGS: combineStats([g.swarm, g.hive, g.bees, g.weak, g.no_recoil, g.half_damage, g.less_damage, g.double_size]),
-            TYPE: defExports.beeAI
-        }
-    }]
-};
+defExports.beeFoamBullet = (() => {
+    let properties = {
+        AUTOFIRE: true,
+        SHOOT_SETTINGS: combineStats([g.swarm, g.hive, g.bees, g.less_reload, g.half_spread, g.meta, g.lower_power, _spd(.4)]),
+        TYPE: [defExports.beeAI, { CAN_GO_OUTSIDE_ROOM: true }],
+        STAT_CALCULATOR: gunCalcNames.swarm
+    };
+    return {
+        PARENT: [defExports.bullet],
+        LABEL: 'Bubble',
+        HAS_NO_RECOIL: true,
+        GUNS: function(out = []) {
+            for (let i = 0; i < 7; i++) out.push({
+                POSITION: [0, 2.5, 1, 0, 0, lerp(-45, 45, i/7), .75 + i/14],
+                PROPERTIES: properties
+            });
+            for (let i = 0; i < 7; i++) out.push({
+                POSITION: [0, 2.5, 1, 0, 0, lerp(45, -45, i/7), .75 + (i + 7)/14],
+                PROPERTIES: properties
+            });
+            return out;
+        }()
+    }
+})();
+defExports.trapFoamBullet = (() => {
+    let properties = {
+        AUTOFIRE: true,
+        SHOOT_SETTINGS: combineStats([g.trap, g.gunner, g.double_reload, g.less_reload, g.half_spread, g.meta, g.lower_power, g.bit_slower]),
+        TYPE: [defExports.trap, {
+            PERSISTS_AFTER_DEATH: true,
+            CAN_GO_OUTSIDE_ROOM: true
+        }],
+        STAT_CALCULATOR: gunCalcNames.trap
+    };
+    return {
+        PARENT: [defExports.bullet],
+        LABEL: 'Bubble',
+        HAS_NO_RECOIL: true,
+        GUNS: function(out = []) {
+            for (let i = 0; i < 7; i++) out.push({
+                POSITION: [0, 2.5, 1, 0, 0, lerp(-45, 45, i/7), .75 + i/14],
+                PROPERTIES: properties
+            });
+            for (let i = 0; i < 7; i++) out.push({
+                POSITION: [0, 2.5, 1, 0, 0, lerp(45, -45, i/7), .75 + (i + 7)/14],
+                PROPERTIES: properties
+            });
+            return out;
+        }()
+    }
+})();
 defExports.randomizer = {
     PARENT: [defExports.genericTank],
     LABEL: 'Randomizer',
@@ -142507,10 +143034,14 @@ defExports.randomizer = {
     GUNS: [{
         POSITION: [10, 10, 1.2, 8, 0, 0, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.mach, g.mach_smaller, g.half_reload, g.one_third_reload]),
+            SHOOT_SETTINGS: combineStats([g.basic, g.mach, g.mach_smaller, g.less_reload, g.one_fourth_reload]),
             TYPE: defExports.bullet,
             ON_FIRE: function (gun, gunInfo) {
-                fireRandom(gun, [Class.foamBullet, Class.foamBulletSwarm, Class.foamBulletBee]);
+                fireRandom(gun, [
+                    Class.foamBullet,
+                    Class.beeFoamBullet,
+                    Class.trapFoamBullet
+                ]);
             }
         }
     }]
@@ -151590,8 +152121,7 @@ defExports.squad = {
     TURRETS: ((out = []) => {
         for (let i = 0; i < 4; i++) {
             let turretType = ['miniHiveShooter', 'littleSkimmer', 'destroyer', 'multishot'][i];
-            let stats = [[g.half_reload], [g.blank], [g.blank], [g.blank]][i];
-            defExports[`squad${turretType}`] = createTurret(defExports[turretType], { stats: stats });
+            defExports[`squad${turretType}`] = createTurret(defExports[turretType]);
             out.push({
                 POSITION: [10, 8, 0, 90 * i, 190, 0],
                 TYPE: defExports[`squad${turretType}`]
@@ -152427,7 +152957,7 @@ defExports.rotaryGuard = makeRotary({
 defExports.rotaryGunner = makeRotary(defExports.gunner);
 defExports.rotaryCruiser = makeRotary(defExports.cruiser);
 defExports.homingTwin = makeHoming(defExports.twin);
-defExports.autoHomingTwin = makeHoming(defExports.autoTwin);
+defExports.autoHomingTwin = makeAuto(cloneWithSettings(defExports.homingTwin, { PROPS: [] }), { color: 238 });
 defExports.homingGunner = makeHoming(defExports.gunner);
 defExports.colonyCeption = makeCeption(defExports.colony, { label: 'Coloception' });
 defExports.homingAres = makeHoming(defExports.aresTank, 'Homing Ares');
@@ -152917,9 +153447,7 @@ defExports.matulaTree6 = {
     PARENT: [defExports.genericTank],
     LABEL: 'Matula Tree 6',
     DANGER: 8,
-    BODY: {
-        ACCELERATION: base.ACCEL * .8
-    },
+    BODY: { ACCELERATION: base.ACCEL * .8 },
     GUNS: [{
         POSITION: [18, 4, 1, 17, 0, 0, 0],
         PROPERTIES: {
@@ -153668,12 +154196,11 @@ defExports.scalpelBullet = {
         POSITION: [28, 6, 1, -14, 0, 240, 0]
     }, ...((out = []) => {
         for (let i = 0; i < 6; i++) out.push({
-            POSITION: [2, 12, 1, 0, 0, 60 * i, 100],
+            POSITION: [2, 12, 1, 0, 0, 60 * i],
             PROPERTIES: {
                 SHOOT_SETTINGS: combineStats([g.basic, g.skim, g.gunner]),
-                TYPE: [defExports.surgeonBarrel, {
-                    PERSISTS_AFTER_DEATH: true
-                }],
+                TYPE: [defExports.surgeonBarrel, { PERSISTS_AFTER_DEATH: true }],
+                CAN_SHOOT: false,
                 SHOOT_ON_DEATH: true
             }
         });
@@ -153684,14 +154211,10 @@ defExports.scalpel = {
     PARENT: [defExports.genericTank],
     LABEL: 'Scalpel',
     DANGER: 8,
-    BODY: {
-        FOV: base.FOV * 1.05
-    },
+    BODY: { FOV: base.FOV * 1.05 },
     GUNS: [{
         POSITION: [8, 8, 1, 13, 0, 0, 0],
-        PROPERTIES: {
-            SKIN: 3
-        }
+        PROPERTIES: { SKIN: 3 }
     }, {
         POSITION: [17, 13, 1, 0, 0, 0, 0],
         PROPERTIES: {
@@ -153716,14 +154239,10 @@ defExports.trepanner = {
     PARENT: [defExports.genericTank],
     LABEL: 'Trepanner',
     DANGER: 8,
-    BODY: {
-        FOV: base.FOV * 1.05
-    },
+    BODY: { FOV: base.FOV * 1.05 },
     GUNS: [{
         POSITION: [8, 8, 1, 18, 0, 0, 0],
-        PROPERTIES: {
-            SKIN: 3
-        }
+        PROPERTIES: { SKIN: 3 }
     }, {
         POSITION: [21, 14, 1, 0, 0, 0, 0],
         PROPERTIES: {
@@ -153747,9 +154266,7 @@ defExports.naniteBarrel = {
         POSITION: [4, 6, 0.8, 14, 0, 0, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.swarm, g.less_reload]),
-            TYPE: [defExports.bee, {
-                CAN_GO_OUTSIDE_ROOM: true
-            }],
+            TYPE: [defExports.bee, { CAN_GO_OUTSIDE_ROOM: true }],
             STAT_CALCULATOR: gunCalcNames.trap,
             AUTOFIRE: true
         }
@@ -153757,9 +154274,7 @@ defExports.naniteBarrel = {
         POSITION: [4, 6, 0.8, 14, 0, 180, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.swarm, g.less_reload]),
-            TYPE: [defExports.bee, {
-                CAN_GO_OUTSIDE_ROOM: true
-            }],
+            TYPE: [defExports.bee, { CAN_GO_OUTSIDE_ROOM: true }],
             STAT_CALCULATOR: gunCalcNames.trap,
             AUTOFIRE: true
         }
@@ -153772,39 +154287,35 @@ defExports.naniteBullet = {
     GUNS: [{
         POSITION: [28, 6, 1, -14, 0, 180, 0]
     }, {
-        POSITION: [2, 12, 1, 0, 0, 0, 100],
+        POSITION: [2, 12, 1, 0, 0, 0, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.skim, g.gunner]),
-            TYPE: [defExports.naniteBarrel, {
-                PERSISTS_AFTER_DEATH: true
-            }],
+            TYPE: [defExports.naniteBarrel, { PERSISTS_AFTER_DEATH: true }],
+            CAN_SHOOT: false,
             SHOOT_ON_DEATH: true
         }
     }, {
-        POSITION: [2, 12, 1, 0, 0, 90, 100],
+        POSITION: [2, 12, 1, 0, 0, 90, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.skim, g.gunner]),
-            TYPE: [defExports.naniteBarrel, {
-                PERSISTS_AFTER_DEATH: true
-            }],
+            TYPE: [defExports.naniteBarrel, { PERSISTS_AFTER_DEATH: true }],
+            CAN_SHOOT: false,
             SHOOT_ON_DEATH: true
         }
     }, {
-        POSITION: [2, 12, 1, 0, 0, 180, 100],
+        POSITION: [2, 12, 1, 0, 0, 180, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.skim, g.gunner]),
-            TYPE: [defExports.naniteBarrel, {
-                PERSISTS_AFTER_DEATH: true
-            }],
+            TYPE: [defExports.naniteBarrel, { PERSISTS_AFTER_DEATH: true }],
+            CAN_SHOOT: false,
             SHOOT_ON_DEATH: true
         }
     }, {
-        POSITION: [2, 12, 1, 0, 0, 270, 100],
+        POSITION: [2, 12, 1, 0, 0, 270, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.skim, g.gunner]),
-            TYPE: [defExports.naniteBarrel, {
-                PERSISTS_AFTER_DEATH: true
-            }],
+            TYPE: [defExports.naniteBarrel, { PERSISTS_AFTER_DEATH: true }],
+            CAN_SHOOT: false,
             SHOOT_ON_DEATH: true
         }
     }]
@@ -153813,14 +154324,10 @@ defExports.nanite = {
     PARENT: [defExports.genericTank],
     LABEL: 'Nanite',
     DANGER: 8,
-    BODY: {
-        FOV: base.FOV * 1.05
-    },
+    BODY: { FOV: base.FOV * 1.05 },
     GUNS: [{
         POSITION: [8, 8, 1, 13, 0, 0, 0],
-        PROPERTIES: {
-            SKIN: 3
-        }
+        PROPERTIES: { SKIN: 3 }
     }, {
         POSITION: [12, 13.5, -1.2, 5, 0, 0, 0],
         PROPERTIES: {
@@ -156226,56 +156733,54 @@ defExports.ambystom = {
     PARENT: [defExports.genericTank],
     LABEL: 'Ambystom',
     DANGER: 8,
-    BODY: {
-        ACCELERATION: base.ACCEL * .8
-    },
+    BODY: { ACCELERATION: base.ACCEL * .8 },
     GUNS: [{
-        POSITION: [16, 4, 1, 0, -1, -45 + 180, .75],
+        POSITION: [16, 4, 1, 0, -1.6, 140, .75],
         PROPERTIES: axolotlProps
     }, {
-        POSITION: [17.5, 4, 1, 0, -1.75, -30 + 180, .5],
+        POSITION: [17.5, 4, 1, 0, -2.4, 155, .5],
         PROPERTIES: axolotlProps
     }, {
-        POSITION: [19, 4, 1, 0, -2, -15 + 180, .25],
+        POSITION: [19, 4, 1, 0, -3, 170, .25],
         PROPERTIES: axolotlProps
     }, {
-        POSITION: [16, 4, 1, 0, 1, 45 + 180, .75],
+        POSITION: [16, 4, 1, 0, 1.6, 220, .75],
         PROPERTIES: axolotlProps
     }, {
-        POSITION: [17.5, 4, 1, 0, 1.75, 30 + 180, .5],
+        POSITION: [17.5, 4, 1, 0, 2.4, 205, .5],
         PROPERTIES: axolotlProps
     }, {
-        POSITION: [19, 4, 1, 0, 2, 15 + 180, .25],
+        POSITION: [19, 4, 1, 0, 3, 190, .25],
         PROPERTIES: axolotlProps
     }, {
-        POSITION: [13, 8.5, 1.25, 8, 0, 180, 0],
+        POSITION: [12.75, 8, 1, 8, 0, 180, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.spread1, g.flank]),
+            SHOOT_SETTINGS: combineStats([g.basic, g.spread1, g.double]),
             TYPE: defExports.bullet,
             LABEL: 'Primary'
         }
     }, {
         POSITION: [12, 3.5, 1, 0, 7.25, 0, .5],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.pure_gunner, g.fast, g.flank]),
+            SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.pure_gunner, g.fast, g.double]),
             TYPE: defExports.bullet
         }
     }, {
         POSITION: [12, 3.5, 1, 0, -7.25, 0, .75],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.pure_gunner, g.fast, g.flank]),
+            SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.pure_gunner, g.fast, g.double]),
             TYPE: defExports.bullet
         }
     }, {
         POSITION: [16, 3.5, 1, 0, 3.75, 0, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.pure_gunner, g.fast, g.flank]),
+            SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.pure_gunner, g.fast, g.double]),
             TYPE: defExports.bullet
         }
     }, {
         POSITION: [16, 3.5, 1, 0, -3.75, 0, .25],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.pure_gunner, g.fast, g.flank]),
+            SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.pure_gunner, g.fast, g.double]),
             TYPE: defExports.bullet
         }
     }]
@@ -160660,9 +161165,7 @@ defExports.newInsanityCannon = {
                 PROPERTIES: {
                     SHOOT_SETTINGS: combineStats(newRailgunStats),
                     WAIT_TO_CYCLE: true,
-                    TYPE: [defExports.bullet, {
-                        MOTION_TYPE: 'accelerate'
-                    }],
+                    TYPE: [defExports.bullet, { MOTION_TYPE: 'accelerate' }],
                     COLOR: (() => {
                         if (i === 0) return 16;
                         if (i === 5) return 12;
@@ -162230,18 +162733,28 @@ defExports.steamloller = {
         FOV: base.FOV * 1.35
     },
     GUNS: ((out = []) => {
-        for (let i = 0; i < 12; i++) out.push({
-            POSITION: [24, 8, 1, 0, 0, 360 / 12 * i + 1 / 12, 0]
+        for (let i = 0; i < 6; i++) out.push({
+            POSITION: [24, 8, 1, 0, 0, 60 * (i + .5), 0]
         }, {
-            POSITION: [10, 14, 1, 22, 0, 360 / 12 * i + 1 / 12, 0],
+            POSITION: [10, 14, 1, 22, 0, 60 * (i + .5), .5],
             PROPERTIES: {
                 SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.destroy, g.steam, g.sniper]),
                 TYPE: defExports.bullet
             }
         }, {
-            POSITION: [5, 8, -1.6, 8, 0, 360 / 12 * i + 1 / 12, 0]
+            POSITION: [5, 8, -1.6, 8, 0, 60 * (i + .5), 0]
         });
-
+        for (let i = 0; i < 6; i++) out.push({
+            POSITION: [24, 8, 1, 0, 0, 60 * i, 0]
+        }, {
+            POSITION: [10, 14, 1, 22, 0, 60 * i, 0],
+            PROPERTIES: {
+                SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.destroy, g.steam, g.sniper]),
+                TYPE: defExports.bullet
+            }
+        }, {
+            POSITION: [5, 8, -1.6, 8, 0, 60 * i, 0]
+        });
         return out;
     })()
 };
@@ -162569,11 +163082,11 @@ defExports.sporulator = {
     PARENT: [defExports.genericTank],
     LABEL: 'Sporulator',
     DANGER: 7,
-    TOOLTIP: "Whenever you kill food, minions, or tanks: release a cloud of projectiles at that location.",
     BODY: {
         FOV: base.FOV * 1.1,
         ACCELERATION: base.ACCEL * .9
     },
+    TOOLTIP: "Whenever you kill food, minions, or tanks: release a cloud of projectiles at that location.",
     GUNS: [{
         POSITION: [19, 5.5, 1, 0, 0, 0, 0],
         PROPERTIES: {
@@ -162584,35 +163097,29 @@ defExports.sporulator = {
         POSITION: [13, 8, 1.5, 0, 0, 0, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.trap, g.more_range, g.less_spread, g.bigger, g.bigger, g.no_recoil]),
-            TYPE: [defExports.trap, {
-                MOTION_TYPE: 'decelfast'
-            }],
+            TYPE: [defExports.trap, { MOTION_TYPE: ['glide', { DAMP: .02 }] }],
             STAT_CALCULATOR: gunCalcNames.trap,
             MAX_CHILDREN: 90,
             DESTROY_OLDEST_CHILD: true
         }
     }],
     TURRETS: genSporeTurrets(),
-    ON_KILL: function (me, them) {
-        spore(me, them, 1, 3)
-    }
+    ON_KILL: (me, them) => spore(me, them, 1, 3)
 };
 defExports.sheeppolypore = {
     PARENT: [defExports.genericTank],
     LABEL: 'Sheep Polypore',
     DANGER: 8,
-    TOOLTIP: "Whenever you kill food, minions, or tanks: release a cloud of projectiles at that location.",
     BODY: {
         FOV: base.FOV * 1.1,
         ACCELERATION: base.ACCEL * .9
     },
+    TOOLTIP: "Whenever you kill food, minions, or tanks: release a cloud of projectiles at that location.",
     GUNS: [{
         POSITION: [15, 10, 1.5, 0, 0, 0, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.trap, g.more_range, g.less_spread, g.bigger, g.bigger, g.no_recoil]),
-            TYPE: [defExports.trap, {
-                MOTION_TYPE: 'decelfast'
-            }],
+            TYPE: [defExports.trap, { MOTION_TYPE: ['glide', { DAMP: .02 }] }],
             STAT_CALCULATOR: gunCalcNames.trap,
             DESTROY_OLDEST_CHILD: true,
             MAX_CHILDREN: 45,
@@ -162621,8 +163128,7 @@ defExports.sheeppolypore = {
         POSITION: [8, 11, .6, 8, 0, 0, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.swarm, g.no_recoil, g.less_reload, g.less_reload, g.less_reload]),
-            TYPE: [defExports.swarm, {
-            }],
+            TYPE: defExports.swarm,
             DESTROY_OLDEST_CHILD: true,
             SYNCS_SKILLS: true,
             STAT_CALCULATOR: gunCalcNames.drone,
@@ -162631,7 +163137,7 @@ defExports.sheeppolypore = {
         }
     }],
     TURRETS: genSporeTurrets(),
-    ON_KILL: function (me, them) {
+    ON_KILL: function(me, them) {
         spore(me, them, 0, 2)
         spore(me, them, 1, 3)
     }
@@ -162640,11 +163146,11 @@ defExports.porcini = {
     PARENT: [defExports.genericTank],
     LABEL: 'Porcini',
     DANGER: 8,
-    TOOLTIP: "Whenever you kill food, minions, or tanks: release a cloud of projectiles at that location.",
     BODY: {
         FOV: base.FOV * 1.1,
         ACCELERATION: base.ACCEL * .9
     },
+    TOOLTIP: "Whenever you kill food, minions, or tanks: release a cloud of projectiles at that location.",
     GUNS: [{
         POSITION: [24, 8, 1, 0, 0, 0, 0],
         PROPERTIES: {
@@ -162666,19 +163172,17 @@ defExports.porcini = {
         }
     }],
     TURRETS: genSporeTurrets(),
-    ON_KILL: function (me, them) {
-        spore(me, them, 3, 3)
-    }
+    ON_KILL: (me, them) => spore(me, them, 3, 3)
 };
 defExports.flyamanita = {
     PARENT: [defExports.genericTank],
     LABEL: 'Fly Amanita',
     DANGER: 8,
-    TOOLTIP: "Whenever you kill food, minions, or tanks: release a cloud of projectiles at that location.",
     BODY: {
         FOV: base.FOV * 1.1,
         ACCELERATION: base.ACCEL * .9
     },
+    TOOLTIP: "Whenever you kill food, minions, or tanks: release a cloud of projectiles at that location.",
     GUNS: [{
         POSITION: [19, 5.5, 1, 0, 0, 0, 0],
         PROPERTIES: {
@@ -162691,21 +163195,15 @@ defExports.flyamanita = {
         POSITION: [13, 8, 1.5, 0, 0, 0, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.trap, g.more_range, g.less_spread, g.bigger, g.bigger]),
-            TYPE: [defExports.trap, {
-                MOTION_TYPE: 'decelfast'
-            }],
+            TYPE: [defExports.trap, { MOTION_TYPE: ['glide', { DAMP: .02 }] }],
             STAT_CALCULATOR: gunCalcNames.trap
         }
     }],
     TURRETS: [...genSporeTurrets(), {
         POSITION: [10, 0, 0, 0, 0, 1],
-        TYPE: [defExports.eggBossCircleProp, {
-            COLOR: 238
-        }]
+        TYPE: [defExports.eggBossCircleProp, { COLOR: 238 }]
     }],
-    ON_KILL: function (me, them) {
-        spore(me, them, 0, 5)
-    }
+    ON_KILL: (me, them) => spore(me, them, 0, 5)
 };
 defExports.omnimancer = {
     PARENT: [defExports.genericTank],
@@ -162739,19 +163237,17 @@ defExports.omnimancer = {
         }
     }],
     TURRETS: genSporeTurrets(),
-    ON_KILL: function (me, them) {
-        spore(me, them, 0, 1)
-    }
+    ON_KILL: (me, them) => spore(me, them, 0, 1)
 };
 defExports.twinSporulator = {
     PARENT: [defExports.genericTank],
     LABEL: 'Twin Sporulator',
     DANGER: 8,
-    TOOLTIP: "Whenever you kill food, minions, or tanks: release a cloud of projectiles at that location.",
     BODY: {
         FOV: base.FOV * 1.1,
         ACCELERATION: base.ACCEL * .9
     },
+    TOOLTIP: "Whenever you kill food, minions, or tanks: release a cloud of projectiles at that location.",
     GUNS: [{
         POSITION: [19, 5.5, 1, 0, 6.5, 0, 0],
         PROPERTIES: {
@@ -162764,11 +163260,9 @@ defExports.twinSporulator = {
         POSITION: [3, 7, 1.6, 13.5, 6.5, 0, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.trap, g.twin, g.less_spread, g.bigger, g.bigger, g.no_recoil]),
-            TYPE: [defExports.trap, {
-                MOTION_TYPE: 'decelfast'
-            }],
+            TYPE: [defExports.trap, { MOTION_TYPE: ['glide', { DAMP: .02 }] }],
             STAT_CALCULATOR: gunCalcNames.trap,
-            MAX_CHILDREN: 90,
+            MAX_CHILDREN: 45,
             DESTROY_OLDEST_CHILD: true
         }
     }, {
@@ -162783,26 +163277,27 @@ defExports.twinSporulator = {
         POSITION: [3, 7, 1.6, 13.5, -6.5, 0, .5],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.trap, g.twin, g.less_spread, g.bigger, g.bigger, g.no_recoil]),
-            TYPE: [defExports.trap, {
-                MOTION_TYPE: 'decelfast'
-            }],
-            STAT_CALCULATOR: gunCalcNames.trap
+            TYPE: [defExports.trap, { MOTION_TYPE: ['glide', { DAMP: .02 }] }],
+            STAT_CALCULATOR: gunCalcNames.trap,
+            MAX_CHILDREN: 45,
+            DESTROY_OLDEST_CHILD: true
         }
     }],
     TURRETS: genSporeTurrets(),
-    ON_KILL: function (me, them) {
+    ON_KILL: function(me, them) {
         spore(me, them, 2, 3)
+        spore(me, them, 5, 3)
     }
 };
 defExports.offenseShroom = {
     PARENT: [defExports.genericTank],
     LABEL: 'Offense Shroom',
     DANGER: 8,
-    TOOLTIP: "Whenever you kill food, minions, or tanks: release a cloud of projectiles at that location.",
     BODY: {
         FOV: base.FOV * 1.1,
         ACCELERATION: base.ACCEL * .9
     },
+    TOOLTIP: "Whenever you kill food, minions, or tanks: release a cloud of projectiles at that location.",
     GUNS: [{
         POSITION: [19, 5.5, 1, 0, 0, 0, 0],
         PROPERTIES: {
@@ -162813,9 +163308,7 @@ defExports.offenseShroom = {
         POSITION: [13, 8, 1.5, 0, 0, 0, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.trap, g.more_range, g.less_spread, g.bigger, g.bigger, g.no_recoil]),
-            TYPE: [defExports.trap, {
-                MOTION_TYPE: 'decelfast'
-            }],
+            TYPE: [defExports.trap, { MOTION_TYPE: ['glide', { DAMP: .02 }] }],
             STAT_CALCULATOR: gunCalcNames.trap
         }
     }, {
@@ -162834,19 +163327,17 @@ defExports.offenseShroom = {
         }
     }],
     TURRETS: genSporeTurrets(),
-    ON_KILL: function (me, them) {
-        spore(me, them, 4, 1)
-    }
+    ON_KILL: (me, them) => spore(me, them, 4, 1)
 };
 defExports.puffball = {
     PARENT: [defExports.genericTank],
     LABEL: 'Puffball',
     DANGER: 8,
-    TOOLTIP: "Whenever you kill food, minions, or tanks: release a cloud of projectiles at that location.",
     BODY: {
         FOV: base.FOV * 1.1,
         ACCELERATION: base.ACCEL * .9
     },
+    TOOLTIP: "Whenever you kill food, minions, or tanks: release a cloud of projectiles at that location.",
     GUNS: [{
         POSITION: [14.5, 5.5, 1, 0, 0, 0, 0],
         PROPERTIES: {
@@ -162857,41 +163348,33 @@ defExports.puffball = {
         POSITION: [13, 11, 1.5, 0, 0, 0, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.trap, g.more_range, g.less_spread, g.bigger, g.bigger, g.no_recoil]),
-            TYPE: [defExports.trap, {
-                MOTION_TYPE: 'decelfast'
-            }],
+            TYPE: [defExports.trap, { MOTION_TYPE: ['glide', { DAMP: .02 }] }],
             STAT_CALCULATOR: gunCalcNames.trap,
             MAX_CHILDREN: 150,
             DESTROY_OLDEST_CHILD: true
         }
     }],
     TURRETS: genSporeTurrets(),
-    ON_KILL: function (me, them) {
-        spore(me, them, 1, 5)
-    }
+    ON_KILL: (me, them) => spore(me, them, 1, 5)
 };
 defExports.chagaTrap = {
     PARENT: [defExports.trap],
-    MOTION_TYPE: 'decelfast',
+    MOTION_TYPE: ['glide', { DAMP: .02 }],
     TURRETS: [{
         POSITION: [10, 0, 0, 0, 0, 1],
-        TYPE: [defExports.eggBossCircleProp, {
-            COLOR: 217
-        }]
+        TYPE: [defExports.eggBossCircleProp, { COLOR: 217 }]
     }],
-    ON_DEALT_DAMAGE: (me, them) => {
-        ice(them, 1, 0.85);
-    }
+    ON_DEALT_DAMAGE: (me, them) => ice(them, 1, .85)
 };
 defExports.chaga = {
     PARENT: [defExports.genericTank],
     LABEL: 'Chaga',
     DANGER: 8,
-    TOOLTIP: "Whenever you kill food, minions, or tanks: release a cloud of projectiles at that location.",
     BODY: {
         FOV: base.FOV * 1.1,
         ACCELERATION: base.ACCEL * .9
     },
+    TOOLTIP: "Whenever you kill food, minions, or tanks: release a cloud of projectiles at that location.",
     GUNS: [{
         POSITION: [19, 5.5, 1, 0, 0, 0, 0],
         PROPERTIES: {
@@ -162909,38 +163392,30 @@ defExports.chaga = {
         }
     }, {
         POSITION: [12.5, 5.15, 1, 0, 0, 0, 0],
-        PROPERTIES: {
-            COLOR: 217
-        }
+        PROPERTIES: { COLOR: 217 }
     }],
-    PROPS: [makeAura(217)],
     TURRETS: genSporeTurrets(),
-    ON_KILL: function (me, them) {
-        spore(me, them, 1, 3)
-    }
+    PROPS: [makeAura(217)],
+    ON_KILL: (me, them) => spore(me, them, 1, 3)
 };
 defExports.woolymilkcapTrap = {
     PARENT: [defExports.trap],
-    MOTION_TYPE: 'decelfast',
+    MOTION_TYPE: ['glide', { DAMP: .02 }],
     TURRETS: [{
         POSITION: [10, 0, 0, 0, 0, 1],
-        TYPE: [defExports.eggBossCircleProp, {
-            COLOR: 31
-        }]
+        TYPE: [defExports.eggBossCircleProp, { COLOR: 31 }]
     }],
-    ON_DEALT_DAMAGE: (me, them) => {
-        poison(me, them, 1, 0.85);
-    }
+    ON_DEALT_DAMAGE: (me, them) => poison(me, them, 1, .85)
 };
 defExports.woolymilkcap = {
     PARENT: [defExports.genericTank],
     LABEL: 'Wooly Milk Cap',
     DANGER: 8,
-    TOOLTIP: "Whenever you kill food, minions, or tanks: release a cloud of projectiles at that location.",
     BODY: {
         FOV: base.FOV * 1.1,
         ACCELERATION: base.ACCEL * .9
     },
+    TOOLTIP: "Whenever you kill food, minions, or tanks: release a cloud of projectiles at that location.",
     GUNS: [{
         POSITION: [19, 5.5, 1, 0, 0, 0, 0],
         PROPERTIES: {
@@ -162958,15 +163433,11 @@ defExports.woolymilkcap = {
         }
     }, {
         POSITION: [12.5, 5.15, 1, 0, 0, 0, 0],
-        PROPERTIES: {
-            COLOR: 31
-        }
+        PROPERTIES: { COLOR: 31 }
     }],
     PROPS: [makeAura(31)],
     TURRETS: genSporeTurrets(),
-    ON_KILL: function (me, them) {
-        spore(me, them, 1, 3)
-    }
+    ON_KILL: (me, them) => spore(me, them, 1, 3)
 };
 defExports.bisector = {
     PARENT: [defExports.genericTank],
@@ -163589,9 +164060,7 @@ defExports.shankSplitter = {
             POSITION: [0, 10.5, 1.2, 7, 0, 15 * i, 0],
             PROPERTIES: {
                 SHOOT_SETTINGS: combineStats([g.basic, g.bar_split]),
-                TYPE: [defExports.shankMissile, {
-                    PERSISTS_AFTER_DEATH: true,
-                }],
+                TYPE: [defExports.shankMissile, { PERSISTS_AFTER_DEATH: true }],
                 STAT_CALCULATOR: gunCalcNames.swarm,
                 AUTOFIRE: true
             }
@@ -164518,7 +164987,7 @@ defExports.fart = {
         POSITION: [2, 12, 1.1, 18, 0, 180, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.trap, g.block, g.more_range]),
-            TYPE: defExports.oldBlock,
+            TYPE: defExports.block,
             STAT_CALCULATOR: gunCalcNames.trap
         }
     }]
@@ -164608,7 +165077,7 @@ defExports.flankEngineer = {
         POSITION: [2, 14, 1.3, 18, 0, 180, 0],
         PROPERTIES: engiGunInfo({
             stats: [g.more_range],
-            pillbox: defExports.oldPillbox
+            pillbox: defExports.pillbox
         })
     }, {
         POSITION: [5, 14, 1, 7, 0, 180, 0]
@@ -164636,7 +165105,7 @@ defExports.flankMailman = {
         POSITION: [2, 12, -1.4, 18, 0, 180, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.trap, g.block, g.mailman, g.more_range]),
-            TYPE: defExports.oldSplitBlock,
+            TYPE: defExports.splitBlock,
             MAX_CHILDREN: 12,
             DESTROY_OLDEST_CHILD: true
         }
@@ -164664,7 +165133,7 @@ defExports.flankPlanter = {
         POSITION: [2, 16.8, 1.1, 18, 0, 180, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.trap, g.block, g.planter, g.more_range]),
-            TYPE: defExports.oldBlock,
+            TYPE: defExports.block,
             STAT_CALCULATOR: gunCalcNames.trap
         }
     }]
@@ -165912,41 +166381,41 @@ defExports.fuckahedron = {
 };
 defExports.poltergust3000Bullet = {
     PARENT: [defExports.bullet],
-    FACING_TYPE: ['autospin', { SPEED: .075 }],
+    CONTROLLERS: ['nearestDifferentMaster'],
     INDEPENDENT: true,
-    CONTROLLERS: ['alwaysFire', 'nearestDifferentMaster'],
+    FACING_TYPE: ['autospin', { SPEED: .075 }],
     GUNS: [{
         POSITION: [6, 11, 1.2, 8, 0, 60, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.drone, g.over, g.meta, g.low_power, g.double_reload]),
+            SHOOT_SETTINGS: combineStats([g.drone, g.over, g.meta, g.low_power, g.triple_reload]),
             TYPE: defExports.drone,
             AUTOFIRE: true,
             SYNCS_SKILLS: true,
             STAT_CALCULATOR: gunCalcNames.drone,
             WAIT_TO_CYCLE: true,
-            MAX_CHILDREN: 3
+            MAX_CHILDREN: 1
         }
     }, {
         POSITION: [6, 11, 1.2, 8, 0, 180, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.drone, g.over, g.meta, g.low_power, g.double_reload]),
+            SHOOT_SETTINGS: combineStats([g.drone, g.over, g.meta, g.low_power, g.triple_reload]),
             TYPE: defExports.drone,
             AUTOFIRE: true,
             SYNCS_SKILLS: true,
             STAT_CALCULATOR: gunCalcNames.drone,
             WAIT_TO_CYCLE: true,
-            MAX_CHILDREN: 3
+            MAX_CHILDREN: 1
         }
     }, {
         POSITION: [6, 11, 1.2, 8, 0, 300, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.drone, g.over, g.meta, g.low_power, g.double_reload]),
+            SHOOT_SETTINGS: combineStats([g.drone, g.over, g.meta, g.low_power, g.triple_reload]),
             TYPE: defExports.drone,
             AUTOFIRE: true,
             SYNCS_SKILLS: true,
             STAT_CALCULATOR: gunCalcNames.drone,
             WAIT_TO_CYCLE: true,
-            MAX_CHILDREN: 3
+            MAX_CHILDREN: 1
         }
     }],
     TURRETS: [{
@@ -165960,33 +166429,41 @@ defExports.poltergust3000Bullet = {
         TYPE: defExports.bansheeGun
     }]
 };
+defExports.bansheeGunProp = {
+    FACING_TYPE: 'toBond',
+    GUNS: [{ POSITION: [26, 10, 1, 0, 0, 0, 0] }]
+};
+defExports.candleProp = {
+    FACING_TYPE: 'toBond',
+    GUNS: [{
+        POSITION: [6, 11, 1.2, 8, 0, 60, 0]
+    }, {
+        POSITION: [6, 11, 1.2, 8, 0, 300, 0]
+    }],
+    TURRETS: [{
+        POSITION: [10, 8, 0, 0, 0, 0],
+        TYPE: defExports.bansheeGunProp
+    }]
+};
 defExports.poltergust3000 = {
     PARENT: [defExports.genericTank],
     LABEL: 'Poltergust 3000',
     DANGER: 8,
-    QUOTE: `“LUUUIIIGIIII!!!”`,
     BODY: {
         ACCELERATION: base.ACCEL * .7,
         SPEED: base.SPEED * .8
     },
+    QUOTE: `“LUUUIIIGIIII!!!”`,
     GUNS: [{
-        POSITION: [3, 5.5, 1.2, 13, -15.588, 60, 0]
-    }, {
-        POSITION: [3, 5.5, 1.2, 13, 15.588, -60, 0]
-    }, {
-        POSITION: [28.5, 2.5, 1, 0, 0, 0, 0]
-    }, {
-        POSITION: [5, 5, 1, 19.5, 0, 0, 0],
-        PROPERTIES: { SKIN: 3 }
-    }, {
-        POSITION: [10, 10, 1, 13, 0, 0, 0],
-        PROPERTIES: { SKIN: 3 }
-    }, {
         POSITION: [18, 12, 1, 0, 0, 0, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.intercept]),
             TYPE: defExports.poltergust3000Bullet
         }
+    }],
+    TURRETS: [{
+        POSITION: [8.35, 18, 0, 0, 0, 0],
+        TYPE: defExports.candleProp
     }]
 };
 makeCephalopod('flammenwerfer', 'Flammenwerfer', {
@@ -166574,196 +167051,141 @@ defExports.voidBoomer = {
     COLOR: 9,
     HAS_NO_RECOIL: true,
 };
-defExports.orbitalstrikep1 = {
+
+defExports.orbitalStrikeInsigniaA = {
     SHAPE: 307,
-    CONTROLLERS: ['reverseSpin'],
     COLOR: 8,
-},
-    defExports.orbitalstrikep2 = {
-        SHAPE: 307,
-        CONTROLLERS: ['spin'],
-        COLOR: 8,
-    },
-    defExports.orbitalstrikep3 = {
-        CONTROLLERS: ['reverseSpin'],
-        SHAPE: 308,
-        COLOR: 8,
-        TURRETS: [{
-            POSITION: [17.5, 0, 0, 45, 361, 0],
-            TYPE: [defExports.orbitalstrikep1],
-        }, {
-            POSITION: [17.5, 0, 0, 45, 361, 0],
-            TYPE: [defExports.orbitalstrikep2],
-        }, {
-            POSITION: [12.5, 0, 0, 0, 361, 0],
-            TYPE: [defExports.orbitalstrikep1],
-        }, {
-            POSITION: [12.5, 0, 0, 0, 361, 0],
-            TYPE: [defExports.orbitalstrikep2],
-        },],
-    };
-defExports.orbitalstrikep4 = {
+    CONTROLLERS: ['reverseSpin']
+};
+defExports.orbitalStrikeInsigniaB = {
+    SHAPE: 307,
+    COLOR: 8,
+    CONTROLLERS: ['spin']
+};
+defExports.orbitalStrikeInsigniaC = {
     CONTROLLERS: ['reverseSpin'],
     SHAPE: 308,
     COLOR: 8,
     TURRETS: [{
-        POSITION: [10, 0, 0, 0, 361, 0],
-        TYPE: [defExports.orbitalstrikep3],
+        POSITION: [17.5, 0, 0, 45, 361, 0],
+        TYPE: defExports.orbitalStrikeInsigniaA
+    }, {
+        POSITION: [17.5, 0, 0, 45, 361, 0],
+        TYPE: defExports.orbitalStrikeInsigniaB
     }, {
         POSITION: [12.5, 0, 0, 0, 361, 0],
-        TYPE: [defExports.orbitalstrikep1],
+        TYPE: defExports.orbitalStrikeInsigniaA
     }, {
         POSITION: [12.5, 0, 0, 0, 361, 0],
-        TYPE: [defExports.orbitalstrikep2],
-    },],
+        TYPE: defExports.orbitalStrikeInsigniaB
+    }]
 };
-defExports.orbitalstrikebullet = {
-    PARENT: [defExports.bullet],
-    PERSISTS_AFTER_DEATH: true,
-    GO_THRU_OBSTACLES: true,
-    LAYER: 21
-};
-defExports.orbitalstrikeinsignia = {
-    PARENT: [defExports.bullet],
-    PROPS: [makeAura(8)],
-    LAYER: 21,
+defExports.orbitalStrikeInsigniaD = {
     SHAPE: 308,
-    BODY: {
-        RANGE: 35 * 2.25,
-    },
     COLOR: 8,
+    CONTROLLERS: ['reverseSpin'],
+    TURRETS: [{
+        POSITION: [10, 0, 0, 0, 361, 0],
+        TYPE: defExports.orbitalStrikeInsigniaC
+    }, {
+        POSITION: [12.5, 0, 0, 0, 361, 0],
+        TYPE: defExports.orbitalStrikeInsigniaA
+    }, {
+        POSITION: [12.5, 0, 0, 0, 361, 0],
+        TYPE: defExports.orbitalStrikeInsigniaB
+    }]
+};
+defExports.orbitalStrikeInsignia = {
+    PARENT: [defExports.bullet],
+    SHAPE: 308,
+    LAYER: 21,
     HITS_OWN_TYPE: "forcedNever",
     CONTROLLERS: ['portal2', 'targetSelf'],
+    PROPS: [makeAura(8, .5)],
     TURRETS: [{
         POSITION: [15, 0, 0, 45, 361, 0],
-        TYPE: [defExports.orbitalstrikep1],
+        TYPE: defExports.orbitalStrikeInsigniaA
     }, {
         POSITION: [15, 0, 0, 45, 361, 0],
-        TYPE: [defExports.orbitalstrikep2],
+        TYPE: defExports.orbitalStrikeInsigniaB
     }, {
         POSITION: [12.5, 0, 0, 0, 361, 0],
-        TYPE: [defExports.orbitalstrikep1],
+        TYPE: defExports.orbitalStrikeInsigniaA
     }, {
         POSITION: [12.5, 0, 0, 0, 361, 0],
-        TYPE: [defExports.orbitalstrikep2],
+        TYPE: defExports.orbitalStrikeInsigniaB
     }, {
         POSITION: [10, 0, 0, 0, 361, 0],
-        TYPE: [defExports.orbitalstrikep4],
-    },],
+        TYPE: defExports.orbitalStrikeInsigniaD
+    }],
     GUNS: [{
-        POSITION: [0, 20, 1, 10, 0, 0, Infinity],
+        POSITION: [0, 20, 1, 10, 0, 0, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.no_speed, g.orbitalstrike]),
-            TYPE: defExports.orbitalstrikebullet,
+            SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.strike]),
+            TYPE: [defExports.bullet, {
+                LAYER: 21,
+                PERSISTS_AFTER_DEATH: true,
+                GO_THRU_OBSTACLES: true,
+                NO_SPEED_CALCULATION: true
+            }],
+            STAT_CALCULATOR: gunCalcNames.sustained,
+            CAN_SHOOT: false,
             SHOOT_ON_DEATH: true,
-            SKIN: 15,
-        },
-    },],
+            SKIN: 15
+        }
+    }]
 };
-defExports.heavenbeaminsignia = {
-    PARENT: [defExports.bullet],
-    PROPS: [makeAura(8)],
-    LAYER: 21,
-    SHAPE: 308,
-    BODY: {
-        RANGE: 35 * 2.25,
-    },
-    COLOR: 8,
-    HITS_OWN_TYPE: "forcedNever",
-    CONTROLLERS: ['portal', 'targetSelf'],
-    TURRETS: [{
-        POSITION: [15, 0, 0, 45, 361, 0],
-        TYPE: [defExports.orbitalstrikep1],
-    }, {
-        POSITION: [15, 0, 0, 45, 361, 0],
-        TYPE: [defExports.orbitalstrikep2],
-    }, {
-        POSITION: [12.5, 0, 0, 0, 361, 0],
-        TYPE: [defExports.orbitalstrikep1],
-    }, {
-        POSITION: [12.5, 0, 0, 0, 361, 0],
-        TYPE: [defExports.orbitalstrikep2],
-    }, {
-        POSITION: [10, 0, 0, 0, 361, 0],
-        TYPE: [defExports.orbitalstrikep4],
-    },],
-    GUNS: [{
-        POSITION: [0, 20, 1, 10, 0, 0, Infinity],
-        PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.no_speed, g.orbitalstrike]),
-            TYPE: defExports.orbitalstrikebullet,
-            SHOOT_ON_DEATH: true,
-            SKIN: 15,
-        },
-    },],
-};
-defExports.orbitalstrike = {
+defExports.orbitalStrike = {
     PARENT: [defExports.genericTank],
     LABEL: 'Orbital Strike',
     DANGER: 7,
-    SKILL_CAP: [9, 9, 9, 9, 0, 9, 9, 9, 9, 9],
     BODY: {
-        SPEED: base.SPEED * 0.9,
-        FOV: base.FOV * 1.8,
+        FOV: base.FOV * 1.5,
+        SPEED: base.SPEED * .9
     },
+    SKILL_CAP: [9, 9, 9, 9, 9, 9, 9, 9, 9, 9],
     GUNS: [{
         POSITION: [18, 12, 1, 0, 0, 0, 0],
     }, {
         POSITION: [4, 12, -1.2, 8, 0, 0, 0],
     }, {
         POSITION: [18, 5, 1, 0, 0, 0, 0],
-        PROPERTIES: {
-            COLOR: 8
-        },
+        PROPERTIES: { COLOR: 8 }
     }, {
         POSITION: [2, 12, 1.2, 18, 0, 0, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.double_size, g.bigger, g.half_reload, g.less_reload, g.more_range, g.bit_less_reload, g.orbitalstrikeInsignia]),
-            TYPE: defExports.orbitalstrikeinsignia,
-            COLOR_OVERRIDE: 8,
+            SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.insignia]),
+            TYPE: defExports.orbitalStrikeInsignia,
+            STAT_CALCULATOR: gunCalcNames.strike,
+            COLOR_OVERRIDE: 8
         },
     }, {
-        POSITION: [11, 9, 0.01, 7, 0, 200, 0],
-        PROPERTIES: {
-            COLOR: 3,
-        },
+        POSITION: [11, 9, .01, 7, 0, 200, 0],
+        PROPERTIES: { COLOR: 3 }
     }, {
-        POSITION: [11, 9, 0.01, 7, 0, 160, 0],
-        PROPERTIES: {
-            COLOR: 3,
-        },
+        POSITION: [11, 9, .01, 7, 0, 160, 0],
+        PROPERTIES: { COLOR: 3 }
     }, {
-        POSITION: [9, 11, 0.01, 7, 0, 220, 0],
-        PROPERTIES: {
-            COLOR: 8,
-        },
+        POSITION: [9, 11, .01, 7, 0, 220, 0],
+        PROPERTIES: { COLOR: 8 }
     }, {
-        POSITION: [9, 11, 0.01, 7, 0, 140, 0],
-        PROPERTIES: {
-            COLOR: 8,
-        },
+        POSITION: [9, 11, .01, 7, 0, 140, 0],
+        PROPERTIES: { COLOR: 8 }
     }, {
-        POSITION: [9, 11, 0.01, 8, 0, 180, 0],
-        PROPERTIES: {
-            COLOR: 8,
-        },
-    },],
+        POSITION: [9, 11, .01, 8, 0, 180, 0],
+        PROPERTIES: { COLOR: 8 }
+    }]
 };
 defExports.cloneStrikeMinion = {
-    PARENT: [defExports.genericTank],
-    LABEL: 'Clone Strike Minion',
-    TYPE: 'minion',
+    PARENT: [defExports.droneControllerMinion],
     PERSISTS_AFTER_DEATH: true,
-    DAMAGE_CLASS: 0,
-    HITS_OWN_TYPE: 'hardWithBuffer',
-    FACING_TYPE: 'smoothToTarget',
     BODY: {
         FOV: 1,
         SPEED: 1.75,
         ACCELERATION: 1,
         HEALTH: 20,
         SHIELD: 10,
-        REGEN: 0.5,
+        REGEN: .5,
         DAMAGE: .15,
         RESIST: 1,
         PENETRATION: .25,
@@ -166771,10 +167193,8 @@ defExports.cloneStrikeMinion = {
         RANGE: 300
     },
     DIE_AT_RANGE: true,
-    DRAW_HEALTH: false,
-    GIVE_KILL_MESSAGE: false,
     INDEPENDENT: true,
-    CONTROLLERS: ['nearestDifferentMaster', "mapTargetToGoal"],
+    AI: { SKYNET: true },
     GUNS: [{
         POSITION: [17, 9, 1, 0, 0, 0, 0],
         PROPERTIES: {
@@ -166782,26 +167202,19 @@ defExports.cloneStrikeMinion = {
             WAIT_TO_CYCLE: true,
             TYPE: defExports.bullet
         }
-    }],
-    ALWAYS_ACTIVE: true,
-    AI: { SKYNET: true }
+    }]
 }
 defExports.cloneStrikeShellProp = {
-    LABEL: "Clone Strike Shell Prop",
     COLOR: 347,
     SHAPE: 145,
+    FACING_TYPE: 'toBond'
 }
 defExports.cloneStrikeShellHalf = {
-    LABEL: 'Clone Strike Shell Half',
-    TYPE: 'trap',
-    PERSISTS_AFTER_DEATH: true,
-    ACCEPTS_SCORE: false,
-    CONTROLLERS: ['moveInCircles'],
-    MOTION_TYPE: 'drift',
-    FACING_TYPE: 'turnWithSpeedFood',
-    HITS_OWN_TYPE: 'push',
-    DIE_AT_RANGE: true,
+    PARENT: [defExports.trap],
+    LABEL: '',
     SHAPE: 145,
+    MOTION_TYPE: 'drift',
+    FACING_TYPE: 'turnWithSpeed',
     BODY: {
         HEALTH: .8,
         SHIELD: .4,
@@ -166810,25 +167223,21 @@ defExports.cloneStrikeShellHalf = {
         RANGE: 575,
         DENSITY: 1.5,
         RESIST: 1.5,
-        SPEED: 0,
         ACCELERATION: .005
     },
+    PERSISTS_AFTER_DEATH: true,
+    CONTROLLERS: ['moveInCircles'],
     TURRETS: [{
         POSITION: [16, 0, 0, 0, 0, 1],
-        TYPE: [defExports.cloneStrikeShellProp]
-    },]
-}
+        TYPE: defExports.cloneStrikeShellProp
+    }]
+};
 defExports.cloneStrikeShell = {
-    LABEL: 'Clone Strike Shell',
-    TYPE: 'trap',
-    PERSISTS_AFTER_DEATH: true,
-    ACCEPTS_SCORE: false,
-    CONTROLLERS: ['moveInCircles'],
+    PARENT: [defExports.trap],
+    LABEL: 'Shell',
+    SHAPE: 0,
     MOTION_TYPE: 'drift',
-    FACING_TYPE: 'turnWithSpeedFood',
-    HITS_OWN_TYPE: 'push',
-    DRAW_HEALTH: true,
-    DIE_AT_RANGE: true,
+    FACING_TYPE: 'turnWithSpeed',
     BODY: {
         RANGE: 200,
         HEALTH: 1.6,
@@ -166837,81 +167246,80 @@ defExports.cloneStrikeShell = {
         DAMAGE: .8,
         DENSITY: 1.5,
         RESIST: 1.5,
-        SPEED: 0,
         ACCELERATION: .01
     },
+    PERSISTS_AFTER_DEATH: true,
+    CONTROLLERS: ['moveInCircles'],
     TURRETS: [{
-        POSITION: [16, 0, 0, -90, 0, 1],
-        TYPE: [defExports.cloneStrikeShellProp]
+        POSITION: [16, 0, 0, 270, 0, 1],
+        TYPE: defExports.cloneStrikeShellProp
     }, {
         POSITION: [16, 0, 0, 90, 0, 1],
-        TYPE: [defExports.cloneStrikeShellProp]
-    },],
+        TYPE: defExports.cloneStrikeShellProp
+    }],
     GUNS: [{
-        POSITION: [0, 30, 1, 0, 0, 0, Infinity],
+        POSITION: [0, 30, 1, 0, 0, 0, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.trap]),
+            SHOOT_SETTINGS: combineStats([g.trap, g.half_range, g.half_range]),
             TYPE: defExports.cloneStrikeShellHalf,
+            STAT_CALCULATOR: gunCalcNames.trap,
+            CAN_SHOOT: false,
             SHOOT_ON_DEATH: true,
-            SKIN: 15,
-        },
+            SKIN: 15
+        }
     }, {
-        POSITION: [0, 30, 1, 0, 0, 180, Infinity],
+        POSITION: [0, 30, 1, 0, 0, 180, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.trap]),
+            SHOOT_SETTINGS: combineStats([g.trap, g.half_range, g.half_range]),
             TYPE: defExports.cloneStrikeShellHalf,
+            STAT_CALCULATOR: gunCalcNames.trap,
+            CAN_SHOOT: false,
             SHOOT_ON_DEATH: true,
-            SKIN: 15,
-        },
-    },],
-}
-for (let i = 0; i < 1; i += 1 / /*minion amount*/ 6) {
-    defExports.cloneStrikeShell.GUNS.push({
-        POSITION: [0, 5, 1, 0, 0, 360 * i, Infinity],
-        PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.minion]),
-            TYPE: defExports.cloneStrikeMinion,
-            SHOOT_ON_DEATH: true,
-            SKIN: 15,
-        },
-    })
-}
+            SKIN: 15
+        }
+    }, ...((out = []) => {
+        for (let i = 0; i < 360; i += 360/6) out.push({
+            POSITION: [0, 5, 1, 0, 0, i, 0],
+            PROPERTIES: {
+                SHOOT_SETTINGS: combineStats([g.factory, g.baby_factory]),
+                TYPE: defExports.cloneStrikeMinion,
+                CAN_SHOOT: false,
+                SHOOT_ON_DEATH: true,
+                SKIN: 15
+            }
+        })
+        return out;
+    })()]
+};
 defExports.clonseStrikeInsignia = {
-    PARENT: [defExports.bullet],
-    PROPS: [makeAura(347)],
+    PARENT: [defExports.orbitalStrikeInsignia],
+    PROPS: [makeAura(347, .5)],
     TURRETS: [{
         POSITION: [7.5, 0, 0, 0, 361, 0],
-        TYPE: [defExports.orbitalstrikep1, { COLOR: 347, }],
+        TYPE: [defExports.orbitalStrikeInsigniaA, { COLOR: 347 }]
     }, {
         POSITION: [15, 0, 0, 0, 361, 0],
-        TYPE: [defExports.orbitalstrikep2, { COLOR: 347, }],
-    },],
-    LAYER: 21,
-    SHAPE: 308,
-    BODY: {
-        RANGE: 45 * .65,
-    },
-    COLOR: 222,
-    HITS_OWN_TYPE: "forcedNever",
-    CONTROLLERS: ['portal2', 'targetSelf'],
+        TYPE: [defExports.orbitalStrikeInsigniaB, { COLOR: 347 }]
+    }],
     GUNS: [{
-        POSITION: [0, 15, 1, 0, 0, 0, Infinity],
+        POSITION: [0, 15, 1, 0, 0, 0, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.no_speed, g.orbitalstrike]),
+            SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.strike]),
             TYPE: defExports.cloneStrikeShell,
+            STAT_CALCULATOR: gunCalcNames.strike,
+            CAN_SHOOT: false,
             SHOOT_ON_DEATH: true,
-            SKIN: 15,
-        },
-    },],
+            SKIN: 15
+        }
+    }]
 };
 defExports.cloneStrike = {
     PARENT: [defExports.genericTank],
     LABEL: 'Clone Strike',
     DANGER: 8,
-    SKILL_CAP: [9, 9, 9, 9, 0, 9, 9, 9, 9, 9],
     BODY: {
-        SPEED: base.SPEED * 0.9,
-        FOV: base.FOV * 1.8,
+        FOV: base.FOV * 1.5,
+        SPEED: base.SPEED * .9
     },
     GUNS: [{
         POSITION: [18, 12, 1, 0, 0, 0, 0],
@@ -166919,89 +167327,67 @@ defExports.cloneStrike = {
         POSITION: [4, 12, -1.2, 8, 0, 0, 0],
     }, {
         POSITION: [18, 5, 1, 0, 0, 0, 0],
-        PROPERTIES: {
-            COLOR: 347
-        },
+        PROPERTIES: { COLOR: 347 }
     }, {
         POSITION: [2, 12, 1.2, 18, 0, 0, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.less_reload, g.double_size, g.bigger, g.half_reload, g.less_reload, g.more_range, g.orbitalstrikeInsignia]),
+            SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.insignia, g.one_fourth_reload]),
             TYPE: defExports.clonseStrikeInsignia,
-            COLOR_OVERRIDE: 347,
-        },
-    }, {// bottom spike
-        POSITION: [6, 7, 0.01, 7, 0, 125, 0],
-        PROPERTIES: {
-            COLOR: 347,
-        },
-    }, {// bottom-back spike
-        POSITION: [8, 10, 0.01, 7, 0, 150, 0],
-        PROPERTIES: {
-            COLOR: 347,
-        },
-    }, {// top spike
-        POSITION: [6, 7, 0.01, 7, 0, -125, 0],
-        PROPERTIES: {
-            COLOR: 347,
-        },
-    }, {// top-back spike
-        POSITION: [8, 10, 0.01, 7, 0, -150, 0],
-        PROPERTIES: {
-            COLOR: 347,
-        },
-    }, {// back spike
-        POSITION: [9, 15, 0.01, 7, 0, 180, 0],
-        PROPERTIES: {
-            COLOR: 347,
-        },
-    }],
+            STAT_CALCULATOR: gunCalcNames.strike,
+            COLOR_OVERRIDE: 347
+        }
+    }, {
+        POSITION: [6, 7, .01, 7, 0, 125, 0],
+        PROPERTIES: { COLOR: 347 }
+    }, {
+        POSITION: [8, 10, .01, 7, 0, 150, 0],
+        PROPERTIES: { COLOR: 347 }
+    }, {
+        POSITION: [6, 7, .01, 7, 0, 235, 0],
+        PROPERTIES: { COLOR: 347 }
+    }, {
+        POSITION: [8, 10, .01, 7, 0, 210, 0],
+        PROPERTIES: { COLOR: 347 }
+    }, {
+        POSITION: [9, 15, .01, 7, 0, 180, 0],
+        PROPERTIES: { COLOR: 347 }
+    }]
 };
-defExports.thunderstrikebullet = {
+defExports.thunderStrikeBullet = {
     PARENT: [defExports.bullet],
+    LAYER: 21,
+    BODY: { RANGE: 45 },
+    MOTION_TYPE: ['grow', { RATE: 4.5 }],
     PERSISTS_AFTER_DEATH: true,
     GO_THRU_OBSTACLES: true,
-    LAYER: 21,
-    ON_DEALT_DAMAGE: (me, them) => {
-        paralyze(them, 0.6);
-    },
-    BODY: {
-        RANGE: 45,
-    },
-    MOTION_TYPE: 'thunder',
+    NO_SPEED_CALCULATION: true,
+    ON_DEALT_DAMAGE: (me, them) => paralyze(them, .6),
     TURRETS: [{
-        POSITION: [18, 0, 0, 0, 0, 1],
-        TYPE: [defExports.bullet, {
-            COLOR: 3
-        }]
-    }],
+        POSITION: [16, 0, 0, 0, 0, 1],
+        TYPE: [defExports.genericEntity, { COLOR: 3 }]
+    }]
 };
-defExports.thunderstrikeinsignia = {
-    PARENT: [defExports.bullet],
-    PROPS: [makeAura(3)],
+defExports.thunderStrikeInsignia = {
+    PARENT: [defExports.orbitalStrikeInsignia],
+    PROPS: [makeAura(3, .5)],
     TURRETS: [{
         POSITION: [7.5, 0, 0, 0, 361, 0],
-        TYPE: [defExports.orbitalstrikep1, { COLOR: 3, }],
+        TYPE: [defExports.orbitalStrikeInsigniaA, { COLOR: 3 }],
     }, {
         POSITION: [15, 0, 0, 0, 361, 0],
-        TYPE: [defExports.orbitalstrikep2, { COLOR: 3, }],
-    },],
-    LAYER: 21,
-    SHAPE: 308,
-    BODY: {
-        RANGE: 45 * 2.25,
-    },
-    COLOR: 222,
-    HITS_OWN_TYPE: "forcedNever",
-    CONTROLLERS: ['portal2', 'targetSelf'],
+        TYPE: [defExports.orbitalStrikeInsigniaB, { COLOR: 3 }],
+    }],
     GUNS: [{
-        POSITION: [0, 20, 1, 0, 0, 0, Infinity],
+        POSITION: [0, .25, 1, 0, 0, 0, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.no_speed, g.orbitalstrike, g.half_size, g.half_size, g.half_size, g.smaller, g.half_size, g.half_size]),
-            TYPE: defExports.thunderstrikebullet,
+            SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.strike]),
+            TYPE: defExports.thunderStrikeBullet,
+            STAT_CALCULATOR: gunCalcNames.sustained,
+            CAN_SHOOT: false,
             SHOOT_ON_DEATH: true,
-            SKIN: 15,
-        },
-    },],
+            SKIN: 15
+        }
+    }]
 };
 defExports.ascendedCareener = {
     PARENT: [defExports.sentryAI],
@@ -167021,13 +167407,13 @@ defExports.ascendedCareener = {
     GUNS: [{
         POSITION: [0, 800, 1, 0, -50, 0, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.half_reload, g.less_reload, g.more_range, g.less_reload, g.half_reload, g.half_reload, g.half_reload, g.no_speed, g.orbitalstrikeInsignia]),
-            TYPE: defExports.thunderstrikeinsignia,
-            SKIN: 15,
-            STAT_CALCULATOR: gunCalcNames.sustained,
+            SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.insignia]),
+            TYPE: defExports.thunderStrikeInsignia,
+            STAT_CALCULATOR: gunCalcNames.strike,
+            SKIN: 15
         }
     }, {
-        POSITION: [2, 5, 1, -5, 0, 0, 0.5],
+        POSITION: [2, 5, 1, -5, 0, 0, .5],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.destroy, g.inoculist, g.half_reload]),
             TYPE: defExports.inoculistExplosion,
@@ -167055,10 +167441,9 @@ defExports.thunderstrike = {
     PARENT: [defExports.genericTank],
     LABEL: 'Thunder Strike',
     DANGER: 8,
-    PROPS: [makeAura(3)],
     BODY: {
-        SPEED: base.SPEED * 0.9,
-        FOV: base.FOV * 1.8,
+        FOV: base.FOV * 1.5,
+        SPEED: base.SPEED * .9
     },
     GUNS: [{
         POSITION: [18, 12, 1, 0, 0, 0, 0],
@@ -167066,208 +167451,185 @@ defExports.thunderstrike = {
         POSITION: [4, 12, -1.2, 8, 0, 0, 0],
     }, {
         POSITION: [18, 5, 1, 0, 0, 0, 0],
-        PROPERTIES: {
-            COLOR: 3
-        },
+        PROPERTIES: { COLOR: 3 }
     }, {
         POSITION: [2, 12, 1.2, 18, 0, 0, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.double_size, g.bigger, g.half_reload, g.less_reload, g.more_range, g.less_reload, g.half_reload, g.orbitalstrikeInsignia]),
-            TYPE: defExports.thunderstrikeinsignia,
-            COLOR_OVERRIDE: 3,
-        },
+            SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.insignia, g.one_fourth_reload]),
+            TYPE: defExports.thunderStrikeInsignia,
+            STAT_CALCULATOR: gunCalcNames.strike,
+            COLOR_OVERRIDE: 3
+        }
     }, {
-        POSITION: [9, 14, 0.01, 7, 0, 240, 0],
-        PROPERTIES: {
-            COLOR: 222,
-        },
+        POSITION: [9, 14, .01, 7, 0, 240, 0],
+        PROPERTIES: { COLOR: 222 }
     }, {
-        POSITION: [9, 14, 0.01, 7, 0, 120, 0],
-        PROPERTIES: {
-            COLOR: 222,
-        },
+        POSITION: [9, 14, .01, 7, 0, 120, 0],
+        PROPERTIES: { COLOR: 222 }
     }, {
-        POSITION: [9, 14, 0.01, 8, 0, 180, 0],
-        PROPERTIES: {
-            COLOR: 3,
-        },
-    },],
+        POSITION: [9, 14, .01, 8, 0, 180, 0],
+        PROPERTIES: { COLOR: 3 }
+    }],
+    PROPS: [makeAura(3)]
 };
-defExports.flankorbitalstrike = {
+defExports.heavenBeamInsignia = cloneWithSettings(defExports.orbitalStrikeInsignia, {
+    CONTROLLERS: ['portal', 'targetSelf'],
+    GUN_STAT_SCALE: g.flank
+});
+defExports.heavenBeam = {
     PARENT: [defExports.genericTank],
     LABEL: 'Heaven Beam',
     DANGER: 8,
     BODY: {
-        SPEED: base.SPEED * 0.85,
-        FOV: base.FOV * 1.8,
+        FOV: base.FOV * 1.5,
+        SPEED: base.SPEED * .85
     },
     FACING_TYPE: ['autospin', { SPEED: .0075 }],
-    GUNS: [],
+    GUNS: ((out = []) => {
+        for (let i = 0; i < 3; i++) out.push({
+            POSITION: [18, 12, 1, 0, 0, i * 120, 0],
+        }, {
+            POSITION: [4, 12, -1.2, 8, 0, i * 120, 0],
+        }, {
+            POSITION: [18, 5, 1, 0, 0, i * 120, 0],
+            PROPERTIES: { COLOR: 8 }
+        }, {
+            POSITION: [2, 12, 1.2, 18, 0, i * 120, i/3],
+            PROPERTIES: {
+                SHOOT_SETTINGS: combineStats([g.basic, g.flank, g.pound, g.insignia, g.one_third_reload]),
+                TYPE: defExports.heavenBeamInsignia,
+                STAT_CALCULATOR: gunCalcNames.strike,
+                COLOR_OVERRIDE: 8
+            },
+        });
+        for (let i = 0; i < 3; i++) out.push({
+            POSITION: [9, 9, .01, 7, 0, 200 + i * 120, 0],
+            PROPERTIES: { COLOR: 3 }
+        }, {
+            POSITION: [9, 9, .01, 7, 0, 160 + i * 120, 0],
+            PROPERTIES: { COLOR: 3 }
+        }, {
+            POSITION: [7, 11, .01, 7, 0, 220 + i * 120, 0],
+            PROPERTIES: { COLOR: 8 }
+        }, {
+            POSITION: [7, 11, .01, 7, 0, 140 + i * 120, 0],
+            PROPERTIES: { COLOR: 8 }
+        }, {
+            POSITION: [7, 11, .01, 8, 0, 180 + i * 120, 0],
+            PROPERTIES: { COLOR: 8 }
+        });
+        return out;
+    })()
 };
-for (let i = 0; i < 3; i++) defExports.flankorbitalstrike.GUNS.push({
-    POSITION: [9, 9, 0.01, 7, 0, 200 + i * 120, 0],
-    PROPERTIES: {
-        COLOR: 3,
-    },
-}, {
-    POSITION: [9, 9, 0.01, 7, 0, 160 + i * 120, 0],
-    PROPERTIES: {
-        COLOR: 3,
-    },
-}, {
-    POSITION: [7, 11, 0.01, 7, 0, 220 + i * 120, 0],
-    PROPERTIES: {
-        COLOR: 8,
-    },
-}, {
-    POSITION: [7, 11, 0.01, 7, 0, 140 + i * 120, 0],
-    PROPERTIES: {
-        COLOR: 8,
-    },
-}, {
-    POSITION: [7, 11, 0.01, 8, 0, 180 + i * 120, 0],
-    PROPERTIES: {
-        COLOR: 8,
-    },
-}, {
-    POSITION: [18, 12, 1, 0, 0, i * 120, 0],
-}, {
-    POSITION: [4, 12, -1.2, 8, 0, i * 120, 0],
-}, {
-    POSITION: [18, 5, 1, 0, 0, i * 120, 0],
-    PROPERTIES: {
-        COLOR: 8
-    },
-}, {
-    POSITION: [2, 12, 1.2, 18, 0, i * 120, i / 3],
-    PROPERTIES: {
-        SHOOT_SETTINGS: combineStats([g.basic, g.double_size, g.bigger, g.half_reload, g.less_reload, g.more_range, g.more_range, g.bit_smaller, g.less_reload, g.less_reload, g.orbitalstrikeInsignia]),
-        TYPE: defExports.heavenbeaminsignia,
-        COLOR_OVERRIDE: 8,
-    },
-});
-defExports.patriotp1 = {
+defExports.patriotInsigniaA = {
     SHAPE: 307,
-    CONTROLLERS: ['reverseSpin'],
     COLOR: 335,
-},
-    defExports.patriotp2 = {
-        SHAPE: 307,
-        CONTROLLERS: ['spin'],
-        COLOR: 335,
-    },
-    defExports.patriotp3 = {
-        CONTROLLERS: ['reverseSpin'],
-        SHAPE: 308,
-        COLOR: 335,
-        TURRETS: [{
-            POSITION: [17.5, 0, 0, 45, 361, 0],
-            TYPE: [defExports.patriotp1],
-        }, {
-            POSITION: [17.5, 0, 0, 45, 361, 0],
-            TYPE: [defExports.patriotp2],
-        }, {
-            POSITION: [12.5, 0, 0, 0, 361, 0],
-            TYPE: [defExports.patriotp1],
-        }, {
-            POSITION: [12.5, 0, 0, 0, 361, 0],
-            TYPE: [defExports.patriotp2],
-        },],
-    };
-defExports.patriotp4 = {
-    CONTROLLERS: ['reverseSpin'],
+    CONTROLLERS: ['reverseSpin']
+};
+defExports.patriotInsigniaB = {
+    SHAPE: 307,
+    COLOR: 335,
+    CONTROLLERS: ['spin']
+};
+defExports.patriotInsigniaC = {
     SHAPE: 308,
     COLOR: 335,
+    CONTROLLERS: ['reverseSpin'],
+    TURRETS: [{
+        POSITION: [17.5, 0, 0, 45, 361, 0],
+        TYPE: defExports.patriotInsigniaA
+    }, {
+        POSITION: [17.5, 0, 0, 45, 361, 0],
+        TYPE: defExports.patriotInsigniaB
+    }, {
+        POSITION: [12.5, 0, 0, 0, 361, 0],
+        TYPE: defExports.patriotInsigniaA
+    }, {
+        POSITION: [12.5, 0, 0, 0, 361, 0],
+        TYPE: defExports.patriotInsigniaB
+    }]
+};
+defExports.patriotInsigniaD = {
+    SHAPE: 308,
+    COLOR: 335,
+    CONTROLLERS: ['reverseSpin'],
     TURRETS: [{
         POSITION: [10, 0, 0, 0, 361, 0],
-        TYPE: [defExports.patriotp3],
+        TYPE: defExports.patriotInsigniaC
     }, {
         POSITION: [12.5, 0, 0, 0, 361, 0],
-        TYPE: [defExports.patriotp1],
+        TYPE: defExports.patriotInsigniaA
     }, {
         POSITION: [12.5, 0, 0, 0, 361, 0],
-        TYPE: [defExports.patriotp2],
-    },],
+        TYPE: defExports.patriotInsigniaB
+    }]
 };
-defExports.patriotautoturret = {
+defExports.patriotBulletTurret = {
     LABEL: '',
-    BODY: {
-        FOV: 10
-    },
+    BODY: { FOV: 10 },
     CONTROLLERS: ['canRepel', 'onlyAcceptInArc', 'mapAltToFire', 'nearestDifferentMaster'],
-    COLOR: 16,
+    INDEPENDENT: true,
     GUNS: [{
         POSITION: [22, 10, 1, 0, 0, 0, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.flank, g.auto, g.more_range, g.low_power, g.no_recoil]),
-            TYPE: [defExports.bullet],
+            TYPE: defExports.bullet
         }
     }]
 };
-defExports.patriotbullet = {
+defExports.patriotBullet = {
     PARENT: [defExports.bullet],
-    PERSISTS_AFTER_DEATH: true,
-    GO_THRU_OBSTACLES: true,
     LAYER: 21,
     FACING_TYPE: 'autospin',
+    PERSISTS_AFTER_DEATH: true,
+    GO_THRU_OBSTACLES: true,
+    NO_SPEED_CALCULATION: true,
     HAS_NO_RECOIL: true,
     TURRETS: ((out = []) => {
-        for (let i = 0; i < 10; i++) {
-            out.push({
-                POSITION: [3.5, 10, 0, i * 36, 150, 0],
-                TYPE: [defExports.patriotautoturret,
-                { HAS_NO_RECOIL: true }
-                ],
+        for (let i = 0; i < 360; i += 360/10) out.push({
+                POSITION: [3.5, 10, 0, i, 150, 0],
+                TYPE: defExports.patriotBulletTurret
             });
-        }
         return out;
     })()
 };
-defExports.patriotinsignia = {
-    PARENT: [defExports.bullet],
-    PROPS: [makeAura(335)],
-    LAYER: 21,
-    SHAPE: 308,
-    BODY: {
-        RANGE: 40 * 2.25,
-    },
-    COLOR: 335,
-    HITS_OWN_TYPE: "forcedNever",
-    CONTROLLERS: ['portal2', 'targetSelf'],
+defExports.patriotInsignia = {
+    PARENT: [defExports.orbitalStrikeInsignia],
+    PROPS: [makeAura(335, .5)],
     TURRETS: [{
         POSITION: [15, 0, 0, 45, 361, 0],
-        TYPE: [defExports.patriotp1],
+        TYPE: defExports.patriotInsigniaA
     }, {
         POSITION: [15, 0, 0, 45, 361, 0],
-        TYPE: [defExports.patriotp2],
+        TYPE: defExports.patriotInsigniaB
     }, {
         POSITION: [12.5, 0, 0, 0, 361, 0],
-        TYPE: [defExports.patriotp2],
+        TYPE: defExports.patriotInsigniaA
     }, {
         POSITION: [12.5, 0, 0, 0, 361, 0],
-        TYPE: [defExports.patriotp2],
+        TYPE: defExports.patriotInsigniaB
     }, {
         POSITION: [10, 0, 0, 0, 361, 0],
-        TYPE: [defExports.patriotp4],
-    },],
+        TYPE: defExports.patriotInsigniaD
+    }],
     GUNS: [{
-        POSITION: [0, 20, 1, 10, 0, 0, Infinity],
+        POSITION: [0, 20, 1, 10, 0, 0, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.no_speed, g.orbitalstrike]),
-            TYPE: defExports.patriotbullet,
+            SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.strike]),
+            TYPE: defExports.patriotBullet,
+            CAN_SHOOT: false,
             SHOOT_ON_DEATH: true,
-            SKIN: 15,
-        },
-    },],
+            SKIN: 15
+        }
+    }]
 };
 defExports.patriot = {
     PARENT: [defExports.genericTank],
     LABEL: 'Patriot',
     DANGER: 8,
-    SKILL_CAP: [9, 9, 9, 9, 9, 9, 9, 9, 9, 9],
     BODY: {
-        SPEED: base.SPEED * 0.9,
-        FOV: base.FOV * 1.8,
+        FOV: base.FOV * 1.5,
+        SPEED: base.SPEED * .9
     },
     GUNS: [{
         POSITION: [20, 14, 1, 0, 0, 0, 0],
@@ -167275,274 +167637,244 @@ defExports.patriot = {
         POSITION: [10, 14, -1.2, 4, 0, 0, 0],
     }, {
         POSITION: [20, 8.5, 0.9, 0, 0, 0, 0],
-        PROPERTIES: {
-            COLOR: 335
-        },
+        PROPERTIES: { COLOR: 335 }
     }, {
         POSITION: [12, 9, 1, 0, 0, 0, 0],
     }, {
         POSITION: [2, 14, 1.2, 20, 0, 0, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.double_size, g.bigger, g.half_reload, g.less_reload, g.more_range, g.less_reload, g.bit_less_reload, g.orbitalstrikeInsignia]),
-            TYPE: defExports.patriotinsignia,
-            COLOR_OVERRIDE: 335,
+            SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.insignia, g.little_bit_smaller]),
+            TYPE: defExports.patriotInsignia,
+            STAT_CALCULATOR: gunCalcNames.strike,
+            COLOR_OVERRIDE: 335
         },
     }, {
-        POSITION: [11, 11, 0.01, 4, 0, 260, 0],
-        PROPERTIES: {
-            COLOR: 336,
-        },
+        POSITION: [11, 11, .01, 4, 0, 260, 0],
+        PROPERTIES: { COLOR: 336 }
     }, {
-        POSITION: [11, 11, 0.01, 4, 0, 100, 0],
-        PROPERTIES: {
-            COLOR: 336,
-        },
+        POSITION: [11, 11, .01, 4, 0, 100, 0],
+        PROPERTIES: { COLOR: 336 }
     }, {
-        POSITION: [11, 11, 0.01, 6, 0, 220, 0],
-        PROPERTIES: {
-            COLOR: 336,
-        },
+        POSITION: [11, 11, .01, 6, 0, 220, 0],
+        PROPERTIES: { COLOR: 336 }
     }, {
-        POSITION: [11, 11, 0.01, 6, 0, 140, 0],
-        PROPERTIES: {
-            COLOR: 336,
-        },
+        POSITION: [11, 11, .01, 6, 0, 140, 0],
+        PROPERTIES: { COLOR: 336 }
     }, {
-        POSITION: [11, 11, 0.01, 8, 0, 180, 0],
-        PROPERTIES: {
-            COLOR: 336,
-        },
-    },],
+        POSITION: [11, 11, .01, 8, 0, 180, 0],
+        PROPERTIES: { COLOR: 336 }
+    }]
 };
-defExports.falloutp1 = {
+defExports.falloutInsigniaA = {
     SHAPE: 307,
-    CONTROLLERS: ['reverseSpin'],
     COLOR: 31,
-},
-    defExports.falloutp2 = {
-        SHAPE: 307,
-        CONTROLLERS: ['spin'],
-        COLOR: 31,
-    },
-    defExports.falloutp3 = {
-        CONTROLLERS: ['reverseSpin'],
-        SHAPE: 308,
-        COLOR: 31,
-        TURRETS: [{
-            POSITION: [17.5, 0, 0, 45, 361, 0],
-            TYPE: [defExports.falloutp1],
-        }, {
-            POSITION: [17.5, 0, 0, 45, 361, 0],
-            TYPE: [defExports.falloutp2],
-        }, {
-            POSITION: [12.5, 0, 0, 0, 361, 0],
-            TYPE: [defExports.falloutp1],
-        }, {
-            POSITION: [12.5, 0, 0, 0, 361, 0],
-            TYPE: [defExports.falloutp2],
-        },],
-    };
-defExports.falloutp4 = {
+    CONTROLLERS: ['reverseSpin']
+};
+defExports.falloutInsigniaB = {
+    SHAPE: 307,
+    COLOR: 31,
+    CONTROLLERS: ['spin']
+};
+defExports.falloutInsigniaC = {
+    SHAPE: 308,
+    COLOR: 31,
+    CONTROLLERS: ['reverseSpin'],
+    TURRETS: [{
+        POSITION: [17.5, 0, 0, 45, 361, 0],
+        TYPE: defExports.falloutInsigniaA
+    }, {
+        POSITION: [17.5, 0, 0, 45, 361, 0],
+        TYPE: defExports.falloutInsigniaB
+    }, {
+        POSITION: [12.5, 0, 0, 0, 361, 0],
+        TYPE: defExports.falloutInsigniaA
+    }, {
+        POSITION: [12.5, 0, 0, 0, 361, 0],
+        TYPE: defExports.falloutInsigniaB
+    }]
+};
+defExports.falloutInsigniaD = {
     CONTROLLERS: ['reverseSpin'],
     SHAPE: 308,
     COLOR: 31,
     TURRETS: [{
         POSITION: [10, 0, 0, 0, 361, 0],
-        TYPE: [defExports.falloutp3],
+        TYPE: defExports.falloutInsigniaC
     }, {
         POSITION: [12.5, 0, 0, 0, 361, 0],
-        TYPE: [defExports.falloutp1],
+        TYPE: defExports.falloutInsigniaA
     }, {
         POSITION: [12.5, 0, 0, 0, 361, 0],
-        TYPE: [defExports.falloutp2],
-    },],
+        TYPE: defExports.falloutInsigniaB
+    }]
 };
-defExports.falloutbullet = {
+defExports.falloutBullet = {
     PARENT: [defExports.bullet],
+    LAYER: 21,
     PERSISTS_AFTER_DEATH: true,
     GO_THRU_OBSTACLES: true,
-    LAYER: 21,
-    ON_DEALT_DAMAGE: (me, them) => {
-        poison(me, them, 1, 1.5);
-    },
+    NO_SPEED_CALCULATION: true,
+    ON_DEALT_DAMAGE: (me, them) => poison(me, them, 1, 1.5),
     TURRETS: [{
-        POSITION: [18, 0, 0, 0, 0, 1],
-        TYPE: [defExports.bullet, {
-            COLOR: 31
-        }]
-    }],
+        POSITION: [16, 0, 0, 0, 0, 1],
+        TYPE: [defExports.genericEntity, { COLOR: 31 }]
+    }]
 };
-defExports.falloutinsignia = {
-    PARENT: [defExports.bullet],
-    PROPS: [makeAura(31)],
-    LAYER: 21,
-    SHAPE: 308,
-    BODY: {
-        RANGE: 35 * 2.25,
-    },
-    COLOR: 31,
-    HITS_OWN_TYPE: "forcedNever",
-    CONTROLLERS: ['portal2', 'targetSelf'],
+defExports.falloutInsignia = {
+    PARENT: [defExports.orbitalStrikeInsignia],
+    PROPS: [makeAura(31, .5)],
     TURRETS: [{
         POSITION: [15, 0, 0, 45, 361, 0],
-        TYPE: [defExports.falloutp1],
+        TYPE: defExports.falloutInsigniaA
     }, {
         POSITION: [15, 0, 0, 45, 361, 0],
-        TYPE: [defExports.falloutp2],
+        TYPE: defExports.falloutInsigniaB
     }, {
         POSITION: [12.5, 0, 0, 0, 361, 0],
-        TYPE: [defExports.falloutp2],
+        TYPE: defExports.falloutInsigniaA
     }, {
         POSITION: [12.5, 0, 0, 0, 361, 0],
-        TYPE: [defExports.falloutp2],
+        TYPE: defExports.falloutInsigniaB
     }, {
         POSITION: [10, 0, 0, 0, 361, 0],
-        TYPE: [defExports.falloutp4],
-    },],
+        TYPE: defExports.falloutInsigniaD
+    }],
     GUNS: [{
-        POSITION: [0, 20, 1, 10, 0, 0, Infinity],
+        POSITION: [0, 20, 1, 10, 0, 0, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.no_speed, g.orbitalstrike]),
-            TYPE: defExports.falloutbullet,
+            SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.strike]),
+            TYPE: defExports.falloutBullet,
+            STAT_CALCULATOR: gunCalcNames.sustained,
+            CAN_SHOOT: false,
             SHOOT_ON_DEATH: true,
-            SKIN: 15,
-        },
-    },],
+            SKIN: 15
+        }
+    }]
 };
-defExports.nuclearfallout = {
+defExports.nuclearFallout = {
     PARENT: [defExports.genericTank],
     LABEL: 'Nuclear Fallout',
-    PROPS: [makeAura(31)],
     DANGER: 8,
     BODY: {
-        SPEED: base.SPEED * 0.9,
-        FOV: base.FOV * 1.8,
+        FOV: base.FOV * 1.5,
+        SPEED: base.SPEED * .9,
     },
     GUNS: [{
         POSITION: [22, 12, 1, 0, 0, 0, 0],
     }, {
         POSITION: [6, 12, -1.2, 8, 0, 0, 0],
     }, {
-        POSITION: [22, 5, 0.8, 0, 0, 0, 0],
-        PROPERTIES: {
-            COLOR: 31
-        },
+        POSITION: [22, 5, .8, 0, 0, 0, 0],
+        PROPERTIES: { COLOR: 31 }
     }, {
         POSITION: [2, 12, 1.2, 22, 0, 0, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.double_size, g.bigger, g.half_reload, g.less_reload, g.more_range, g.bit_less_reload, g.orbitalstrikeInsignia]),
-            TYPE: defExports.falloutinsignia,
-            COLOR_OVERRIDE: 31,
-        },
+            SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.insignia]),
+            TYPE: defExports.falloutInsignia,
+            STAT_CALCULATOR: gunCalcNames.strike,
+            COLOR_OVERRIDE: 31
+        }
     }, {
-        POSITION: [13, 11, 0.01, 7, 0, 220, 0],
-        PROPERTIES: {
-            COLOR: 1,
-        },
+        POSITION: [13, 11, .01, 7, 0, 220, 0],
+        PROPERTIES: { COLOR: 1 }
     }, {
-        POSITION: [13, 11, 0.01, 7, 0, 140, 0],
-        PROPERTIES: {
-            COLOR: 1,
-        },
+        POSITION: [13, 11, .01, 7, 0, 140, 0],
+        PROPERTIES: { COLOR: 1 }
     }, {
-        POSITION: [14, 11, 0.01, 8, 0, 180, 0],
-        PROPERTIES: {
-            COLOR: 1,
-        },
-    },],
+        POSITION: [14, 11, .01, 8, 0, 180, 0],
+        PROPERTIES: { COLOR: 1 }
+    }],
+    PROPS: [makeAura(31)]
 };
-defExports.armap1 = {
+defExports.armaggedonInsigniaA = {
     SHAPE: 307,
-    CONTROLLERS: ['reverseSpin'],
     COLOR: 238,
-},
-    defExports.armap2 = {
-        SHAPE: 307,
-        CONTROLLERS: ['spin'],
-        COLOR: 238,
-    },
-    defExports.armap3 = {
-        CONTROLLERS: ['reverseSpin'],
-        SHAPE: 308,
-        COLOR: 238,
-        TURRETS: [{
-            POSITION: [12.5, 0, 0, 0, 361, 0],
-            TYPE: [defExports.armap1],
-        }, {
-            POSITION: [12.5, 0, 0, 0, 361, 0],
-            TYPE: [defExports.armap2],
-        },],
-    };
-defExports.armap4 = {
+    CONTROLLERS: ['reverseSpin']
+};
+defExports.armaggedonInsigniaB = {
+    SHAPE: 307,
+    COLOR: 238,
+    CONTROLLERS: ['spin']
+};
+defExports.armaggedonInsigniaC = {
     CONTROLLERS: ['reverseSpin'],
     SHAPE: 308,
     COLOR: 238,
     TURRETS: [{
-        POSITION: [10, 0, 0, 0, 361, 0],
-        TYPE: [defExports.armap3],
-    },],
+        POSITION: [12.5, 0, 0, 0, 361, 0],
+        TYPE: defExports.armaggedonInsigniaA
+    }, {
+        POSITION: [12.5, 0, 0, 0, 361, 0],
+        TYPE: defExports.armaggedonInsigniaB
+    }]
 };
-defExports.armabullet = {
+defExports.armaggedonInsigniaD = {
+    SHAPE: 308,
+    COLOR: 238,
+    CONTROLLERS: ['reverseSpin'],
+    TURRETS: [{
+        POSITION: [10, 0, 0, 0, 361, 0],
+        TYPE: defExports.armaggedonInsigniaC
+    }]
+};
+defExports.armaggedonBullet = {
     PARENT: [defExports.bullet],
+    LAYER: 21,
     PERSISTS_AFTER_DEATH: true,
     GO_THRU_OBSTACLES: true,
-    LAYER: 21,
-    GUNS: []
+    NO_SPEED_CALCULATION: true,
+    GUNS: ((out = []) => {
+        for (let i = 0; i < 360; i += 360/3) out.push({
+            POSITION: [2, 10, 1, 0, 0, i, 0],
+            PROPERTIES: {
+                SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.shrapnel, g.half_size, g.slow]),
+                TYPE: [defExports.miniNukeShoe, { PERSISTS_AFTER_DEATH: true }],
+                STAT_CALCULATOR: gunCalcNames.sustained,
+                AUTOFIRE: true,
+                SHOOT_ONCE: true
+            }
+        });
+        return out;
+    })()
 };
-for (let i = 0; i < 3; i++) defExports.armabullet.GUNS.push({
-    POSITION: [2, 10, 1, 0, 0, i * 120, 0],
-    PROPERTIES: {
-        SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.shrapnel, g.meta, g.shoot_once, g.half_size]),
-        TYPE: [defExports.miniNukeShoe, { PERSISTS_AFTER_DEATH: true }],
-        STAT_CALCULATOR: gunCalcNames.sustained,
-        AUTOFIRE: true
-    }
-});
-defExports.armainsignia = {
-    PARENT: [defExports.bullet],
-    PROPS: [makeAura(238)],
-    LAYER: 21,
-    SHAPE: 308,
-    BODY: {
-        RANGE: 35 * 2.25,
-    },
-    COLOR: 238,
-    HITS_OWN_TYPE: "forcedNever",
-    CONTROLLERS: ['portal2', 'targetSelf'],
+defExports.armaggedonInsignia = {
+    PARENT: [defExports.orbitalStrikeInsignia],
+    PROPS: [makeAura(238, .5)],
     TURRETS: [{
         POSITION: [15, 0, 0, 45, 361, 0],
-        TYPE: [defExports.armap1],
+        TYPE: defExports.armaggedonInsigniaA
     }, {
         POSITION: [15, 0, 0, 45, 361, 0],
-        TYPE: [defExports.armap2],
+        TYPE: defExports.armaggedonInsigniaB
     }, {
         POSITION: [12.5, 0, 0, 0, 361, 0],
-        TYPE: [defExports.armap2],
+        TYPE: defExports.armaggedonInsigniaA
     }, {
         POSITION: [12.5, 0, 0, 0, 361, 0],
-        TYPE: [defExports.armap2],
+        TYPE: defExports.armaggedonInsigniaB
     }, {
         POSITION: [10, 0, 0, 0, 361, 0],
-        TYPE: [defExports.armap4],
-    },],
+        TYPE: defExports.armaggedonInsigniaD
+    }],
     GUNS: [{
-        POSITION: [0, 20, 1, 10, 0, 0, Infinity],
+        POSITION: [0, 20, 1, 10, 0, 0, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.no_speed, g.orbitalstrike]),
-            TYPE: defExports.armabullet,
+            SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.strike, g.less_reload]),
+            TYPE: defExports.armaggedonBullet,
+            STAT_CALCULATOR: gunCalcNames.sustained,
+            CAN_SHOOT: false,
             SHOOT_ON_DEATH: true,
-            SKIN: 15,
-        },
-    },],
+            SKIN: 15
+        }
+    }]
 };
 defExports.armaggedon = {
     PARENT: [defExports.genericTank],
     LABEL: 'Armaggedon',
     DANGER: 8,
-    SKILL_CAP: [9, 9, 9, 9, 9, 9, 9, 9, 9, 9],
     BODY: {
-        SPEED: base.SPEED * 0.9,
-        FOV: base.FOV * 1.8,
+        FOV: base.FOV * 1.5,
+        SPEED: base.SPEED * .9,
     },
     GUNS: [{
         POSITION: [18, 12, 1.4, 0, 0, 0, 0],
@@ -167550,117 +167882,98 @@ defExports.armaggedon = {
         POSITION: [5, 15, -1.05, 6, 0, 0, 0],
     }, {
         POSITION: [18, 5, 1, 0, 0, 0, 0],
-        PROPERTIES: {
-            COLOR: 238
-        },
+        PROPERTIES: { COLOR: 238 }
     }, {
         POSITION: [2, 16, 1.2, 18, 0, 0, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.double_size, g.half_reload, g.less_reload, g.more_range, g.half_reload, g.bit_less_reload, g.orbitalstrikeInsignia]),
-            TYPE: defExports.armainsignia,
-            COLOR_OVERRIDE: 238,
-        },
+            SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.insignia, g.less_reload, g.bit_smaller]),
+            TYPE: defExports.armaggedonInsignia,
+            STAT_CALCULATOR: gunCalcNames.strike,
+            COLOR_OVERRIDE: 238
+        }
     }, {
-        POSITION: [18, 9, 0.01, 7, 0, 200, 0],
-        PROPERTIES: {
-            COLOR: 12,
-        },
+        POSITION: [18, 9, .01, 7, 0, 200, 0],
+        PROPERTIES: { COLOR: 12 }
     }, {
-        POSITION: [18, 9, 0.01, 7, 0, 160, 0],
-        PROPERTIES: {
-            COLOR: 12,
-        },
+        POSITION: [18, 9, .01, 7, 0, 160, 0],
+        PROPERTIES: { COLOR: 12 }
     }, {
-        POSITION: [5, 11, 0.01, 7, 0, 220, 0],
-        PROPERTIES: {
-            COLOR: 238,
-        },
+        POSITION: [5, 11, .01, 7, 0, 220, 0],
+        PROPERTIES: { COLOR: 238 }
     }, {
-        POSITION: [5, 11, 0.01, 7, 0, 140, 0],
-        PROPERTIES: {
-            COLOR: 238,
-        },
+        POSITION: [5, 11, .01, 7, 0, 140, 0],
+        PROPERTIES: { COLOR: 238 }
     }, {
-        POSITION: [5, 11, 0.01, 8, 0, 180, 0],
-        PROPERTIES: {
-            COLOR: 238,
-        },
-    },],
+        POSITION: [5, 11, .01, 8, 0, 180, 0],
+        PROPERTIES: { COLOR: 238 }
+    }]
 };
-defExports.pyrop1 = {
+defExports.pyroInsigniaA = {
     SHAPE: 307,
-    CONTROLLERS: ['reverseSpin'],
     COLOR: 261,
+    CONTROLLERS: ['reverseSpin']
 },
-    defExports.pyrop2 = {
-        SHAPE: 307,
-        CONTROLLERS: ['spin'],
-        COLOR: 261,
-    },
-    defExports.pyrop3 = {
-        CONTROLLERS: ['reverseSpin'],
-        SHAPE: 308,
-        COLOR: 261,
-        TURRETS: [{
-            POSITION: [12.5, 0, 0, 0, 361, 0],
-            TYPE: [defExports.pyrop1],
-        }, {
-            POSITION: [12.5, 0, 0, 0, 361, 0],
-            TYPE: [defExports.pyrop2],
-        },],
-    };
-defExports.pyrop4 = {
-    CONTROLLERS: ['reverseSpin'],
+defExports.pyroInsigniaB = {
+    SHAPE: 307,
+    COLOR: 261,
+    CONTROLLERS: ['spin']
+},
+defExports.pyroInsigniaC = {
     SHAPE: 308,
     COLOR: 261,
+    CONTROLLERS: ['reverseSpin'],
+    TURRETS: [{
+        POSITION: [12.5, 0, 0, 0, 361, 0],
+        TYPE: defExports.pyroInsigniaA
+    }, {
+        POSITION: [12.5, 0, 0, 0, 361, 0],
+        TYPE: defExports.pyroInsigniaB
+    }]
+};
+defExports.pyroInsigniaD = {
+    SHAPE: 308,
+    COLOR: 261,
+    CONTROLLERS: ['reverseSpin'],
     TURRETS: [{
         POSITION: [10, 0, 0, 0, 361, 0],
-        TYPE: [defExports.pyrop3],
-    },],
+        TYPE: defExports.pyroInsigniaC
+    }]
 };
-defExports.pyroinsignia = {
-    PARENT: [defExports.bullet],
-    PROPS: [makeAura(261)],
-    LAYER: 21,
-    SHAPE: 308,
-    BODY: {
-        RANGE: 35 * 2.25,
-    },
-    COLOR: 261,
-    HITS_OWN_TYPE: "forcedNever",
-    CONTROLLERS: ['portal2', 'targetSelf'],
+defExports.pyroInsignia = {
+    PARENT: [defExports.orbitalStrikeInsignia],
+    PROPS: [makeAura(261, .5)],
     TURRETS: [{
         POSITION: [15, 0, 0, 45, 361, 0],
-        TYPE: [defExports.pyrop1],
+        TYPE: defExports.pyroInsigniaA
     }, {
         POSITION: [15, 0, 0, 45, 361, 0],
-        TYPE: [defExports.pyrop2],
+        TYPE: defExports.pyroInsigniaB
     }, {
         POSITION: [15, 0, 0, 0, 361, 0],
-        TYPE: [defExports.pyrop4],
-    },],
-    GUNS: [],
+        TYPE: defExports.pyroInsigniaD
+    }],
+    GUNS: ((out = []) => {
+        for (let i = 0; i < 360; i += 45) out.push({
+            POSITION: [0, 10, 1, 0, 0, i, 0],
+            PROPERTIES: {
+                SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.bit_smaller, g.fast]),
+                TYPE: [defExports.neonAnniBullet, { PERSISTS_AFTER_DEATH: true }],
+                COLOR_OVERRIDE: 243,
+                CAN_SHOOT: false,
+                SHOOT_ON_DEATH: true,
+                SKIN: 15
+            }
+        });
+        return out;
+    })(),
 };
-for (let i = 0; i < 8; i++) defExports.pyroinsignia.GUNS.push({
-    POSITION: [0, 10, 1, 0, 0, i * 45, Infinity],
-    PROPERTIES: {
-        SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.fast]),
-        TYPE: [defExports.neonAnniBullet, {
-            PERSISTS_AFTER_DEATH: true,
-        }],
-        COLOR_OVERRIDE: 243,
-        SHOOT_ON_DEATH: true,
-        SKIN: 15,
-    }
-});
-defExports.pyrotechnician = {
+defExports.pyroTechnician = {
     PARENT: [defExports.genericTank],
     LABEL: 'Pyro Technician',
     DANGER: 8,
-    SKILL_CAP: [9, 9, 9, 9, 9, 9, 9, 9, 9, 9],
     BODY: {
-        SPEED: base.SPEED * 0.9,
-        FOV: base.FOV * 1.8,
+        FOV: base.FOV * 1.5,
+        SPEED: base.SPEED * .9
     },
     GUNS: [{
         POSITION: [23, 14, 1, 0, 0, 0, 0],
@@ -167670,176 +167983,137 @@ defExports.pyrotechnician = {
         POSITION: [6, 18, 1, 13.5, 0, 0, 0],
     }, {
         POSITION: [23, 6, 1.15, 0, 0, 0, 0],
+        PROPERTIES: { COLOR: 261 }
+    }, {
+        POSITION: [2, 18, .8, 23, 0, 0, 0],
         PROPERTIES: {
-            COLOR: 261
+            SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.insignia, g.one_fourth_reload, g.smaller]),
+            TYPE: defExports.pyroInsignia,
+            STAT_CALCULATOR: gunCalcNames.strike,
+            COLOR_OVERRIDE: 261
         },
     }, {
-        POSITION: [2, 18, 0.8, 23, 0, 0, 0],
-        PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.double_size, g.bigger, g.half_reload, g.more_range, g.half_size, g.half_reload, g.orbitalstrikeInsignia]),
-            TYPE: defExports.pyroinsignia,
-            COLOR_OVERRIDE: 261,
-        },
+        POSITION: [12, 9, .01, 7, 0, 200, 0],
+        PROPERTIES: { COLOR: 261 }
     }, {
-        POSITION: [12, 9, 0.01, 7, 0, 200, 0],
-        PROPERTIES: {
-            COLOR: 261,
-        },
+        POSITION: [12, 9, .01, 7, 0, 160, 0],
+        PROPERTIES: { COLOR: 261 }
     }, {
-        POSITION: [12, 9, 0.01, 7, 0, 160, 0],
-        PROPERTIES: {
-            COLOR: 261,
-        },
+        POSITION: [9, 13, .01, 7, 0, 240, 0],
+        PROPERTIES: { COLOR: 14 }
     }, {
-        POSITION: [9, 13, 0.01, 7, 0, 240, 0],
-        PROPERTIES: {
-            COLOR: 14,
-        },
+        POSITION: [9, 13, .01, 7, 0, 120, 0],
+        PROPERTIES: { COLOR: 14 }
     }, {
-        POSITION: [9, 13, 0.01, 7, 0, 120, 0],
-        PROPERTIES: {
-            COLOR: 14,
-        },
-    }, {
-        POSITION: [9, 11, 0.01, 8, 0, 180, 0],
-        PROPERTIES: {
-            COLOR: 14,
-        },
-    },],
+        POSITION: [9, 11, .01, 8, 0, 180, 0],
+        PROPERTIES: { COLOR: 14 }
+    }]
 };
-defExports.orbitalstrikep12 = {
+defExports.blackOrbitalStrikeInsigniaA = {
     SHAPE: 307,
-    CONTROLLERS: ['reverseSpin'],
     COLOR: 19,
+    CONTROLLERS: ['reverseSpin']
 },
-    defExports.orbitalstrikep22 = {
-        SHAPE: 307,
-        CONTROLLERS: ['spin'],
-        COLOR: 19,
-    },
-    defExports.orbitalstrikep32 = {
-        CONTROLLERS: ['reverseSpin'],
-        SHAPE: 308,
-        COLOR: 19,
-        TURRETS: [{
-            POSITION: [17.5, 0, 0, 45, 361, 0],
-            TYPE: [defExports.orbitalstrikep12],
-        }, {
-            POSITION: [17.5, 0, 0, 45, 361, 0],
-            TYPE: [defExports.orbitalstrikep22],
-        }, {
-            POSITION: [12.5, 0, 0, 0, 361, 0],
-            TYPE: [defExports.orbitalstrikep12],
-        }, {
-            POSITION: [12.5, 0, 0, 0, 361, 0],
-            TYPE: [defExports.orbitalstrikep22],
-        },],
-    };
-defExports.orbitalstrikep42 = {
+defExports.blackOrbitalStrikeInsigniaB = {
+    SHAPE: 307,
+    COLOR: 19,
+    CONTROLLERS: ['spin']
+},
+defExports.blackOrbitalStrikeInsigniaC = {
+    SHAPE: 308,
+    COLOR: 19,
     CONTROLLERS: ['reverseSpin'],
+    TURRETS: [{
+        POSITION: [17.5, 0, 0, 45, 361, 0],
+        TYPE: defExports.blackOrbitalStrikeInsigniaA
+    }, {
+        POSITION: [17.5, 0, 0, 45, 361, 0],
+        TYPE: defExports.blackOrbitalStrikeInsigniaB
+    }, {
+        POSITION: [12.5, 0, 0, 0, 361, 0],
+        TYPE: defExports.blackOrbitalStrikeInsigniaA
+    }, {
+        POSITION: [12.5, 0, 0, 0, 361, 0],
+        TYPE: defExports.blackOrbitalStrikeInsigniaB
+    }]
+};
+defExports.blackOrbitalStrikeInsigniaD = {
     SHAPE: 308,
     COLOR: 19,
+    CONTROLLERS: ['reverseSpin'],
     TURRETS: [{
         POSITION: [10, 0, 0, 0, 361, 0],
-        TYPE: [defExports.orbitalstrikep32],
+        TYPE: defExports.blackOrbitalStrikeInsigniaC
     }, {
         POSITION: [12.5, 0, 0, 0, 361, 0],
-        TYPE: [defExports.orbitalstrikep12],
+        TYPE: defExports.blackOrbitalStrikeInsigniaA
     }, {
         POSITION: [12.5, 0, 0, 0, 361, 0],
-        TYPE: [defExports.orbitalstrikep22],
-    },],
+        TYPE: defExports.blackOrbitalStrikeInsigniaB
+    }]
 };
-defExports.orbitalstrikeinsignia2 = {
-    PARENT: [defExports.bullet],
-    PROPS: [makeAura(9)],
-    LAYER: 21,
-    SHAPE: 308,
-    COLOR: 19,
-    HITS_OWN_TYPE: "forcedNever",
-    CONTROLLERS: ['portal2', 'targetSelf'],
+defExports.blackOrbitalStrikeInsignia = {
+    PARENT: [defExports.orbitalStrikeInsignia],
+    PROPS: [makeAura(9, .5)],
     TURRETS: [{
         POSITION: [15, 0, 0, 45, 361, 0],
-        TYPE: [defExports.orbitalstrikep12],
+        TYPE: defExports.blackOrbitalStrikeInsigniaA
     }, {
         POSITION: [15, 0, 0, 45, 361, 0],
-        TYPE: [defExports.orbitalstrikep22],
+        TYPE: defExports.blackOrbitalStrikeInsigniaB
     }, {
         POSITION: [12.5, 0, 0, 0, 361, 0],
-        TYPE: [defExports.orbitalstrikep12],
+        TYPE: defExports.blackOrbitalStrikeInsigniaA
     }, {
         POSITION: [12.5, 0, 0, 0, 361, 0],
-        TYPE: [defExports.orbitalstrikep22],
+        TYPE: defExports.blackOrbitalStrikeInsigniaB
     }, {
         POSITION: [10, 0, 0, 0, 361, 0],
-        TYPE: [defExports.orbitalstrikep42],
-    },],
-    GUNS: [{
-        POSITION: [0, 20, 1, 10, 0, 0, Infinity],
-        PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.no_speed, g.orbitalstrike]),
-            TYPE: defExports.orbitalstrikebullet,
-            SHOOT_ON_DEATH: true,
-            SKIN: 15,
-        },
-    },],
+        TYPE: defExports.blackOrbitalStrikeInsigniaD
+    }]
 };
-defExports.orbitalstrikevoid = {
-    PARENT: [defExports.auto3gun],
+defExports.blackOrbitalStrike = {
+    PARENT: [defExports.turretParent],
     LABEL: 'Orbital Strike',
-    BODY: {
-        FOV: 2,
-    },
+    BODY: { FOV: 2 },
     GUNS: [{
         POSITION: [18, 12, 1, 0, 0, 0, 0],
     }, {
         POSITION: [4, 12, -1.2, 8, 0, 0, 0],
     }, {
         POSITION: [18, 5, 1, 0, 0, 0, 0],
-        PROPERTIES: {
-            COLOR: 12
-        },
+        PROPERTIES: { COLOR: 12 }
     }, {
         POSITION: [2, 12, 1.2, 18, 0, 0, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.half_reload, g.less_reload, g.more_range, g.orbitalstrikeInsignia]),
-            TYPE: defExports.orbitalstrikeinsignia2,
-            COLOR_OVERRIDE: 19,
+            SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.insignia]),
+            TYPE: defExports.blackOrbitalStrikeInsignia,
+            STAT_CALCULATOR: gunCalcNames.strike,
+            COLOR_OVERRIDE: 19
         },
     }, {
-        POSITION: [11, 9, 0.01, 7, 0, 200, 0],
-        PROPERTIES: {
-            COLOR: 14,
-        },
+        POSITION: [11, 9, .01, 7, 0, 200, 0],
+        PROPERTIES: { COLOR: 14 }
     }, {
-        POSITION: [11, 9, 0.01, 7, 0, 160, 0],
-        PROPERTIES: {
-            COLOR: 14,
-        },
+        POSITION: [11, 9, .01, 7, 0, 160, 0],
+        PROPERTIES: { COLOR: 14 }
     }, {
-        POSITION: [9, 11, 0.01, 7, 0, 220, 0],
-        PROPERTIES: {
-            COLOR: 19,
-        },
+        POSITION: [9, 11, .01, 7, 0, 220, 0],
+        PROPERTIES: { COLOR: 19 }
     }, {
-        POSITION: [9, 11, 0.01, 7, 0, 140, 0],
-        PROPERTIES: {
-            COLOR: 19,
-        },
+        POSITION: [9, 11, .01, 7, 0, 140, 0],
+        PROPERTIES: { COLOR: 19 }
     }, {
-        POSITION: [9, 11, 0.01, 8, 0, 180, 0],
-        PROPERTIES: {
-            COLOR: 19,
-        },
-    },],
+        POSITION: [9, 11, .01, 8, 0, 180, 0],
+        PROPERTIES: { COLOR: 19 }
+    }]
 };
 defExports.voidPentagon = {
     PARENT: [defExports.genericTank],
     LABEL: 'Void Pentagon',
-    DANGER: 8,
-    FACING_TYPE: 'autospin',
-    COLOR: 9,
+    DANGER: 10,
     SHAPE: 5,
+    COLOR: 9,
     SIZE: 64,
     BODY: {
         FOV: base.FOV * 1.4,
@@ -167849,7 +168123,7 @@ defExports.voidPentagon = {
         SHIELD: 16,
         DAMAGE: 6
     },
-    PROPS: [makeAura(9)],
+    FACING_TYPE: 'autospin',
     GUNS: [{
         POSITION: [4, 3, 1.2, 7, 5, 36, 0],
         PROPERTIES: voiddrone
@@ -167882,19 +168156,19 @@ defExports.voidPentagon = {
         PROPERTIES: voiddrone
     },],
     TURRETS: [{
-        POSITION: [5, 7.25, 0, (360 / 5) * 1, 190, 1],
+        POSITION: [5, 7.25, 0, 0, 190, 1],
         TYPE: defExports.voidmortar
     }, {
-        POSITION: [5, 7.25, 0, (360 / 5) * 2, 190, 1],
+        POSITION: [5, 7.25, 0, 72, 190, 1],
         TYPE: defExports.voidmortar
     }, {
-        POSITION: [5, 7.25, 0, (360 / 5) * 3, 190, 1],
+        POSITION: [5, 7.25, 0, 144, 190, 1],
         TYPE: defExports.voidmortar
     }, {
-        POSITION: [5, 7.25, 0, (360 / 5) * 4, 190, 1],
+        POSITION: [5, 7.25, 0, 216, 190, 1],
         TYPE: defExports.voidmortar
     }, {
-        POSITION: [5, 7.25, 0, (360 / 5) * 5, 190, 1],
+        POSITION: [5, 7.25, 0, 288, 190, 1],
         TYPE: defExports.voidmortar
     }, {
         POSITION: [7, 8.5, 0, 36, 190, 0],
@@ -167914,9 +168188,10 @@ defExports.voidPentagon = {
     }, {
         POSITION: [8, 0, 0, 0, 361, 1],
         TYPE: defExports.voidPentagonGun
-    },],
+    }],
+    PROPS: [makeAura(9)],
     ON_DAMAGED: function (me, them) {
-        if (Math.random() < 0.0075) {
+        if (Math.random() < .0075) {
             me.x += 50 * Math.floor(Math.random() * 21 - 10);
             me.y += 50 * Math.floor(Math.random() * 21 - 10);
         }
@@ -168051,7 +168326,7 @@ for (let i = 0; i < 5; i++) defExports.bigVoidPenta.TURRETS.push({
 });
 for (let i = 0; i < 5; i++) defExports.bigVoidPenta.TURRETS.push({
     POSITION: [2, 8.75, 0, i * 72, 90, 1],
-    TYPE: defExports.orbitalstrikevoid
+    TYPE: defExports.blackOrbitalStrike
 });
 for (let i = 0; i < 5; i++) defExports.bigVoidPenta.GUNS.push({
     POSITION: [3, 1, 1.4, 7.25, 6, i * 72 + 36, 1 / 4],
@@ -168880,8 +169155,8 @@ defExports.biden = {
                 y: self.y
             }, self);
             boss.parent = boss.source = self;
-            boss.name = 'Agent';
-            boss.settings.independent = true;
+            boss.name = `${util.addBelonging(self.name)} Agent`;
+            boss.settings.independent = boss.settings.clearOnMasterUpgrade = true;
             boss.define(bosses[i]);
             boss.mainWeaponColor = (!i) ? 34 : 9;
             boss.setEvolution([]);
@@ -171461,10 +171736,6 @@ defExports.confidential = {
         COLOR: 8
     }]
 };
-defExports.moonRanger = {
-    PARENT: [defExports.sniper3gun],
-    HAS_NO_RECOIL: true,
-};
 defExports.moonSealer = {
     PARENT: [defExports.auto3gun],
     LABEL: 'Sealer',
@@ -172086,48 +172357,44 @@ defExports.moonNova = {
         COLOR: 207
     }]
 };
-defExports.moonorbitalstrikeinsignia = {
-    PARENT: [defExports.bullet],
-    PROPS: [makeAura(8)],
+defExports.moonOrbitalStrikeInsignia = {
+    PARENT: [defExports.orbitalStrikeInsignia],
     LAYER: 19,
-    SHAPE: 308,
-    BODY: {
-        RANGE: 250 * 2.25,
-    },
-    COLOR: 8,
-    HITS_OWN_TYPE: "forcedNever",
-    CONTROLLERS: ['portal2', 'targetSelf'],
     TURRETS: [{
         POSITION: [15, 0, 0, 45, 361, 0],
-        TYPE: [defExports.orbitalstrikep1],
+        TYPE: defExports.orbitalStrikeInsigniaA
     }, {
         POSITION: [15, 0, 0, 45, 361, 0],
-        TYPE: [defExports.orbitalstrikep2],
+        TYPE: defExports.orbitalStrikeInsigniaB
     }, {
         POSITION: [12.5, 0, 0, 0, 361, 0],
-        TYPE: [defExports.orbitalstrikep1],
+        TYPE: defExports.orbitalStrikeInsigniaA
     }, {
         POSITION: [12.5, 0, 0, 0, 361, 0],
-        TYPE: [defExports.orbitalstrikep2],
+        TYPE: defExports.orbitalStrikeInsigniaB
     }, {
         POSITION: [10, 0, 0, 0, 361, 0],
-        TYPE: [defExports.orbitalstrikep4],
-    },],
+        TYPE: defExports.orbitalStrikeInsigniaD
+    }],
     GUNS: [{
-        POSITION: [0, 20, 1, 10, 0, 0, Infinity],
+        POSITION: [0, 20, 1, 10, 0, 0, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.no_speed, g.orbitalstrike, g.stronger, g.stronger, g.stronger, g.orbitalstrike]),
-            TYPE: [defExports.orbitalstrikebullet, {
+            SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.strike]),
+            TYPE: [defExports.bullet, {
                 LAYER: 19,
+                PERSISTS_AFTER_DEATH: true,
+                GO_THRU_OBSTACLES: true,
+                NO_SPEED_CALCULATION: true
             }],
-            SHOOT_ON_DEATH: true,
-            SKIN: 15,
             COLOR_OVERRIDE: 8,
-        },
-    },],
+            CAN_SHOOT: false,
+            SHOOT_ON_DEATH: true,
+            SKIN: 15
+        }
+    }]
 };
-defExports.moonorbitalstrike = {
-    PARENT: [defExports.auto3gun],
+defExports.moonOrbitalStrike = {
+    PARENT: [defExports.turretParent],
     LABEL: 'Orbital Strike',
     GUNS: [{
         POSITION: [18, 14, 1, 0, 0, 0, 0],
@@ -172135,76 +172402,51 @@ defExports.moonorbitalstrike = {
         POSITION: [8, 14, -1.2, 4, 0, 0, 0],
     }, {
         POSITION: [18, 5, 1, 0, 0, 0, 0],
-        PROPERTIES: {
-            COLOR: 8
-        },
+        PROPERTIES: { COLOR: 8 }
     }, {
         POSITION: [2, 14, 1.2, 18, 0, 0, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.double_size, g.bigger, g.half_reload, g.less_reload, g.more_range, g.bit_less_reload, g.half_reload, g.half_reload, g.orbitalstrikeInsignia]),
-            TYPE: defExports.moonorbitalstrikeinsignia,
-            COLOR_OVERRIDE: 8,
+            SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.insignia]),
+            TYPE: defExports.moonOrbitalStrikeInsignia,
+            COLOR_OVERRIDE: 8
         },
     }, {
-        POSITION: [11, 9, 0.01, 7, 0, 200, 0],
-        PROPERTIES: {
-            COLOR: 0,
-        },
+        POSITION: [11, 9, .01, 7, 0, 200, 0],
+        PROPERTIES: { COLOR: 0 }
     }, {
-        POSITION: [11, 9, 0.01, 7, 0, 160, 0],
-        PROPERTIES: {
-            COLOR: 0,
-        },
+        POSITION: [11, 9, .01, 7, 0, 160, 0],
+        PROPERTIES: { COLOR: 0 }
     }, {
-        POSITION: [12, 9, 0.01, 7, 0, 240, 0],
-        PROPERTIES: {
-            COLOR: 0,
-        },
+        POSITION: [12, 9, .01, 7, 0, 240, 0],
+        PROPERTIES: { COLOR: 0 }
     }, {
-        POSITION: [12, 9, 0.01, 7, 0, 120, 0],
-        PROPERTIES: {
-            COLOR: 0,
-        },
+        POSITION: [12, 9, .01, 7, 0, 120, 0],
+        PROPERTIES: { COLOR: 0 }
     }, {
-        POSITION: [6, 11, 0.01, 7, 0, 260, 0],
-        PROPERTIES: {
-            COLOR: 8,
-        },
+        POSITION: [6, 11, .01, 7, 0, 260, 0],
+        PROPERTIES: { COLOR: 8 }
     }, {
-        POSITION: [6, 11, 0.01, 7, 0, 100, 0],
-        PROPERTIES: {
-            COLOR: 8,
-        },
+        POSITION: [6, 11, .01, 7, 0, 100, 0],
+        PROPERTIES: { COLOR: 8 }
     }, {
-        POSITION: [9, 11, 0.01, 7, 0, 220, 0],
-        PROPERTIES: {
-            COLOR: 8,
-        },
+        POSITION: [9, 11, .01, 7, 0, 220, 0],
+        PROPERTIES: { COLOR: 8 }
     }, {
-        POSITION: [9, 11, 0.01, 7, 0, 140, 0],
-        PROPERTIES: {
-            COLOR: 8,
-        },
+        POSITION: [9, 11, .01, 7, 0, 140, 0],
+        PROPERTIES: { COLOR: 8 }
     }, {
-        POSITION: [9, 11, 0.01, 8, 0, 180, 0],
-        PROPERTIES: {
-            COLOR: 8,
-        },
-    },],
+        POSITION: [9, 11, .01, 8, 0, 180, 0],
+        PROPERTIES: { COLOR: 8 }
+    }]
 };
 defExports.moonBoss = {
     PARENT: [defExports.genericTank],
-    LABEL: "Moon",
     NAME: "The Moon",
-    DANGER: 12,
-    SIZE: 300,
+    LABEL: "Moon",
+    DANGER: 14,
     SHAPE: 20,
     COLOR: 317,
-    HAS_NO_RECOIL: true,
-    SEE_INVISIBLE: true,
-    FACING_TYPE: ['autospin', { SPEED: .00125 }],
-    GO_THRU_OBSTACLES: true,
-    ABILITY_IMMUNE: true,
+    SIZE: 300,
     LAYER: 20,
     BODY: {
         HEALTH: 10000,
@@ -172212,66 +172454,71 @@ defExports.moonBoss = {
         REGEN: 0.0012,
         SPEED: 0.1
     },
+    FACING_TYPE: ['autospin', { SPEED: .00125 }],
+    GO_THRU_OBSTACLES: true,
+    ABILITY_IMMUNE: true,
+    SEE_INVISIBLE: true,
+    HAS_NO_RECOIL: true,
     TURRETS: [{
         POSITION: [0.5, 10, 0, (360 / 20) * 1.5, 100, 0],
-        TYPE: defExports.moonRanger
+        TYPE: defExports.sniper3gun
     }, {
         POSITION: [0.5, 10, 0, (360 / 20) * 2.5, 100, 0],
-        TYPE: defExports.moonRanger
+        TYPE: defExports.sniper3gun
     }, {
         POSITION: [0.5, 10, 0, (360 / 20) * 3.5, 100, 0],
-        TYPE: defExports.moonRanger
+        TYPE: defExports.sniper3gun
     }, {
         POSITION: [0.5, 10, 0, (360 / 20) * 4.5, 100, 0],
-        TYPE: defExports.moonRanger
+        TYPE: defExports.sniper3gun
     }, {
         POSITION: [0.5, 10, 0, (360 / 20) * 5.5, 100, 0],
-        TYPE: defExports.moonRanger
+        TYPE: defExports.sniper3gun
     }, {
         POSITION: [0.5, 10, 0, (360 / 20) * 6.5, 100, 0],
-        TYPE: defExports.moonRanger
+        TYPE: defExports.sniper3gun
     }, {
         POSITION: [0.5, 10, 0, (360 / 20) * 7.5, 100, 0],
-        TYPE: defExports.moonRanger
+        TYPE: defExports.sniper3gun
     }, {
         POSITION: [0.5, 10, 0, (360 / 20) * 8.5, 100, 0],
-        TYPE: defExports.moonRanger
+        TYPE: defExports.sniper3gun
     }, {
         POSITION: [0.5, 10, 0, (360 / 20) * 9.5, 100, 0],
-        TYPE: defExports.moonRanger
+        TYPE: defExports.sniper3gun
     }, {
         POSITION: [0.5, 10, 0, (360 / 20) * 10.5, 100, 0],
-        TYPE: defExports.moonRanger
+        TYPE: defExports.sniper3gun
     }, {
         POSITION: [0.5, 10, 0, (360 / 20) * 11.5, 100, 0],
-        TYPE: defExports.moonRanger
+        TYPE: defExports.sniper3gun
     }, {
         POSITION: [0.5, 10, 0, (360 / 20) * 12.5, 100, 0],
-        TYPE: defExports.moonRanger
+        TYPE: defExports.sniper3gun
     }, {
         POSITION: [0.5, 10, 0, (360 / 20) * 13.5, 100, 0],
-        TYPE: defExports.moonRanger
+        TYPE: defExports.sniper3gun
     }, {
         POSITION: [0.5, 10, 0, (360 / 20) * 14.5, 100, 0],
-        TYPE: defExports.moonRanger
+        TYPE: defExports.sniper3gun
     }, {
         POSITION: [0.5, 10, 0, (360 / 20) * 15.5, 100, 0],
-        TYPE: defExports.moonRanger
+        TYPE: defExports.sniper3gun
     }, {
         POSITION: [0.5, 10, 0, (360 / 20) * 16.5, 100, 0],
-        TYPE: defExports.moonRanger
+        TYPE: defExports.sniper3gun
     }, {
         POSITION: [0.5, 10, 0, (360 / 20) * 17.5, 100, 0],
-        TYPE: defExports.moonRanger
+        TYPE: defExports.sniper3gun
     }, {
         POSITION: [0.5, 10, 0, (360 / 20) * 18.5, 100, 0],
-        TYPE: defExports.moonRanger
+        TYPE: defExports.sniper3gun
     }, {
         POSITION: [0.5, 10, 0, (360 / 20) * 19.5, 100, 0],
-        TYPE: defExports.moonRanger
+        TYPE: defExports.sniper3gun
     }, {
         POSITION: [0.5, 10, 0, (360 / 20) * 20.5, 100, 0],
-        TYPE: defExports.moonRanger
+        TYPE: defExports.sniper3gun
     }, {
         POSITION: [2, 10.8, 0, (360 / 20) * 1, 0, 0],
         TYPE: defExports.moonSegmentA
@@ -172532,7 +172779,7 @@ defExports.moonBoss = {
         TYPE: defExports.moonLauncher
     }, {
         POSITION: [5.5, 0, 0, 0, 360, 1],
-        TYPE: defExports.moonorbitalstrike
+        TYPE: defExports.moonOrbitalStrike
     }]
 };
 defExports.legacyAC = {
@@ -172608,17 +172855,17 @@ for (let i = 0; i < 4; i++) defExports.boomCrasherMinion.GUNS.push({
         COLOR_OVERRIDE: 4
     }
 });
-defExports.neutronrocketeer = {
-    PARENT: [defExports.auto3gun],
+defExports.neutronRocketeer = {
+    PARENT: [defExports.turretParent],
     LABEL: 'Rocketeer',
     BODY: { FOV: 1.25 },
+    WEAPON_COLOR: 2,
     GUNS: [{
         POSITION: [10, 12.5, -0.5, 9.5, 0, 0, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.arty, g.arty, g.rocketeer, g.double, g.turret]),
-            TYPE: defExports.missileMagnetar,
-            STAT_CALCULATOR: gunCalcNames.sustained,
-            COLOR_OVERRIDE: 2
+            TYPE: defExports.rocket,
+            STAT_CALCULATOR: gunCalcNames.sustained
         }
     }, {
         POSITION: [16.5, 11.5, -1.5, 0, 0, 0, 0]
@@ -172626,9 +172873,8 @@ defExports.neutronrocketeer = {
         POSITION: [10, 12.5, -0.5, 9.5, 0, 180, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.arty, g.arty, g.rocketeer, g.double, g.turret]),
-            TYPE: defExports.missileMagnetar,
-            STAT_CALCULATOR: gunCalcNames.sustained,
-            COLOR_OVERRIDE: 2
+            TYPE: defExports.rocket,
+            STAT_CALCULATOR: gunCalcNames.sustained
         }
     }, {
         POSITION: [16.5, 11.5, -1.5, 0, 0, 180, 0]
@@ -172641,10 +172887,10 @@ defExports.neutronrocketeer = {
 defExports.neutronStarBoss = {
     PARENT: [defExports.genericTank],
     LABEL: 'Neutron Star',
-    SIZE: 42,
     DANGER: 10,
     SHAPE: 150,
     COLOR: 238,
+    SIZE: 42,
     BODY: {
         FOV: base.FOV * 1.15,
         HEALTH: 1400,
@@ -172659,7 +172905,7 @@ defExports.neutronStarBoss = {
         POSITION: [13.5, 4.5, 1, -3, 3, 33, .5],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.arty, g.arty, g.skim, g.less_range, g.less_range, g.less_reload]),
-            TYPE: defExports.missilePulsar,
+            TYPE: defExports.missile,
             STAT_CALCULATOR: gunCalcNames.sustained,
             COLOR_OVERRIDE: 2
         }
@@ -172669,7 +172915,7 @@ defExports.neutronStarBoss = {
         POSITION: [13.5, 4.5, 1, -3, 3, -33, .5],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.arty, g.arty, g.skim, g.less_range, g.less_range, g.less_reload]),
-            TYPE: defExports.missilePulsar,
+            TYPE: defExports.missile,
             STAT_CALCULATOR: gunCalcNames.sustained,
             COLOR_OVERRIDE: 2
         }
@@ -172679,7 +172925,7 @@ defExports.neutronStarBoss = {
         POSITION: [13.5, 4.5, 1, -3, -3, 33, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.arty, g.arty, g.skim, g.less_range, g.less_range, g.less_reload]),
-            TYPE: defExports.missilePulsar,
+            TYPE: defExports.missile,
             STAT_CALCULATOR: gunCalcNames.sustained,
             COLOR_OVERRIDE: 2
         }
@@ -172689,7 +172935,7 @@ defExports.neutronStarBoss = {
         POSITION: [13.5, 4.5, 1, -3, -3, -33, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.arty, g.arty, g.skim, g.less_range, g.less_range, g.less_reload]),
-            TYPE: defExports.missilePulsar,
+            TYPE: defExports.missile,
             STAT_CALCULATOR: gunCalcNames.sustained,
             COLOR_OVERRIDE: 2
         }
@@ -172721,7 +172967,7 @@ defExports.neutronStarBoss = {
         POSITION: [7.5, 5.5, -1.5, 0, 4, 180, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.arty, g.arty, g.rocketeer, g.smaller, g.half_reload]),
-            TYPE: defExports.missileQuasar,
+            TYPE: defExports.spinMissile,
             STAT_CALCULATOR: gunCalcNames.sustained,
             COLOR_OVERRIDE: 2
         }
@@ -172731,163 +172977,172 @@ defExports.neutronStarBoss = {
         POSITION: [7.5, 5.5, -1.5, 0, -4, 180, .5],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.arty, g.arty, g.rocketeer, g.smaller, g.half_reload]),
-            TYPE: defExports.missileQuasar,
+            TYPE: defExports.spinMissile,
             STAT_CALCULATOR: gunCalcNames.sustained,
             COLOR_OVERRIDE: 2
         }
     }],
     TURRETS: [{
         POSITION: [5, 3, 5, 33, 361, 1],
-        TYPE: defExports.neutronrocketeer
+        TYPE: defExports.neutronRocketeer
     }, {
         POSITION: [5, 3, -5, -33, 361, 1],
-        TYPE: defExports.neutronrocketeer
+        TYPE: defExports.neutronRocketeer
     }, {
         POSITION: [8, 2, 0, 0, 361, 1],
-        TYPE: defExports.neutronrocketeer
+        TYPE: defExports.neutronRocketeer
     }]
 };
 /******************************************* ALIENS ****************************************/
 defExports.tridrant = {
     PARENT: [defExports.food],
     LABEL: 'Tridrant',
-    VALUE: 50,
-    SHAPE: 3, // 292
+    SHAPE: 3,
+    COLOR: 242,
     SIZE: 5,
-    COLOR: 242, // 243
+    VALUE: 50,
     BODY: {
-        DAMAGE: 0.5,
+        DAMAGE: .5,
         DENSITY: 2,
         HEALTH: 2,
         PUSHABILITY: 0,
-        ACCELERATION: 0.01
+        ACCELERATION: .01
     },
     PROPS: [{
         POSITION: [1.2, 0, 0, 180, 0],
         SHAPE: 3,
-        COLOR: 9,
+        COLOR: 9
     }, {
-        POSITION: [0.5, 0, 0, 0, 1],
-        SHAPE: 3,
-    },],
-    DRAW_HEALTH: true
+        POSITION: [.5, 0, 0, 0, 1],
+        SHAPE: 3
+    }]
 };
-const tridrilldrone = {
-    SHOOT_SETTINGS: combineStats([g.drone, g.over, g.smaller]),
-    TYPE: defExports.drone,
-    MAX_CHILDREN: 3,
-};
-defExports.tridrillconstructor = createTurret(defExports.construct);
-defExports.buckshottridrill = createTurret(defExports.buckshot);
+defExports.tridrillConstructor = createTurret(defExports.construct, {
+    label: '',
+    ai: { FULL_VIEW: true },
+    stats: [g.auto, g.bigger]
+});
+defExports.tridrillBuckshot = createTurret(defExports.buckshot, {
+    label: '',
+    stats: [g.auto, g.bigger]
+});
 defExports.tridrill = {
     PARENT: [defExports.genericTank],
-    DANGER: 8,
     LABEL: 'Tridrill',
+    DANGER: 9,
     SHAPE: 3,
     COLOR: 242,
     SIZE: 24,
-    FACING_TYPE: 'autospin',
     BODY: {
         SPEED: 1.7,
         HEALTH: 860,
         DAMAGE: 4.25,
         ACCELERATION: 1.25,
-        REGEN: 0.056
+        REGEN: .056
     },
+    FACING_TYPE: 'autospin',
     PROPS: [{
         POSITION: [1.2, 0, 0, 180, 0],
         SHAPE: 3,
-        COLOR: 9,
+        COLOR: 9
     }, {
-        POSITION: [0.5, 0, 0, 0, 1],
-        SHAPE: 3,
-    },],
-    GUNS: [],
-    TURRETS: [],
+        POSITION: [.5, 0, 0, 0, 1],
+        SHAPE: 3
+    }],
+    GUNS: ((out = []) => {
+        for (let i = 0; i < 3; i++) out.push({
+            POSITION: [6, 7, 1.2, 7, 6, i * 120 + 60, 1],
+            PROPERTIES: {
+                SHOOT_SETTINGS: combineStats([g.drone, g.over, g.smaller]),
+                TYPE: defExports.drone,
+                MAX_CHILDREN: 3
+            }
+        }, {
+            POSITION: [6, 7, 1.2, 7, -6, i * 120 + 60, 1],
+            PROPERTIES: {
+                SHOOT_SETTINGS: combineStats([g.drone, g.over, g.smaller]),
+                TYPE: defExports.drone,
+                MAX_CHILDREN: 3
+            }
+        });
+        return out;
+    })(),
+    TURRETS: [...((out = []) => {
+        for (let i = 0; i < 3; i++) out.push({
+            POSITION: [6, 8.2, 0, i * 120, 220, 1],
+            TYPE: defExports.tridrillBuckshot
+        });
+        return out;
+    })(), {
+        POSITION: [7.5, 0, 0, 0, 360, 1],
+        TYPE: defExports.tridrillConstructor
+    }]
 };
-for (let i = 0; i < 3; i++) defExports.tridrill.TURRETS.push({
-    POSITION: [6, 8.2, 0, i * 120, 220, 1],
-    TYPE: defExports.buckshottridrill
-});
-defExports.tridrill.TURRETS.push({
-    POSITION: [7.5, 0, 0, 0, 361, 1],
-    TYPE: defExports.tridrillconstructor
-});
-for (let i = 0; i < 3; i++) defExports.tridrill.GUNS.push({
-    POSITION: [6, 7, 1.2, 7, 6, i * 120 + 60, 1],
-    PROPERTIES: tridrilldrone
-});
-for (let i = 0; i < 3; i++) defExports.tridrill.GUNS.push({
-    POSITION: [6, 7, 1.2, 7, -6, i * 120 + 60, 1],
-    PROPERTIES: tridrilldrone
-});
 defExports.quadrilith = {
     PARENT: [defExports.food],
     LABEL: 'Quadrilith',
-    VALUE: 500,
     SHAPE: 4,
-    SIZE: 8,
     COLOR: 136,
+    SIZE: 8,
+    VALUE: 500,
     BODY: {
         DAMAGE: 1,
         DENSITY: 2,
         HEALTH: 20,
         PUSHABILITY: 0,
-        ACCELERATION: 0.01
+        ACCELERATION: .01
     },
     PROPS: [{
         POSITION: [1.2, 0, 0, 0, 0],
         SHAPE: 4,
         COLOR: 9
     }, {
-        POSITION: [0.65, 0, 0, 45, 1],
+        POSITION: [.65, 0, 0, 45, 1],
         SHAPE: 4
     }, {
-        POSITION: [0.4, 0, 0, 180, 1],
+        POSITION: [.4, 0, 0, 180, 1],
         SHAPE: 4
-    }],
-    DRAW_HEALTH: true
+    }]
 };
 defExports.pentascyll = {
     PARENT: [defExports.food],
     LABEL: 'Pentascyll',
-    VALUE: 2500,
     SHAPE: 5,
-    SIZE: 12,
     COLOR: 224,
+    SIZE: 12,
+    VALUE: 2500,
     BODY: {
         DAMAGE: 2,
         DENSITY: 2,
         HEALTH: 35,
         PUSHABILITY: 0,
-        ACCELERATION: 0.01
+        ACCELERATION: .01
     },
     PROPS: [{
         POSITION: [1.2, 0, 0, 180, 0],
         SHAPE: 5,
-        COLOR: 9,
+        COLOR: 9
     }, {
         POSITION: [1.2, 0, 0, 180, 0],
         SHAPE: -5,
-        COLOR: 9,
+        COLOR: 9
     }, {
-        POSITION: [0.55, 0, 0, 0, 1],
+        POSITION: [.55, 0, 0, 0, 1],
         SHAPE: 5,
         COLOR: 9
     }, {
-        POSITION: [0.5, 0, 0, 180, 1],
+        POSITION: [.5, 0, 0, 180, 1],
         SHAPE: 5,
         COLOR: 16
-    }],
-    DRAW_HEALTH: true
+    }]
 };
 defExports.crackerPoly = {
     PARENT: [defExports.food],
     LABEL: 'Fras',
-    VALUE: 3500,
     SHAPE: 6,
-    SIZE: 14,
     COLOR: 196,
+    SIZE: 14,
+    VALUE: 3500,
     BODY: {
         DAMAGE: 3,
         DENSITY: 2,
@@ -172903,7 +173158,6 @@ defExports.crackerPoly = {
             BODY: { FOV: base.FOV * 2 }
         }]
     }],
-    DRAW_HEALTH: true,
     GIVE_KILL_MESSAGE: true
 };
 defExports.quadheatseekeroppress = {
@@ -172929,7 +173183,7 @@ for (let i = 0; i < 4; i++) defExports.quadheatseekeroppress.GUNS.push({
 defExports.keeperBoss = {
     PARENT: [defExports.genericTank],
     LABEL: 'Keeper',
-    DANGER: 8,
+    DANGER: 9,
     COLOR: 318,
     BODY: {
         FOV: base.FOV * 2,
@@ -172954,19 +173208,19 @@ defExports.keeperBoss = {
     }, {
         POSITION: [17.5, 8, 1, 0, 5.5, 0, .5],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.triplet, g.mach_smaller, g.stronger]),
+            SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.triplet, g.stronger]),
             TYPE: defExports.bullet
         }
     }, {
         POSITION: [17.5, 8, 1, 0, -5.5, 0, .5],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.triplet, g.mach_smaller, g.stronger]),
+            SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.triplet, g.stronger]),
             TYPE: defExports.bullet
         }
     }, {
         POSITION: [21, 8, 1, 0, 0, 0, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.triplet, g.mach_smaller, g.stronger]),
+            SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.triplet, g.stronger]),
             TYPE: defExports.bullet
         }
     }]
@@ -172996,10 +173250,10 @@ defExports.oppressorfreezer = {
 defExports.oppressor = {
     PARENT: [defExports.genericTank],
     LABEL: 'Oppressor',
+    DANGER: 10,
     SHAPE: 8,
     COLOR: 318,
     SIZE: 56,
-    ABILITY_IMMUNE: true,
     BODY: {
         HEALTH: 3000,
         DAMAGE: 7,
@@ -173008,13 +173262,14 @@ defExports.oppressor = {
         FOV: 1.2,
     },
     FACING_TYPE: 'autospin',
+    ABILITY_IMMUNE: true,
     GUNS: [],
+    TURRETS: [],
     PROPS: [{
         POSITION: [1.1, 0, 0, 0, 0],
         SHAPE: 8,
         COLOR: 261
     }],
-    TURRETS: [],
     ON_DAMAGED: function (me, them) {
         if (Math.random() < 0.01) {
             me.x += 50 * Math.floor(Math.random() * 21 - 10);
@@ -173027,12 +173282,12 @@ defExports.oppressor = {
 				y = self.y;
 			for (let i = 0; i < 4; i++) {
 				let tank = new Entity({
-					x: Math.cos(i * Math.PI / 5) + x,
-					y: Math.sin(i * Math.PI / 5) + y
+					x: Math.cos(i * Math.PI / 4) + x,
+					y: Math.sin(i * Math.PI / 4) + y
 				});
                 tank.parent = tank.source = self;
 				tank.team = self.team;
-                tank.settings.independent = true;
+                tank.settings.independent = boss.settings.clearOnMasterUpgrade = true;
                 tank.name = `${util.addBelonging(self.name)} Keeper`;
 				tank.define(Class.oppressorKeeper);
 			}
@@ -173087,54 +173342,54 @@ for (let i = 0; i < 4; i++) defExports.oppressor.GUNS.push({
     },
 });
 defExports.weirdGunnerAuto4oppress = {
-    PARENT: [defExports.weirdGunnerAuto1],
+    PARENT: [defExports.turretParent],
     GUNS: [{
         POSITION: [38, 8, 1, 0, 0, 0, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.sniper, g.mini, g.stream, g.faster, g.much_less_knock, g.half_recoil]),
             TYPE: defExports.bullet,
             COLOR_OVERRIDE: 318,
-            LABEL: "Sealer",
+            LABEL: "Sealer"
         }
     }, {
-        POSITION: [34, 8, 1, 0, 0, 0, 1 / 6],
+        POSITION: [34, 8, 1, 0, 0, 0, 1/6],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.sniper, g.mini, g.stream, g.faster, g.much_less_knock, g.half_recoil]),
             TYPE: defExports.bullet,
             COLOR_OVERRIDE: 318,
-            LABEL: "Sealer",
+            LABEL: "Sealer"
         }
     }, {
-        POSITION: [30, 8, 1, 0, 0, 0, 2 / 6],
-        PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.sniper, g.mini, g.stream, g.much_less_knock, g.half_recoil]),
-            TYPE: defExports.bullet,
-            COLOR_OVERRIDE: 318,
-            LABEL: "Sealer",
-        }
-    }, {
-        POSITION: [26, 8, 1, 0, 0, 0, 3 / 6],
+        POSITION: [30, 8, 1, 0, 0, 0, 2/6],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.sniper, g.mini, g.stream, g.faster, g.much_less_knock, g.half_recoil]),
             TYPE: defExports.bullet,
             COLOR_OVERRIDE: 318,
-            LABEL: "Sealer",
+            LABEL: "Sealer"
         }
     }, {
-        POSITION: [22, 8, 1, 0, 0, 0, 4 / 6],
-        PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.sniper, g.mini, g.stream, g.much_less_knock, g.half_recoil]),
-            TYPE: defExports.bullet,
-            COLOR_OVERRIDE: 318,
-            LABEL: "Sealer",
-        }
-    }, {
-        POSITION: [18, 8, 1, 0, 0, 0, 5 / 6],
+        POSITION: [26, 8, 1, 0, 0, 0, 3/6],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.sniper, g.mini, g.stream, g.faster, g.much_less_knock, g.half_recoil]),
             TYPE: defExports.bullet,
             COLOR_OVERRIDE: 318,
-            LABEL: "Sealer",
+            LABEL: "Sealer"
+        }
+    }, {
+        POSITION: [22, 8, 1, 0, 0, 0, 4/6],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.sniper, g.mini, g.stream, g.faster, g.much_less_knock, g.half_recoil]),
+            TYPE: defExports.bullet,
+            COLOR_OVERRIDE: 318,
+            LABEL: "Sealer"
+        }
+    }, {
+        POSITION: [18, 8, 1, 0, 0, 0, 5/6],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.sniper, g.mini, g.stream, g.faster, g.much_less_knock, g.half_recoil]),
+            TYPE: defExports.bullet,
+            COLOR_OVERRIDE: 318,
+            LABEL: "Sealer"
         }
     }, {
         POSITION: [5, 8, -1.6, 8, 0, 0, 0]
@@ -173162,37 +173417,32 @@ defExports.weirdGunnerAuto4oppress = {
     }]
 };
 defExports.subjectorUzi = {
-    PARENT: [defExports.auto3gun],
+    PARENT: [defExports.turretParent],
     LABEL: 'Uzi',
-    BODY: {
-        FOV: 1.175
-    },
+    BODY: { FOV: 1.175 },
     GUNS: [{
         POSITION: [20, 9, 1, 0, 0, 0, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.bit_more_damage, g.bit_more_reload, g.half_recoil]),
             TYPE: defExports.bullet,
-            COLOR_OVERRIDE: 318,
+            COLOR_OVERRIDE: 318
         }
     }, {
         POSITION: [17, 9, 1, 0, 0, 0, .5],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.bit_more_damage, g.bit_more_reload, g.half_recoil]),
             TYPE: defExports.bullet,
-            COLOR_OVERRIDE: 318,
+            COLOR_OVERRIDE: 318
         }
     }]
 };
 defExports.subjector = {
     PARENT: [defExports.genericTank],
     LABEL: 'Subjector',
-    DANGER: 8,
-    COLOR: 34,
+    DANGER: 9,
     SHAPE: 6,
+    COLOR: 34,
     SIZE: 30,
-    HITS_OWN_TYPE: 'hard',
-    FACING_TYPE: 'autospin',
-    STAT_NAMES: statNames.generic,
     BODY: {
         FOV: base.FOV * .85,
         SPEED: 1.4,
@@ -173201,49 +173451,52 @@ defExports.subjector = {
         DAMAGE: 4,
         DENSITY: base.DENSITY * 2
     },
+    HITS_OWN_TYPE: 'hard',
+    FACING_TYPE: 'autospin',
+    STAT_NAMES: statNames.generic,
     GUNS: [{
-        POSITION: [7, 3.5, .6, 7, 0, (360 / 6) * 1.5, 0],
+        POSITION: [7, 3.5, .6, 7, 0, 60 * 1.5, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.swarm, g.less_reload]),
             TYPE: defExports.swarm,
             STAT_CALCULATOR: gunCalcNames.swarm
         }
     }, {
-        POSITION: [7, 3.5, .6, 7, 0, (360 / 6) * 3.5, 1 / 3],
+        POSITION: [7, 3.5, .6, 7, 0, 60 * 3.5, 1/3],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.swarm, g.less_reload]),
             TYPE: defExports.swarm,
             STAT_CALCULATOR: gunCalcNames.swarm
         }
     }, {
-        POSITION: [7, 3.5, .6, 7, 0, (360 / 6) * 5.5, 2 / 3],
+        POSITION: [7, 3.5, .6, 7, 0, 60 * 5.5, 2/3],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.swarm, g.less_reload]),
             TYPE: defExports.swarm,
             STAT_CALCULATOR: gunCalcNames.swarm
         }
     }, {
-        POSITION: [7, 3.5, .6, 7, 0, (360 / 6) * 2.5, 0],
+        POSITION: [7, 3.5, .6, 7, 0, 60 * 2.5, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.swarm, g.less_reload]),
             TYPE: defExports.swarm,
             STAT_CALCULATOR: gunCalcNames.swarm
         }
     }, {
-        POSITION: [7, 3.5, .6, 7, 0, (360 / 6) * 4.5, 1 / 3],
+        POSITION: [7, 3.5, .6, 7, 0, 60 * 4.5, 1/3],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.swarm, g.less_reload]),
             TYPE: defExports.swarm,
             STAT_CALCULATOR: gunCalcNames.swarm
         }
     }, {
-        POSITION: [7, 3.5, .6, 7, 0, (360 / 6) * 6.5, 2 / 3],
+        POSITION: [7, 3.5, .6, 7, 0, 60 * 6.5, 2/3],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.swarm, g.less_reload]),
             TYPE: defExports.swarm,
             STAT_CALCULATOR: gunCalcNames.swarm
         }
-    },],
+    }],
     TURRETS: [{
         POSITION: [17.5, 0, 0, 0, 360, 1],
         TYPE: [defExports.eggBossCircleProp, { COLOR: 318 }],
@@ -173459,8 +173712,8 @@ defExports.irisEye = {
     COLOR: 9,
     TURRETS: [{
         POSITION: [11, 4, 0, 0, 0, 1],
-        TYPE: [defExports.bullet, { COLOR: 8 }],
-    },],
+        TYPE: [defExports.genericEntity, { COLOR: 8 }]
+    }]
 };
 defExports.irisExtinct = {
     PARENT: [defExports.auto3gun],
@@ -173473,28 +173726,28 @@ defExports.irisExtinct = {
         }
     }, {
         POSITION: [14, 14, -1.4, 1, 0, 0, 0]
-    },],
+    }],
     TURRETS: [{
         POSITION: [11, 0, 0, 0, 0, 1],
         TYPE: defExports.irisEye
-    },],
+    }]
 };
 defExports.irisBoss = {
     PARENT: [defExports.genericTank],
     LABEL: 'Iris',
-    DANGER: 8,
+    DANGER: 9,
     SHAPE: 8,
     COLOR: 40,
     SIZE: 33,
-    FACING_TYPE: 'autospin',
     BODY: {
         HEALTH: 1500,
         DAMAGE: 5.5,
         REGEN: 0.015,
         SPEED: 2.4
     },
+    FACING_TYPE: 'autospin',
     TURRETS: [],
-    GUNS: [],
+    GUNS: []
 };
 defExports.irisBoss.TURRETS.push({
     POSITION: [7, 0, 0, 0, 361, 1],
@@ -173548,7 +173801,7 @@ defExports.crasherspawnerifitwasgood = {
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.swarm, g.pound]),
             TYPE: [defExports.militiaDevastator, {
-                LABEL: 'sentry',
+                LABEL: 'Sentry',
                 VARIES_IN_SIZE: true,
                 DRAW_HEALTH: true
             }],
@@ -174007,7 +174260,7 @@ defExports.grudgeBoss = {
         POSITION: [6, 10, 1.05, 6, 0, 180, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.drone, g.bit_slow, g.smaller]),
-            TYPE: defExports.icecolliderDrone,
+            TYPE: defExports.iceColliderDrone,
             AUTOFIRE: true,
             SYNCS_SKILLS: true,
             STAT_CALCULATOR: gunCalcNames.drone,
@@ -178980,16 +179233,14 @@ defExports.rogueMothershipAI = {
     VALUE: 400000,
     BROADCAST_MESSAGE: 'A Rogue Mothership has been defeated!'
 };
-defExports.keeperAI = {
-    PARENT: [defExports.keeperBoss],
-    TYPE: 'miniboss',
-    LEVEL: 60,
-    VALUE: 1e5,
-    CONTROLLERS: ['nearestDifferentMaster', 'minion', 'canRepel', 'fleeAtLowHealth'],
-    AI: { NO_LEAD: true },
-    HITS_OWN_TYPE: 'hard',
-    SKILL: setSkill(1, 6, 6, 7, 9, 8, 7, 2, 0, 0),
-};
+defExports.tridrillAI = makeBossAI(defExports.tridrill, {
+    value: 3e5,
+    skill: setSkill(0, 8, 5, 7, 7, 8, 5, 5, 0, 0)
+});
+defExports.keeperAI = makeBossAI(defExports.keeperBoss, {
+    value: 1e5,
+    SKILL: setSkill(1, 6, 6, 7, 9, 8, 7, 2, 0, 0)
+});
 defExports.oppressorAI = {
     PARENT: [defExports.oppressor],
     TYPE: 'miniboss',
@@ -179067,88 +179318,101 @@ defExports.leshyAIred = {
 defExports.triangleBossTier1AI = makeBossAI(defExports.triangleBossTier1, {
     value: 4e5,
     controllers: ['nearestDifferentMaster', 'minion', 'fleeAtLowHealth', 'canRepel'],
-    evolutions: [['triangleBossTier1To2', 100]]
+    evolutions: [['triangleBossTier1To2', 100]],
+    broadcastMessage: 'The Triangle King has been defeated!'
 });
 defExports.triangleBossTier2AI = makeBossAI(defExports.triangleBossTier2, {
     value: 6e5,
     controllers: ['nearestDifferentMaster', 'minion', 'fleeAtLowHealth', 'canRepel'],
+    broadcastMessage: 'The Triangle King has been defeated!'
 });
 defExports.triangleBossTier3AI = makeBossAI(defExports.triangleBossTier3, {
     value: 8e5,
     controllers: ['nearestDifferentMaster', 'minion', 'canRepel'],
+    broadcastMessage: 'The Triangle King has been defeated!'
 });
 defExports.triangleBossTier4AI = makeBossAI(defExports.triangleBossTier4, {
     value: 1e6,
     controllers: ['nearestDifferentMaster', 'minion', 'canRepel'],
+    broadcastMessage: 'The Triangle King has been defeated!'
 });
 defExports.triangleBossTier5AI = makeBossAI(defExports.triangleBossTier5, {
     value: 5e6,
     controllers: ['nearestDifferentMaster', 'minion', 'canRepel'],
+    broadcastMessage: 'The Triangle King has been defeated!'
 });
 defExports.squareBossTier1AI = makeBossAI(defExports.squareBossTier1, {
     value: 4e5,
     controllers: ['nearestDifferentMaster', 'minion', 'fleeAtLowHealth', 'canRepel'],
-    evolutions: [['squareBossTier1To2', 100]]
+    evolutions: [['squareBossTier1To2', 100]],
+    broadcastMessage: 'The Mark King has been defeated!'
 });
 defExports.squareBossTier2AI = makeBossAI(defExports.squareBossTier2, {
     value: 6e5,
-    controllers: ['nearestDifferentMaster', 'minion', 'fleeAtLowHealth', 'canRepel']
+    controllers: ['nearestDifferentMaster', 'minion', 'fleeAtLowHealth', 'canRepel'],
+    broadcastMessage: 'The Mark King has been defeated!'
 });
 defExports.squareBossTier3AI = makeBossAI(defExports.squareBossTier3, {
     value: 8e5,
-    controllers: ['nearestDifferentMaster', 'minion', 'canRepel']
+    controllers: ['nearestDifferentMaster', 'minion', 'canRepel'],
+    broadcastMessage: 'The Mark King has been defeated!'
 });
 defExports.squareBossTier4AI = makeBossAI(defExports.squareBossTier4, {
     value: 1e6,
-    controllers: ['nearestDifferentMaster', 'minion', 'canRepel']
+    controllers: ['nearestDifferentMaster', 'minion', 'canRepel'],
+    broadcastMessage: 'The Mark King has been defeated!'
 });
 defExports.squareBossTier5AI = makeBossAI(defExports.squareBossTier5, {
     value: 5e6,
-    controllers: ['nearestDifferentMaster', 'minion', 'canRepel']
+    controllers: ['nearestDifferentMaster', 'minion', 'canRepel'],
+    broadcastMessage: 'The Mark King has been defeated!'
 });
 defExports.eggSpiritTier1AI = makeBossAI(defExports.eggSpiritTier1, {
     value: 4e5,
     controllers: ['nearestDifferentMaster', 'mapTargetToGoal', 'fleeAtLowHealth', 'canRepel'],
-    evolutions: [['eggSpiritTier1To2', 100]]
+    evolutions: [['eggSpiritTier1To2', 100]],
+    broadcastMessage: 'An Egg Spirit has been defeated!'
 });
 defExports.eggSpiritTier1AIWeak = makeBossAI(defExports.eggSpiritTier1, {
     value: 2e5,
     controllers: ['nearestDifferentMaster', 'mapTargetToGoal', 'fleeAtLowHealth', 'canRepel'],
     skill: setSkill(0, 3, 3, 4, 4, 4, 4, 0, 0, 0),
-    evolutions: [['eggSpiritTier1To2Weak', 100]]
+    evolutions: [['eggSpiritTier1To2Weak', 100]],
+    broadcastMessage: 'An Egg Spirit has been defeated!'
 });
 defExports.eggSpiritTier2AI = makeBossAI(defExports.eggSpiritTier2, {
     value: 6e5,
-    controllers: ['nearestDifferentMaster', 'mapTargetToGoal', 'fleeAtLowHealth', 'canRepel']
+    controllers: ['nearestDifferentMaster', 'mapTargetToGoal', 'fleeAtLowHealth', 'canRepel'],
+    broadcastMessage: 'An Egg Spirit has been defeated!'
 });
 defExports.eggSpiritTier2AIWeak = makeBossAI(defExports.eggSpiritTier2, {
     value: 4e5,
     controllers: ['nearestDifferentMaster', 'mapTargetToGoal', 'fleeAtLowHealth', 'canRepel'],
-    skill: setSkill(0, 3, 3, 4, 4, 4, 4, 0, 0, 0)
+    skill: setSkill(0, 3, 3, 4, 4, 4, 4, 0, 0, 0),
+    broadcastMessage: 'An Egg Spirit has been defeated!'
 });
 defExports.eggSpiritTier3AI = makeBossAI(defExports.eggSpiritTier3, {
     value: 8e5,
-    controllers: ['nearestDifferentMaster', 'mapTargetToGoal', 'canRepel']
+    controllers: ['nearestDifferentMaster', 'mapTargetToGoal', 'canRepel'],
+    broadcastMessage: 'An Egg Spirit has been defeated!'
 });
 defExports.eggSpiritTier4AI = makeBossAI(defExports.eggSpiritTier4, {
     value: 1e6,
-    controllers: ['nearestDifferentMaster', 'mapTargetToGoal', 'canRepel']
+    controllers: ['nearestDifferentMaster', 'mapTargetToGoal', 'canRepel'],
+    broadcastMessage: 'An Egg Spirit has been defeated!'
 });
-defExports.eggBossTier6AI = {
-    PARENT: [defExports.eggBossTier6],
-    TYPE: 'miniboss',
-    VARIES_IN_SIZE: true,
-    LEVEL: 60,
-    VALUE: 15e6,
-    CONTROLLERS: ['nearestDifferentMaster', 'minion', 'canRepel'],
-    //CONTROLLERS: ['nearestDifferentMaster', 'minion'/*, 'fleeAtLowHealth'*/, 'canRepel'],
-    AI: {
-        NO_LEAD: true
-    },
-    HITS_OWN_TYPE: 'hard',
-    SKILL: setSkill(0, 5, 5, 7, 7, 6, 0, 1, 0, 0),
-    BROADCAST_MESSAGE: 'An EK-Ⅵ has been defeated!'
-};
+defExports.eggSpiritTier5AI = makeBossAI(defExports.eggSpiritTier5, {
+    value: 5e6,
+    controllers: ['nearestDifferentMaster', 'mapTargetToGoal', 'canRepel'],
+    skill: setSkill(0, 5, 6, 5, 7, 7, 2, 1, 0, 0),
+    broadcastMessage: 'An Egg Spirit has been defeated!'
+});
+defExports.eggBossTier6AI = makeBossAI(defExports.eggBossTier6, {
+    value: 15e6,
+    controllers: ['nearestDifferentMaster', 'mapTargetToGoal', 'canRepel'],
+    skill: setSkill(0, 5, 5, 7, 7, 6, 0, 1, 0, 0),
+    broadcastMessage: 'The Egg King has been slain!'
+});
 defExports.PDKAI = {
     PARENT: [defExports.PDK_Main],
     TYPE: 'miniboss',
@@ -179163,21 +179427,6 @@ defExports.PDKAI = {
     HITS_OWN_TYPE: 'hard',
     SKILL: setSkill(0, 5, 5, 7, 7, 6, 1, 1, 0, 0),
     BROADCAST_MESSAGE: 'A PDK-175000 has been dismantled!'
-};
-defExports.es5AI = {
-    PARENT: [defExports.eggSpiritTier5],
-    TYPE: 'miniboss',
-    VARIES_IN_SIZE: true,
-    LEVEL: 60,
-    VALUE: 1e6,
-    CONTROLLERS: ['nearestDifferentMaster', 'minion', 'canRepel'],
-    //CONTROLLERS: ['nearestDifferentMaster', 'minion'/*, 'fleeAtLowHealth'*/, 'canRepel'],
-    AI: {
-        NO_LEAD: true
-    },
-    HITS_OWN_TYPE: 'hard',
-    SKILL: setSkill(0, 5, 6, 5, 7, 7, 2, 1, 0, 0),
-    BROADCAST_MESSAGE: 'An ES-Ⅴ has been defeated!'
 };
 defExports.voidPentagonAI = {
     PARENT: [defExports.voidPentagon],
@@ -179324,7 +179573,7 @@ defExports.grudgeAI = {
     },
     HITS_OWN_TYPE: 'hard',
     SKILL: setSkill(0, 5, 5, 6, 6, 6, 6, 1, 0, 0),
-    BROADCAST_MESSAGE: 'An Employee Grudge has been ended!'
+    BROADCAST_MESSAGE: 'An Employee Grudge has ended!'
 };
 defExports.grudgeAIWeaker = {
     PARENT: [defExports.grudgeBoss],
@@ -179346,7 +179595,7 @@ defExports.grudgeAIWeaker = {
     },
     HITS_OWN_TYPE: 'hard',
     SKILL: setSkill(0, 5, 5, 6, 6, 6, 6, 1, 0, 0),
-    BROADCAST_MESSAGE: 'An Employee Grudge has been ended!'
+    BROADCAST_MESSAGE: 'An Employee Grudge has ended!'
 };
 defExports.curveplexAI = {
     PARENT: [defExports.curveplexBoss],
@@ -179376,7 +179625,7 @@ defExports.orbitalspaceAI = {
     },
     HITS_OWN_TYPE: 'hard',
     SKILL: setSkill(0, 5, 5, 6, 6, 6, 6, 1, 0, 0),
-    BROADCAST_MESSAGE: 'Orbital Space has crashed!'
+    BROADCAST_MESSAGE: 'An Orbital Space has crashed!'
 };
 defExports.streakAI = {
     PARENT: [defExports.streakBoss],
@@ -181061,108 +181310,155 @@ defExports.soulless2AI = makeBossAI(defExports.soulless2, { value: 8e5 });
 defExports.soulless3AI = makeBossAI(defExports.soulless3, { value: 1e6 });
 defExports.soulless4AI = makeBossAI(defExports.soulless4, { value: 25e5 });
 defExports.soulless5AI = makeBossAI(defExports.soulless5, { value: 4e6 });
+defExports.soulless6AI = makeBossAI(defExports.soulless6, { value: 75e5 });
 defExports.pentagonBossTier1AI = makeBossAI(defExports.pentagonBossTier1, {
     value: 4e5,
     controllers: ['nearestDifferentMaster', 'mapTargetToGoal', 'fleeAtLowHealth'],
-    evolutions: [['pentagonBossTier1To2', 100]]
+    evolutions: [['pentagonBossTier1To2', 100]],
+    broadcastMessage: 'The Pentagon King has been defeated!'
 });
 defExports.pentagonBossTier2AI = makeBossAI(defExports.pentagonBossTier2, {
     value: 6e5,
-    controllers: ['nearestDifferentMaster', 'mapTargetToGoal', 'fleeAtLowHealth']
+    controllers: ['nearestDifferentMaster', 'mapTargetToGoal', 'fleeAtLowHealth'],
+    broadcastMessage: 'The Pentagon King has been defeated!'
 });
 defExports.pentagonBossTier3AI = makeBossAI(defExports.pentagonBossTier3, {
     value: 8e5,
-    controllers: ['nearestDifferentMaster', 'mapTargetToGoal']
+    controllers: ['nearestDifferentMaster', 'mapTargetToGoal'],
+    broadcastMessage: 'The Pentagon King has been defeated!'
 });
 defExports.pentagonBossTier4AI = makeBossAI(defExports.pentagonBossTier4, {
     value: 1e6,
-    controllers: ['nearestDifferentMaster', 'mapTargetToGoal']
+    controllers: ['nearestDifferentMaster', 'mapTargetToGoal'],
+    broadcastMessage: 'The Pentagon King has been defeated!'
 });
 defExports.hexagonBossTier1AI = makeBossAI(defExports.hexagonBossTier1, {
     value: 4e5,
     controllers: ['nearestDifferentMaster', 'mapTargetToGoal', 'fleeAtLowHealth'],
-    broadcastMessage: "An HK-Ⅰ has been defeated!",
-    evolutions: [['hexagonBossTier1To2', 100]]
+    evolutions: [['hexagonBossTier1To2', 100]],
+    broadcastMessage: "The Hexagon King has been defeated!",
 });
 defExports.hexagonBossTier2AI = makeBossAI(defExports.hexagonBossTier2, {
     value: 6e5,
     controllers: ['nearestDifferentMaster', 'mapTargetToGoal', 'fleeAtLowHealth'],
-    broadcastMessage: "An HK-Ⅱ has been defeated!"
+    broadcastMessage: "The Hexagon King has been defeated!"
 });
 defExports.hexagonBossTier3AI = makeBossAI(defExports.hexagonBossTier3, {
     value: 8e5,
     controllers: ['nearestDifferentMaster', 'mapTargetToGoal'],
-    broadcastMessage: "An HK-Ⅲ has been defeated!"
+    broadcastMessage: "The Hexagon King has been defeated!"
 });
 defExports.hexagonBossTier4AI = makeBossAI(defExports.hexagonBossTier4, {
     value: 1e6,
     controllers: ['nearestDifferentMaster', 'mapTargetToGoal'],
-    broadcastMessage: "An HK-Ⅳ has been defeated!"
+    broadcastMessage: "The Hexagon King has been defeated!"
 });
 defExports.heptagonBossTier1AI = makeBossAI(defExports.heptagonBossTier1, {
     value: 4e5,
     controllers: ['nearestDifferentMaster', 'mapTargetToGoal', 'fleeAtLowHealth'],
-    broadcastMessage: "An HPK-Ⅰ has been defeated!",
+    broadcastMessage: "The Heptagon King has been defeated!",
     evolutions: [['heptagonBossTier1To2', 100]]
 });
 defExports.heptagonBossTier2AI = makeBossAI(defExports.heptagonBossTier2, {
     value: 6e5,
     controllers: ['nearestDifferentMaster', 'mapTargetToGoal', 'fleeAtLowHealth'],
-    broadcastMessage: "An HPK-Ⅱ has been defeated!"
+    broadcastMessage: "The Heptagon King has been defeated!"
 });
 defExports.heptagonBossTier3AI = makeBossAI(defExports.heptagonBossTier3, {
     value: 8e5,
     controllers: ['nearestDifferentMaster', 'mapTargetToGoal'],
-    broadcastMessage: "An HPK-Ⅲ has been defeated!"
+    broadcastMessage: "The Heptagon King has been defeated!"
 });
-defExports.obp1AI = makeBossAI(defExports.obp1, { value: 2e5 });
-defExports.obp2AI = makeBossAI(defExports.obp2, { value: 4e5 });
-defExports.obp3AI = makeBossAI(defExports.obp3, { value: 7e5 });
-defExports.obt1AI = makeBossAI(defExports.obt1, { value: 4e5 });
+defExports.obp1AI = makeBossAI(defExports.obp1, {
+    value: 2e5,
+	skill: setSkill(0, 7, 4, 6, 6, 6, 9, 7, 0, 0),
+    broadcastMessage: 'An Oriental Battle Pentagon has been defeated!'
+});
+defExports.obp2AI = makeBossAI(defExports.obp2, {
+    value: 4e5,
+	skill: setSkill(0, 7, 4, 6, 6, 6, 9, 7, 0, 0),
+    broadcastMessage: 'An Oriental Battle Pentagon has been defeated!'
+});
+defExports.obp3AI = makeBossAI(defExports.obp3, {
+    value: 6e5,
+    skill: setSkill(0, 8, 5, 7, 7, 8, 5, 5, 0, 0),
+    broadcastMessage: 'An Oriental Battle Pentagon has been defeated!'
+});
+defExports.obp4AI = makeBossAI(defExports.obp4, {
+    value: 8e5,
+    skill: setSkill(0, 8, 5, 7, 7, 8, 5, 5, 0, 0),
+    broadcastMessage: 'An Oriental Battle Pentagon has been defeated!'
+});
+defExports.obp5AI = makeBossAI(defExports.obp5, {
+    value: 1e6,
+	skill: setSkill(0, 7, 4, 6, 6, 6, 9, 7, 0, 0),
+    broadcastMessage: 'An Oriental Battle Pentagon has been defeated!'
+});
+defExports.obt1AI = makeBossAI(defExports.obt1, {
+    value: 4e5,
+    broadcastMessage: 'An Oriental Battle Triangle has been defeated!'
+});
 defExports.chk1AI = makeBossAI(defExports.chk1, {
     value: 4e5,
     controllers: ['nearestDifferentMaster', 'mapTargetToGoal'],
-    skill: setSkill(0, 8, 5, 7, 7, 8, 5, 0, 0, 0),
-    evolutions: [['chk1To2', 100]]
+    skill: setSkill(0, 8, 5, 7, 7, 8, 5, 5, 0, 0),
+    evolutions: [['chk1To2', 100]],
+    broadcastMessage: 'The Chevron King has been defeated!'
 });
 defExports.chk2AI = makeBossAI(defExports.chk2, {
     controllers: ['nearestDifferentMaster', 'mapTargetToGoal'],
-    skill: setSkill(0, 8, 5, 7, 7, 8, 5, 0, 0, 0)
+    skill: setSkill(0, 8, 5, 7, 7, 8, 5, 5, 0, 0),
+    broadcastMessage: 'The Chevron King has been defeated!'
 });
 defExports.chk3AI = makeBossAI(defExports.chk3, {
     value: 6e5,
     controllers: ['nearestDifferentMaster', 'mapTargetToGoal'],
-    skill: setSkill(0, 8, 5, 7, 7, 8, 5, 0, 0, 0)
+    skill: setSkill(0, 8, 5, 7, 7, 8, 5, 5, 0, 0),
+    broadcastMessage: 'The Chevron King has been defeated!'
+});
+defExports.chk4AI = makeBossAI(defExports.chk4, {
+    value: 8e5,
+    controllers: ['nearestDifferentMaster', 'mapTargetToGoal'],
+    skill: setSkill(0, 8, 5, 7, 7, 8, 5, 5, 0, 0),
+    broadcastMessage: 'The Chevron King has been defeated!'
+});
+defExports.chk5AI = makeBossAI(defExports.chk5, {
+    value: 1e6,
+    controllers: ['nearestDifferentMaster', 'mapTargetToGoal'],
+    skill: setSkill(0, 8, 5, 7, 7, 8, 5, 5, 0, 0),
+    broadcastMessage: 'The Chevron King has been defeated!'
 });
 defExports.greenBossTier1AI = makeBossAI(defExports.greenBossTier1, { value: 4e5 });
 defExports.greenBossTier2AI = makeBossAI(defExports.greenBossTier2, { value: 6e5 });
 defExports.greenBossTier3AI = makeBossAI(defExports.greenBossTier3, { value: 8e6 });
 defExports.nk1AI = makeBossAI(defExports.nk1, {
     value: 3e5,
-    broadcastMessage: "An NK-Ⅰ has been defeated!"
+    broadcastMessage: "The Nadeshiko King has been defeated!"
 });
-defExports.nk2AI = makeBossAI(defExports.nk2, { broadcastMessage: "An NK-Ⅱ has been defeated!" });
+defExports.nk2AI = makeBossAI(defExports.nk2, { broadcastMessage: "The Nadeshiko King has been defeated!" });
 defExports.nk3AI = makeBossAI(defExports.nk3, {
     value: 7e5,
-    broadcastMessage: "An NK-Ⅲ has been defeated!"
+    broadcastMessage: "The Nadeshiko King has been defeated!"
 });
 defExports.nk4AI = makeBossAI(defExports.nk4, {
     value: 9e5,
-    broadcastMessage: "An NK-Ⅳ has been defeated!"
+    broadcastMessage: "The Nadeshiko King has been defeated!"
 });
 defExports.nk5AI = makeBossAI(defExports.nk5, {
     value: 11e5,
-    broadcastMessage: "An NK-Ⅴ has been defeated!"
+    broadcastMessage: "The Nadeshiko King has been defeated!"
 });
 defExports.nk6AI = makeBossAI(defExports.nk6, {
     value: 15e5,
-    skill: setSkill(2, 4, 8, 8, 8, 8, 5, 2, 0, 0),
-    broadcastMessage: "An NK-Ⅵ has been defeated!"
+    skill: setSkill(0, 6, 6, 8, 7, 7, 7, 4, 0, 0),
+    broadcastMessage: "The Nadeshiko King has been slain!"
 });
-defExports.nestKeeperAI = makeBossAI(defExports.nestKeeper, {
-    removePreviousControllers: ['moveInCircles'],
-    value: 4e5
+defExports.nk6AltAI = makeBossAI(defExports.nk6Alt, {
+    value: 15e5,
+    skill: setSkill(0, 6, 6, 8, 7, 7, 7, 4, 0, 0),
+    broadcastMessage: "The Nadeshiko King has been slain!"
 });
+defExports.nestKeeperAI = makeBossAI(defExports.nestKeeper, { value: 4e5 });
 defExports.triSeekerAI = makeBossAI(defExports.triSeeker, { value: 2e5 });
 defExports.jetBossAI = makeBossAI(defExports.jetBoss, {
     controllers: ['nearestDifferentMaster', 'mapTargetToGoal'],
@@ -181244,7 +181540,7 @@ defExports.eliteDefenderAIWeak = makeBossAI(defExports.eliteDefender, {
 	value: 4e5,
 	skill: setSkill(0, 6, 3, 4, 4, 3, 5, 0, 0, 0)
 });
-defExports.orthoAI = makeBossAI(defExports.ortho);
+defExports.orthoAI = makeBossAI(defExports.ortho, { value: 7e5 });
 defExports.testingthingAI = makeBossAI(defExports.testingthing, { value: 8e5 });
 defExports.rod1AI = makeBossAI(defExports.rod1, { value: 8e5 });
 defExports.battlegonAI = makeBossAI(defExports.battlegon, { value: 8e4 });
@@ -188615,7 +188911,7 @@ defExports.invoke = {
 		DAMAGE: base.DAMAGE * 1.5
     },
     FACING_TYPE: ['autospin', { SPEED: .0075 }],
-	STAT_NAME: statNames.drone,
+	STAT_NAMES: statNames.drone,
     MAX_CHILDREN: 21,
     GUNS: function(out = [], d = [0, 4, 1, 5, 2, 6, 3]) {
         for (let i = 0; i < 7; i++) out.push({
@@ -189193,7 +189489,7 @@ const giveInvuln = (them, time) => {
     while (master.master !== master) master = master.master;
     master.invuln = true;
     master.grantedInvuln = true;
-    master.invulnTime = [Date.now(), time];
+    master.invulnTime = [Date.now(), time * 1000];
     master.sendMessage(`You are now invulnerable for ${util.timeForHumans(time)}!`);
 };
 defExports.twinkle = {
@@ -190478,7 +190774,7 @@ defExports.newBuildwark = {
         POSITION: [2, 11, 1.1, 17, 4.5, 190, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.trap, g.block, g.twin, g.flank, g.more_range]),
-            TYPE: defExports.oldBlock,
+            TYPE: defExports.block,
             STAT_CALCULATOR: gunCalcNames.trap
         }
     }, {
@@ -190487,7 +190783,7 @@ defExports.newBuildwark = {
         POSITION: [2, 11, 1.1, 17, -4.5, 170, .5],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.trap, g.block, g.twin, g.flank, g.more_range]),
-            TYPE: defExports.oldBlock,
+            TYPE: defExports.block,
             STAT_CALCULATOR: gunCalcNames.trap
         }
     }]
@@ -192134,7 +192430,7 @@ defExports.swordBuilder = {
         POSITION: [2, 12, 1.1, 18, 0, 180, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.trap, g.block, g.more_range]),
-            TYPE: defExports.oldBlock,
+            TYPE: defExports.block,
             STAT_CALCULATOR: gunCalcNames.trap
         }
     }]
@@ -193301,7 +193597,7 @@ defExports.directorConqueror = {
     BODY: {
         ACCELERATION: base.ACCEL * .65,
         SPEED: base.SPEED * .65,
-        FOV: base.FOV * 1.9
+        FOV: base.FOV * 1.5
     },
     STAT_NAMES: statNames.generic,
     SKILL_CAP: [9, 9, 9, 9, 9, 9, 9, 9, 9, 9],
@@ -193315,15 +193611,16 @@ defExports.directorConqueror = {
     }, {
         POSITION: [2, 12, 1.2, 18, 0, 0, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.double_size, g.bigger, g.half_reload, g.less_reload, g.more_range, g.bit_less_reload, g.orbitalstrikeInsignia]),
-            TYPE: defExports.orbitalstrikeinsignia,
+            SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.insignia]),
+            TYPE: defExports.orbitalStrikeInsignia,
+            STAT_CALCULATOR: gunCalcNames.strike,
             COLOR_OVERRIDE: 8
         }
     }, {
         POSITION: [9, 16, 1.2, 7, 0, 180, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.drone, g.over, g.pound, g.destroy, g.much_bigger]),
-            TYPE: defExports.drone,
+            TYPE: defExports.hindDrone,
             AUTOFIRE: true,
             SYNCS_SKILLS: true,
             STAT_CALCULATOR: gunCalcNames.drone,
@@ -193398,7 +193695,7 @@ defExports.directorGuardianLauncher = {
     GUNS: [{
         POSITION: [9, 16, 1.2, 7, 0, 0, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.drone, g.over, g.pound, g.destroy, g.oxyrr, g.more_reload, g.bb2d, _siz(1.625)]),
+            SHOOT_SETTINGS: combineStats([g.drone, g.over, g.pound, g.destroy, g.oxyrr, g.more_reload, g.bb2d, _siz(1.65)]),
             TYPE: defExports.guardianDrone,
             AUTOFIRE: true,
             SYNCS_SKILLS: true,
@@ -197896,7 +198193,7 @@ defExports.pneumaticRifle = {
     GUNS: [{
         POSITION: [29, 9, 1.75, 0, 0, 0, 0],
         PROPERTIES: {
-            SHOOT_SETTINGS: combineStats([g.basic, g.mach, g.sShell, g.bit_more_reload, _shd(.5), _spr(.5)]),
+            SHOOT_SETTINGS: combineStats([g.basic, g.mach, g.sShell, g.bit_more_reload, _prd(.5)]),
             TYPE: defExports.explosiveShell
         }
     }, {
@@ -198566,7 +198863,7 @@ defExports.fallenSpikeAI = makeBossAI(defExports.fallenSpike, {
 defExports.battleCarrier = {
     PARENT: [defExports.genericTank],
     LABEL: "Battle Carrier",
-    DANGER: 9,
+    DANGER: 10,
     SHAPE: 3,
     COLOR: 5,
     SIZE: 27,
@@ -198677,7 +198974,6 @@ defExports.gunnerSquareSwivelVulcan = {
 	COLOR: 13,
 	CONTROLLERS: ['nearestDifferentMaster', 'canRepel', 'mapAltToFire'],
 	AI: { FULL_VIEW: true },
-	HAS_NO_RECOIL: true,
     GUNS: [{
         POSITION: [30, 1.5, 1, 0, -4.3, 0, 0],
         PROPERTIES: {
@@ -200574,7 +200870,7 @@ defExports.aussterbenTurret = {
         }
     }]
 };
-defExports.aussterben = function() {
+defExports.aussterben = (() => {
     const gunProps = {
         SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.dread, g.half_recoil]),
         TYPE: [defExports.bullet, { LABEL: 'Geschoss' }]
@@ -200595,8 +200891,8 @@ defExports.aussterben = function() {
         SIZE: 22,
         BODY: {
             FOV: base.FOV * 1.375,
-            HEALTH: 1250,
-            SHIELD: 5.25,
+            HEALTH: 1500,
+            SHIELD: 600,
             ACCELERATION: base.ACCEL * .75,
             SPEED: base.SPEED * .75
         },
@@ -200666,7 +200962,7 @@ defExports.aussterben = function() {
         size: 12,
         type: defExports.aussterbenTurret
     });
-}();
+})();
 defExports.aussterbenAI = makeBossAI(defExports.aussterben, {
     value: 8e5,
     skill: setSkill(0, 8, 6, 7, 7, 8, 7, 3, 0, 0),
@@ -200993,7 +201289,7 @@ defExports.fallenExcaliburAI = makeBossAI(defExports.fallenExcalibur, {
     controllers: ['nearestDifferentMaster', 'mapTargetToGoal'],
     skill: setSkill(0, 6, 6, 8, 8, 8, 9, 0, 0, 0)
 });
-defExports.fallenOrbitalStrikeBase = deepCopy(defExports.orbitalstrike),
+defExports.fallenOrbitalStrikeBase = deepCopy(defExports.orbitalStrike),
     defExports.fallenOrbitalStrikeBase.GUNS[1].POSITION = [5, 12, -1.2, 7, 0, 0, 0],
     defExports.fallenOrbitalStrikeBase.GUNS[4].PROPERTIES.COLOR = defExports.fallenOrbitalStrikeBase.GUNS[5].PROPERTIES.COLOR = 17;
 defExports.fallenOrbitalStrike = makeFallen(defExports.fallenOrbitalStrikeBase, { body: { fov: base.FOV * 2 } });
@@ -203306,7 +203602,7 @@ defExports.liteToBaseCollider = makeEvolution('colliderAI', {
     namePool: 'c',
     animation: { frameDef: 'liteToBaseCollider' }
 });
-defExports.liteToBaseIceCollider = makeEvolution('icecolliderAI', {
+defExports.liteToBaseIceCollider = makeEvolution('iceColliderAI', {
     broadcastType: 2,
     namePool: 'c'
 });
@@ -203382,7 +203678,7 @@ defExports.liteToBaseMessenger = makeEvolution('messengerAI', {
     broadcastType: 2,
     namePool: 'c'
 });
-defExports.liteToBaseIceMessenger = makeEvolution('icemessengerAI', {
+defExports.liteToBaseIceMessenger = makeEvolution('iceMessengerAI', {
     broadcastType: 2,
     namePool: 'c'
 });
@@ -203403,6 +203699,7 @@ defExports.baseToPolarPalisade = makeEvolution('icePalisadeAI');
 defExports.defenderToCustodian = makeEvolution('custodianAI', { animation: { frameDef: 'defenderToCustodian' } });
 defExports.baseToAnniversaryDefender = makeEvolution('anniversaryDefenderAI', { animation: { frameDef: 'baseToAnniversaryDefender' } });
 defExports.baseToEliteDefender = makeEvolution('eliteDefenderAIWeak');
+defExports.baseToDirtyDefender = makeEvolution('dirtyDefenderAI');
 defExports.summonerToTAS = makeEvolution('turretAssistedSummonerAI');
 defExports.baseToAnniversarySummoner = makeEvolution('anniversarySummonerAI');
 defExports.pinkToGreenGuardian = makeEvolution('greenGuardianAI', { animation: { frameDef: 'pinkToGreenGuardian' } });
@@ -203416,7 +203713,7 @@ defExports.baseToTriguardian = makeEvolution('triguardianAI', { animation: { fra
 defExports.baseToScramjetGuardian = makeEvolution('guardianJetAI');
 defExports.guardianToBattleCarrier = makeEvolution('battleCarrierAI');
 defExports.pulsarToCHK = makeEvolution('chk1AI');
-defExports.baseToIceCollider = makeEvolution('icecolliderAI', { animation: { frameDef: 'baseToIceCollider' } });
+defExports.baseToIceCollider = makeEvolution('iceColliderAI', { animation: { frameDef: 'baseToIceCollider' } });
 defExports.orangeToGreenDeltrablade = makeEvolution('greendeltrabladeAI', { animation: { frameDef: 'orangeToGreenDeltrablade' } });
 defExports.ultimateMultitoolToSwissToolset = makeEvolution('ultSwissToolsetAI');
 defExports.eggBossTier1To2 = makeEvolution('eggBossTier2AI', {
@@ -203444,7 +203741,6 @@ defExports.ungodlyTrapperMonster = {
     SHAPE: -4,
     COLOR: 34,
     BODY: { FOV: base.FOV * 1.15 },
-    HAS_NO_RECOIL: true,
     WEAPON_COLOR: 8,
     GUNS: [{
         POSITION: [15.5, 9, 1, 5, 0, 90, 0],
@@ -203539,14 +203835,12 @@ defExports.ungodlyTrapperMonster = {
 defExports.EQ5_Porcini = createTurret(defExports.porcini, {
     label: 'Porcini',
     stats: [g.auto, g.bigger],
-    hasNoRecoil: true,
     weaponColor: 8
 });
 defExports.EQ5_Trapmind = createTurret(defExports.trapmind, { hasNoRecoil: true });
 defExports.EQ5_TeraTrapper = createTurret(defExports.teraTrapper, {
     label: 'Tera Trapper',
     stats: [g.auto, g.bigger],
-    hasNoRecoil: true,
     weaponColor: 16
 });
 defExports.EQ5_HexaCorps = createTurret(makeFlank(defExports.newCorps, {
@@ -203565,7 +203859,6 @@ defExports.EQ5_DualTrapper = {
     LABEL: 'Dual Trapper',
     BODY: { FOV: base.FOV * 1.275 },
     STAT_NAMES: statNames.trap,
-    HAS_NO_RECOIL: true,
     WEAPON_COLOR: 8,
     GUNS: [{
         POSITION: [21, 6, 1, 0, 6.5, 0, 0]
@@ -203639,18 +203932,13 @@ defExports.EQ5_DualTrapper = {
 defExports.EQ5_Mailman = createTurret(defExports.splitBuilder, {
     label: 'Mailman',
     color: 8,
-    stats: [g.auto, g.bigger],
-    hasNoRecoil: true
+    stats: [g.auto, g.bigger]
 });
-defExports.EQ5_Adaptor = createTurret(defExports.adaptor, {
-    stats: [g.auto],
-    hasNoRecoil: true
-});
+defExports.EQ5_Adaptor = createTurret(defExports.adaptor, { stats: [g.auto] });
 defExports.EQ5_EMPTrapper = {
     LABEL: 'EMP Mega Trapper',
     COLOR: 8,
     BODY: { FOV: base.FOV * 1.5 },
-    HAS_NO_RECOIL: true,
     WEAPON_COLOR: 34,
     GUNS: [{
         POSITION: [16, 13, 1, 0, 0, 0, 0]
@@ -203792,7 +204080,6 @@ defExports.EQ5_DivineContriver = {
     LABEL: 'Contriver But Cooler',
     COLOR: 34,
     BODY: { FOV: base.FOV * 1.3 },
-    HAS_NO_RECOIL: true,
     WEAPON_COLOR: 16,
     GUNS: [{
         POSITION: [29, 2, 1, 0, -5.5, 0, .5],
@@ -203870,7 +204157,6 @@ defExports.EQ5_Trapliner = {
     COLOR: 34,
     BODY: { FOV: base.FOV * 1.2 },
     STAT_NAMES: statNames.trap,
-    HAS_NO_RECOIL: true,
     WEAPON_COLOR: 16,
     GUNS: [{
         POSITION: [24, 14, 1, 0, 0, 0, 0]
@@ -204152,7 +204438,6 @@ defExports.ungodlyTrapperMonster2 = {
     SHAPE: -4,
     COLOR: 8,
     BODY: { FOV: base.FOV * 2 },
-    HAS_NO_RECOIL: true,
     WEAPON_COLOR: 8,
     GUNS: [{
         POSITION: [15.5, 9, 1, 5, 0, 90, 0],
@@ -204239,18 +204524,15 @@ defExports.ungodlyTrapperMonster2 = {
 defExports.EQ6_TwinTwin = createTurret(defExports.twinTwin, {
     label: 'Twin Twin',
     stats: [g.auto, g.bigger],
-    hasNoRecoil: true,
     weaponColor: 8
 });
 defExports.EQ6_Growmind = createTurret(defExports.growmind, {
     label: 'Growmind',
-    stats: [g.auto, g.bigger],
-    hasNoRecoil: true
+    stats: [g.auto, g.bigger]
 });
 defExports.EQ6_Decoymind = createTurret(makeHivemind(defExports.turretHivemind, 'Decoymind', { amount: 1 }), {
     label: 'Decoymind',
-    stats: [g.auto, g.bigger],
-    hasNoRecoil: true
+    stats: [g.auto, g.bigger]
 });
 defExports.EQ6_DoubleCorps = createTurret(makeFlank(defExports.newCorps, {
     label: 'Double Corps',
@@ -204264,7 +204546,6 @@ defExports.EQ6_DoubleCorps = createTurret(makeFlank(defExports.newCorps, {
 defExports.EQ6_Arthritis = createTurret(cloneWithSettings(defExports.arthritis, { PROPS: [] }), {
     label: 'Arthritis',
     stats: [g.auto, g.bigger],
-    hasNoRecoil: true,
     weaponColor: 8
 });
 defExports.EQ6_Override = {
@@ -204272,7 +204553,6 @@ defExports.EQ6_Override = {
     LABEL: 'Override',
     COLOR: 8,
     BODY: { FOV: base.FOV * 3 },
-    HAS_NO_RECOIL: true,
     MAX_CHILDREN: 16,
     WEAPON_COLOR: 8,
     GUNS: [{
@@ -204296,23 +204576,19 @@ defExports.EQ6_Override = {
 };
 defExports.EQ6_Royale = createTurret(defExports.lancemind, {
     label: 'Royale',
-    stats: [g.auto, g.bigger],
-    hasNoRecoil: true
+    stats: [g.auto, g.bigger]
 });
 defExports.EQ6_Impeacher = createTurret(defExports.impeacher, {
     label: 'Impeacher',
-    stats: [g.auto, g.bigger],
-    hasNoRecoil: true
+    stats: [g.auto, g.bigger]
 });
 defExports.EQ6_Thrasher = createTurret(defExports.thrash, {
     label: 'Thrasher',
-    stats: [g.auto, g.bigger],
-    hasNoRecoil: true
+    stats: [g.auto, g.bigger]
 });
 defExports.EQ6_Omnimancer = createTurret(defExports.omnimancer, {
     label: 'Omnimancer',
-    stats: [g.auto, g.bigger],
-    hasNoRecoil: true
+    stats: [g.auto, g.bigger]
 });
 defExports.EQ6_EMT = createTurret(defExports.emt, {
     label: 'EMT',
@@ -204320,8 +204596,7 @@ defExports.EQ6_EMT = createTurret(defExports.emt, {
 });
 defExports.EQ6_Kevlar = createTurret(defExports.protectedCanoe, {
     label: 'Kevlar',
-    stats: [g.auto, g.bigger],
-    hasNoRecoil: true
+    stats: [g.auto, g.bigger]
 });
 defExports.EQ6_W_Minion = {
     PARENT: [defExports.genericTank],
@@ -204343,6 +204618,7 @@ defExports.EQ6_W_Minion = {
     HITS_OWN_TYPE: 'hardWithBuffer',
     CONTROLLERS: ['nearestDifferentMaster', 'mapAltToFire', 'minion', 'canRepel', 'hangOutNearMaster'],
     STAT_NAMES: statNames.generic,
+    HAS_NO_RECOIL: true,
     TURRETS: [{
         POSITION: [16.6, 0, 0, 0, 0, 1],
         TYPE: defExports.eggBossCircleProp
@@ -204367,7 +204643,6 @@ defExports.EQ6_X_Minion = {
     DANGER: 11,
     SHAPE: 12,
     SIZE: 42,
-    HAS_NO_RECOIL: true,
     BODY: {
         FOV: .8,
         SPEED: 1.2,
@@ -204381,6 +204656,7 @@ defExports.EQ6_X_Minion = {
     HITS_OWN_TYPE: 'hardWithBuffer',
     CONTROLLERS: ['nearestDifferentMaster', 'mapAltToFire', 'minion', 'canRepel', 'hangOutNearMaster'],
     STAT_NAMES: statNames.generic,
+    HAS_NO_RECOIL: true,
     TURRETS: [{
         POSITION: [16.6, 0, 0, 0, 0, 1],
         TYPE: defExports.eggBossCircleProp
@@ -204434,7 +204710,6 @@ defExports.EQ6_Y_Minion = {
     DANGER: 11,
     SHAPE: 12,
     SIZE: 36,
-    HAS_NO_RECOIL: true,
     BODY: {
         FOV: .8,
         SPEED: 2.2,
@@ -204448,6 +204723,7 @@ defExports.EQ6_Y_Minion = {
     HITS_OWN_TYPE: 'hardWithBuffer',
     CONTROLLERS: ['nearestDifferentMaster', 'mapAltToFire', 'minion', 'canRepel', 'hangOutNearMaster'],
     STAT_NAMES: statNames.generic,
+    HAS_NO_RECOIL: true,
     WEAPON_COLOR: 8,
     GUNS: [{
         POSITION: [1, 2, 1, 1, -12, 120, 0],
@@ -204555,6 +204831,7 @@ defExports.EQ6_Z_Minion = {
     HITS_OWN_TYPE: 'hardWithBuffer',
     CONTROLLERS: ['nearestDifferentMaster', 'mapAltToFire', 'minion', 'canRepel', 'hangOutNearMaster'],
     STAT_NAMES: statNames.generic,
+    HAS_NO_RECOIL: true,
     WEAPON_COLOR: 8,
     TURRETS: [{
         POSITION: [16.6, 0, 0, 0, 0, 1],
@@ -204613,6 +204890,7 @@ defExports.EQ6_Century_Egg = {
     HITS_OWN_TYPE: 'hardWithBuffer',
     CONTROLLERS: ['nearestDifferentMaster', 'mapAltToFire', 'minion', 'canRepel', 'hangOutNearMaster'],
     STAT_NAMES: statNames.generic,
+    HAS_NO_RECOIL: true,
     GUNS: [{
         POSITION: [0, 7, 1, 0, 0, 180, 0],
         PROPERTIES: {
@@ -204912,6 +205190,7 @@ defExports.EQ6_Cemani_Egg = {
     HITS_OWN_TYPE: 'hardWithBuffer',
     CONTROLLERS: ['nearestDifferentMaster', 'mapAltToFire', 'minion', 'canRepel', 'hangOutNearMaster'],
     STAT_NAMES: statNames.generic,
+    HAS_NO_RECOIL: true,
     GUNS: [{
         POSITION: [2, 8, -0.5, 9.8, 0, 0, 0]
     }, {
@@ -205010,7 +205289,6 @@ defExports.EQ6_Base = {
     },
     FACING_TYPE: ['autospin', { SPEED: -.00125 }],
     STAT_NAMES: statNames.generic,
-    HAS_NO_RECOIL: true,
     GUNS: [{
         POSITION: [0, 5, 0, 0, 0, 0, 0],
         PROPERTIES: {
@@ -205316,7 +205594,6 @@ defExports.EQ6_EMPTrapper = {
     LABEL: 'EMP Mega Trapper',
     COLOR: 34,
     BODY: { FOV: base.FOV * 1.3 },
-    HAS_NO_RECOIL: true,
     WEAPON_COLOR: 34,
     GUNS: [{
         POSITION: [16, 13, 1, 0, 0, 22.5, 0]
@@ -205369,7 +205646,6 @@ defExports.EQ6_Phosphorous = createTurret(cloneWithSettings(defExports.phosphoro
     label: "Phosphorous",
     color: 8,
     stats: [g.auto, g.bigger],
-    hasNoRecoil: true,
     weaponColor: 8
 });
 defExports.EQ6_BentBoomer = {
@@ -205379,7 +205655,6 @@ defExports.EQ6_BentBoomer = {
     BODY: { FOV: base.FOV * 1.15 },
     SCOPED: true,
     STAT_NAMES: statNames.boomer,
-    HAS_NO_RECOIL: true,
     WEAPON_COLOR: 16,
     GUNS: [{
         POSITION: [8, 10, 1, 8, -2, -35, 0]
@@ -205408,7 +205683,6 @@ defExports.EQ6_SuperTrapper = {
     LABEL: 'Super Egg Trapper',
     BODY: { FOV: base.FOV * 1.275 },
     STAT_NAMES: statNames.trap,
-    HAS_NO_RECOIL: true,
     WEAPON_COLOR: 16,
     GUNS: [{
         POSITION: [8, 10, 1, 8, -2, -35, 0]
@@ -205501,7 +205775,6 @@ defExports.EQ6_Mountain = {
     COLOR: 8,
     BODY: { FOV: base.FOV * 1.15 },
     STAT_NAMES: statNames.block,
-    HAS_NO_RECOIL: true,
     WEAPON_COLOR: 8,
     GUNS: [{
         POSITION: [18, 12, 1, 0, 0, 0, 0]
@@ -205723,36 +205996,46 @@ defExports.eggQueenTier6 = {
     }],
     ON_Q: me => me.upgradeTank(Class.eggQueenTier1)
 };
-defExports.EQ6_W_Minion_AI = makeBossAI(cloneWithSettings(defExports.EQ6_W_Minion, { COLOR: 34 }), {
+defExports.EQ6_W_Minion_AI = makeBossAI(cloneWithSettings(defExports.EQ6_W_Minion, {
+    COLOR: 34,
+    BODY: defExports.eggQueenTier3.BODY,
+    DAMAGE_CLASS: 2
+}), { value: 8e5 });
+defExports.EQ6_X_Minion_AI = makeBossAI(cloneWithSettings(defExports.EQ6_X_Minion, {
+    COLOR: 34,
+    BODY: defExports.eggQueenTier3.BODY,
+    DAMAGE_CLASS: 2
+}), {
     value: 8e5,
-    skill: setSkill(9, 9, 9, 9, 9, 9, 9, 9, 9, 9)
-});
-defExports.EQ6_X_Minion_AI = makeBossAI(cloneWithSettings(defExports.EQ6_X_Minion, { COLOR: 34 }), {
-    value: 8e5,
-    skill: setSkill(9, 9, 9, 9, 9, 9, 9, 9, 9, 9),
     broadcastMessage: 'An X Minion has been defeated'
 });
-defExports.EQ6_Y_Minion_AI = makeBossAI(cloneWithSettings(defExports.EQ6_Y_Minion, { COLOR: 34 }), {
+defExports.EQ6_Y_Minion_AI = makeBossAI(cloneWithSettings(defExports.EQ6_Y_Minion, {
+    COLOR: 34,
+    BODY: defExports.eggQueenTier3.BODY,
+    DAMAGE_CLASS: 2
+}), { value: 8e5 });
+defExports.EQ6_Z_Minion_AI = makeBossAI(cloneWithSettings(defExports.EQ6_Z_Minion, {
+    COLOR: 34,
+    BODY: defExports.eggQueenTier3.BODY,
+    DAMAGE_CLASS: 2
+}), { value: 8e5 });
+defExports.EQ6_Century_Egg_AI = makeBossAI(cloneWithSettings(defExports.EQ6_Century_Egg, {
+    COLOR: 34,
+    BODY: defExports.eggQueenTier3.BODY,
+    DAMAGE_CLASS: 2
+}), { value: 8e5 });
+defExports.EQ6_Iron_Egg_AI = makeBossAI(cloneWithSettings(defExports.EQ6_Iron_Egg, {
+    COLOR: 34,
+    BODY: defExports.eggQueenTier3.BODY,
+    DAMAGE_CLASS: 2
+}), {
     value: 8e5,
-    skill: setSkill(9, 9, 9, 9, 9, 9, 9, 9, 9, 9)
+    controllers: ['nearestDifferentMaster', 'mapTargetToGoal']
 });
-defExports.EQ6_Z_Minion_AI = makeBossAI(cloneWithSettings(defExports.EQ6_Z_Minion, { COLOR: 34 }), {
-    value: 8e5,
-    skill: setSkill(9, 9, 9, 9, 9, 9, 9, 9, 9, 9)
-});
-defExports.EQ6_Century_Egg_AI = makeBossAI(cloneWithSettings(defExports.EQ6_Century_Egg, { COLOR: 34 }), {
-    value: 8e5,
-    skill: setSkill(9, 9, 9, 9, 9, 9, 9, 9, 9, 9)
-});
-defExports.EQ6_Iron_Egg_AI = makeBossAI(cloneWithSettings(defExports.EQ6_Iron_Egg, { COLOR: 34 }), {
-    value: 8e5,
-    controllers: ['nearestDifferentMaster', 'mapTargetToGoal'],
-    skill: setSkill(9, 9, 9, 9, 9, 9, 9, 9, 9, 9)
-});
-defExports.EQ6_Cemani_Egg_AI = makeBossAI(cloneWithSettings(defExports.EQ6_Cemani_Egg, { COLOR: 34 }), {
-    value: 8e5,
-    skill: setSkill(9, 9, 9, 9, 9, 9, 9, 9, 9, 9)
-});
+defExports.EQ6_Cemani_Egg_AI = makeBossAI(cloneWithSettings(defExports.EQ6_Cemani_Egg, {
+    COLOR: 34,
+    BODY: defExports.eggQueenTier3.BODY
+}), { value: 8e5 });
 defExports.eggQueenTier5AI = makeBossAI(defExports.eggQueenTier5, {
     value: 5e6,
     controllers: ['nearestDifferentMaster', 'mapTargetToGoal'],
@@ -205882,7 +206165,7 @@ defExports.miniSplitFogbox = makeAuto({
             POSITION: [14, 3, 4, 0, 0, 120 * i + 60, 0],
             PROPERTIES: {
                 AUTOFIRE: true,
-                SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.pure_gunner, g.machgun, g.less_range]),
+                SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.pure_gunner, g.machgun, g.meta, g.less_range]),
                 TYPE: [defExports.bullet, { PERSISTS_AFTER_DEATH: true }]
             }
         });
@@ -205906,7 +206189,7 @@ defExports.miniIceFogbox = makeAuto({
             POSITION: [14, 3, 4, 0, 0, 120 * i + 60, 0],
             PROPERTIES: {
                 AUTOFIRE: true,
-                SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.pure_gunner, g.machgun, g.less_range]),
+                SHOOT_SETTINGS: combineStats([g.basic, g.twin, g.pure_gunner, g.machgun, g.meta, g.less_range]),
                 TYPE: [defExports.chillerBullet, { PERSISTS_AFTER_DEATH: true }]
             }
         });
@@ -206256,6 +206539,523 @@ defExports.miniMinitrap = {
         }
     }]
 };
+// Continue…
+defExports.rejuvenationBullet = {
+    PARENT: [defExports.bullet],
+    PROPS: [{
+        POSITION: [.5, 0, 0, 0, 1],
+        SHAPE: 0,
+        COLOR: 5
+    }]
+};
+defExports.rejuvenationBubble = (() => {
+    let properties = {
+        AUTOFIRE: true,
+        SHOOT_SETTINGS: combineStats([g.basic, g.gunner, g.less_reload, g.half_spread, g.meta, g.lower_power, g.less_damage, g.half_speed]),
+        TYPE: [defExports.rejuvenationBullet, { ON_DEALT_DAMAGE: (me, them) => rejuvenate(them, 2) }]
+    };
+    return {
+        PARENT: [defExports.bullet],
+        LABEL: 'Bubble',
+        HAS_NO_RECOIL: true,
+        GUNS: function(out = []) {
+            for (let i = 0; i < 7; i++) out.push({
+                POSITION: [0, 2.5, 1, 0, 0, lerp(-45, 45, i/7), .75 + i/14],
+                PROPERTIES: properties
+            });
+            for (let i = 0; i < 7; i++) out.push({
+                POSITION: [0, 2.5, 1, 0, 0, lerp(45, -45, i/7), .75 + (i + 7)/14],
+                PROPERTIES: properties
+            });
+            return out;
+        }()
+    }
+})();
+defExports.megaRejuvenationBubble = (() => {
+    let properties = {
+        AUTOFIRE: true,
+        SHOOT_SETTINGS: combineStats([g.basic, g.gunner, g.less_reload, g.half_spread, g.meta, g.lower_power, g.half_speed]),
+        TYPE: [defExports.rejuvenationBullet, { ON_DEALT_DAMAGE: (me, them) => rejuvenate(them, 2) }]
+    };
+    return {
+        PARENT: [defExports.bullet],
+        LABEL: 'Bubble',
+        HAS_NO_RECOIL: true,
+        GUNS: function(out = []) {
+            for (let i = 0; i < 10; i++) out.push({
+                POSITION: [0, 2.5, 1, 0, 0, lerp(-45, 45, i/10), .75 + i/20],
+                PROPERTIES: properties
+            });
+            for (let i = 0; i < 10; i++) out.push({
+                POSITION: [0, 2.5, 1, 0, 0, lerp(45, -45, i/10), .75 + (i + 10)/20],
+                PROPERTIES: properties
+            });
+            return out;
+        }()
+    }
+})();
+defExports.timeBombProjectile = {
+    PARENT: [defExports.rejuvenationBullet],
+    LABEL: "Bomb",
+    ON_DEALT_DAMAGE: (me, them) => rejuvenate(them, 3),
+    FACING_TYPE: 'turnWithSpeed',
+    STOP_ON_DEATH: true,
+    GUNS: [{
+        POSITION: [28, 2, 1, 0, 0, 0, 0],
+        PROPERTIES: { COLOR: 9 }
+    }, {
+        POSITION: [20, 10, 1, 0, 0, 0, 0],
+        PROPERTIES: { COLOR: 9 }
+    }, {
+        POSITION: [18, 1, 1, 0, 0, 0, 0],
+        PROPERTIES: { COLOR: 5 }
+    }, {
+        POSITION: [14, 6, 1, 0, 0, 0, 0],
+        PROPERTIES: { COLOR: 5 }
+    }, ...function(out = []) {
+        for (let i = 0; i < 15; i++) out.push({
+            POSITION: [0, 4, 1, 0, 0, 24 * (i + .5), 0],
+            PROPERTIES: {
+                SHOOT_SETTINGS: combineStats([g.basic, g.minion, g.no_spread, g.damage_m30, g.half_speed, g.bit_slow, g.half_range]),
+                TYPE: [defExports.rejuvenationBullet, {
+                    PERSISTS_AFTER_DEATH: true,
+                    ON_DEALT_DAMAGE: (me, them) => rejuvenate(them, 3)
+                }],
+                CAN_SHOOT: false,
+                SHOOT_ON_DEATH: true
+            }
+        }, {
+            POSITION: [0, 4, 1, 0, 0, 24 * i, 0],
+            PROPERTIES: {
+                SHOOT_SETTINGS: combineStats([g.basic, g.minion, g.no_spread, g.damage_m30, g.half_speed, g.half_range]),
+                TYPE: [defExports.rejuvenationBullet, {
+                    PERSISTS_AFTER_DEATH: true,
+                    ON_DEALT_DAMAGE: (me, them) => rejuvenate(them, 3)
+                }],
+                CAN_SHOOT: false,
+                SHOOT_ON_DEATH: true
+            }
+        });
+        return out;
+    }()]
+};
+defExports.downgradeBombadierMissile = {
+    PARENT: [defExports.bullet],
+    LABEL: "Missile",
+    BODY: { RANGE: 120 },
+    STOP_ON_DEATH: true,
+    GUNS: [{
+        POSITION: [14, 6, 1, 0, 0, 180, 0],
+        PROPERTIES: {
+            AUTOFIRE: true,
+            SHOOT_SETTINGS: combineStats([g.basic, g.skim, g.skim_missile]),
+            TYPE: [defExports.bullet, { PERSISTS_AFTER_DEATH: true }],
+            STAT_CALCULATOR: gunCalcNames.thruster
+        }
+    }, ...function(out = []) {
+        for (let i = 0; i < 10; i++) out.push({
+            POSITION: [3, 5, 1, 0, 0, 36 * i, 0],
+            PROPERTIES: {
+                CAN_SHOOT: false,
+                SHOOT_ON_DEATH: true,
+                SHOOT_SETTINGS: combineStats([g.basic, g.skim, g.skim_missile, g.antimeta]),
+                TYPE: [defExports.rejuvenationBullet, {
+                    PERSISTS_AFTER_DEATH: true,
+                    ON_DEALT_DAMAGE: (me, them) => rejuvenate(them, 3)
+                }]
+            }
+        });
+        return out;
+    }()],
+    ON_ALT: me => me.kill()
+};
+defExports.downerFoamGun = {
+    PARENT: [defExports.genericTank],
+    LABEL: "",
+    DANGER: 7,
+    TOOLTIP: 'The Bullets from your Bubbles downgrade your targets upon contact.',
+    GUNS: [{
+        POSITION: [10, 10, 1.2, 8, 0, 0, 0],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.mach, g.mach_smaller, g.less_reload]),
+            TYPE: defExports.rejuvenationBubble
+        }
+    }, {
+        POSITION: [13, 4, 1, 0, 0, 0, 0],
+        PROPERTIES: { COLOR: 5 }
+    }],
+    PROPS: [makeAura(5)]
+};
+defExports.downerBubbleGun = {
+    PARENT: [defExports.genericTank],
+    LABEL: "",
+    DANGER: 8,
+    BODY: { ACCELERATION: base.ACCEL * .9 },
+    TOOLTIP: 'The Bullets from your Bubbles downgrade your targets upon contact.',
+    GUNS: [{
+        POSITION: [12, 9, 1.2, 8, 0, 0, 0],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.mach, g.half_reload, g.damage_p30]),
+            TYPE: defExports.megaRejuvenationBubble
+        }
+    }, {
+        POSITION: [13, 4, 1, 0, 0, 0, 0],
+        PROPERTIES: { COLOR: 5 }
+    }],
+    PROPS: [makeAura(5)]
+};
+defExports.timeBomb = {
+    PARENT: [defExports.genericTank],
+    LABEL: "Time Bomb",
+    DANGER: 8,
+    BODY: {
+        FOV: base.FOV * 1.15,
+        ACCELERATION: base.ACCEL * .7,
+        SPEED: base.SPEED * .8
+    },
+    TOOLTIP: 'Your Bombs and their Bullets downgrade your targets upon contact.',
+    GUNS: [{
+        POSITION: [21, 14, 1, 0, 0, 0, 0],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.bomb]),
+            TYPE: defExports.timeBombProjectile
+        }
+    }, {
+        POSITION: [24, 8, 1, 0, 0, 0, 0]
+    }, {
+        POSITION: [18, 10.88, 1, 0, 0, 0, 0],
+        PROPERTIES: { 
+            COLOR: 5,
+            SKIN: 6
+        }
+    }, {
+        POSITION: [18, 10.88, 1, 0, 0, 0, 0],
+        PROPERTIES: { 
+            COLOR: 5,
+            SKIN: 5
+        }
+    }],
+    PROPS: [makeAura(5)]
+};
+defExports.downgradeBombadier = {
+    PARENT: [defExports.genericTank],
+    LABEL: "",
+    DANGER: 8,
+    BODY: { FOV: base.FOV * 1.1 },
+    TOOLTIP: [
+        'The Bullets from your Missiles after they die downgrade your targets upon contact.',
+        'Right click or press shift to destroy your Missiles.'
+    ],
+    GUNS: [{
+        POSITION: [10, 11, -.5, 9.5, 0, 0, 0],
+        PROPERTIES: { COLOR: 5 }
+    }, {
+        POSITION: [17, 12, 1.2, 0, 0, 0, 0],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.arty, g.arty, g.skim]),
+            TYPE: defExports.downgradeBombadierMissile,
+            STAT_CALCULATOR: gunCalcNames.sustained
+        }
+    }],
+    PROPS: [makeAura(5)]
+};
+defExports.foamMiniBullet = (() => {
+    let properties = {
+        AUTOFIRE: true,
+        SHOOT_SETTINGS: combineStats([g.basic, g.gunner, convert({ reload: 2.35, health: .275, damage: .235, pen: .8 }), g.half_spread, g.half_speed]),
+        TYPE: defExports.bullet
+    };
+    return {
+        PARENT: [defExports.bullet],
+        LABEL: 'Bubble',
+        HAS_NO_RECOIL: true,
+        GUNS: function(out = []) {
+            for (let i = 0; i < 5; i++) out.push({
+                POSITION: [0, 2.5, 1, 0, 0, lerp(-30, 30, i/5), .75 + i/10],
+                PROPERTIES: properties
+            });
+            for (let i = 0; i < 5; i++) out.push({
+                POSITION: [0, 2.5, 1, 0, 0, lerp(30, -30, i/5), .75 + (i + 5)/10],
+                PROPERTIES: properties
+            });
+            return out;
+        }()
+    }
+})();
+defExports.rejuvFoamMiniBullet = (() => {
+    let properties = {
+        AUTOFIRE: true,
+        SHOOT_SETTINGS: combineStats([g.basic, g.gunner, convert({ reload: 2.35, health: .275, damage: .235, pen: .8 }), g.half_spread, g.half_speed]),
+        TYPE: [defExports.rejuvenationBullet, { ON_DEALT_DAMAGE: (me, them) => rejuvenate(them, 2) }]
+    };
+    return {
+        PARENT: [defExports.bullet],
+        LABEL: 'Bubble',
+        HAS_NO_RECOIL: true,
+        GUNS: function(out = []) {
+            for (let i = 0; i < 5; i++) out.push({
+                POSITION: [0, 2.5, 1, 0, 0, lerp(-30, 30, i/5), .75 + i/10],
+                PROPERTIES: properties
+            });
+            for (let i = 0; i < 5; i++) out.push({
+                POSITION: [0, 2.5, 1, 0, 0, lerp(30, -30, i/5), .75 + (i + 5)/10],
+                PROPERTIES: properties
+            });
+            return out;
+        }()
+    }
+})();
+defExports.foamMini = {
+    PARENT: [defExports.genericTank],
+    LABEL: "",
+    DANGER: 7,
+    BODY: { FOV: base.FOV * 1.2 },
+    GUNS: [{
+        POSITION: [14, 8, 1.3, 7, 0, 0, 0],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.one_third_reload]),
+            TYPE: defExports.foamMiniBullet
+        }
+    }, {
+        POSITION: [14, 8, 1.3, 5, 0, 0, 1 / 3],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.one_third_reload]),
+            TYPE: defExports.foamMiniBullet
+        }
+    }, {
+        POSITION: [14, 8, 1.3, 3, 0, 0, 2 / 3],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.one_third_reload]),
+            TYPE: defExports.foamMiniBullet
+        }
+    }]
+};
+defExports.foamStream = {
+    PARENT: [defExports.genericTank],
+    LABEL: "",
+    DANGER: 8,
+    BODY: { FOV: base.FOV * 1.3 },
+    GUNS: [{
+        POSITION: [14, 8, 1.3, 9, 0, 0, 0],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.stream, _rld(1.375)]),
+            TYPE: defExports.foamMiniBullet
+        }
+    }, {
+        POSITION: [14, 8, 1.3, 7, 0, 0, .2],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.stream, _rld(1.375)]),
+            TYPE: defExports.foamMiniBullet
+        }
+    }, {
+        POSITION: [14, 8, 1.3, 5, 0, 0, .4],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.stream, _rld(1.375)]),
+            TYPE: defExports.foamMiniBullet
+        }
+    }, {
+        POSITION: [14, 8, 1.3, 3, 0, 0, .6],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.stream, _rld(1.375)]),
+            TYPE: defExports.foamMiniBullet
+        }
+    }, {
+        POSITION: [14, 8, 1.3, 1, 0, 0, .8],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.stream, _rld(1.375)]),
+            TYPE: defExports.foamMiniBullet
+        }
+    }]
+};
+defExports.hybridFoamMini = makeHybrid(defExports.foamMini, { label: "" });
+defExports.downerFoamMini = {
+    PARENT: [defExports.genericTank],
+    LABEL: "",
+    DANGER: 8,
+    BODY: { FOV: base.FOV * 1.2 },
+    TOOLTIP: 'Your Bombs and their Bullets downgrade your targets upon contact.',
+    GUNS: [{
+        POSITION: [14, 8, 1.3, 7, 0, 0, 0],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.one_third_reload]),
+            TYPE: defExports.rejuvFoamMiniBullet
+        }
+    }, {
+        POSITION: [14, 8, 1.3, 5, 0, 0, 1 / 3],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.one_third_reload]),
+            TYPE: defExports.rejuvFoamMiniBullet
+        }
+    }, {
+        POSITION: [14, 8, 1.3, 3, 0, 0, 2 / 3],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.mini, g.one_third_reload]),
+            TYPE: defExports.rejuvFoamMiniBullet
+        }
+    }, {
+        POSITION: [13, 4, 1, 0, 0, 0, 0],
+        PROPERTIES: { COLOR: 5 }
+    }],
+    PROPS: [makeAura(5)]
+};
+defExports.mudSpewer = {
+    LABEL: 'Spewer',
+    COLOR: getAsset('dirtyDefenderLightBrown'),
+    BODY: { FOV: 1.5 },
+    CONTROLLERS: ['nearestDifferentMaster'],
+    AI: { FULL_VIEW: true },
+    GUNS: [{
+        POSITION: [14, 12, 4/3, 8, 0, 0, 0],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.flank, g.flank, g.mach, g.auto, g.defend_auto, g.more_reload, g.bit_more_spread, g.faster]),
+            TYPE: [defExports.bulletLayer6, { LABEL: 'Hardened Bullet' }],
+            COLOR: getAsset('dirtyDefenderLightBrown'),
+            COLOR_OVERRIDE: getAsset('dirtyDefenderLighterBrown')
+        }
+    }]
+};
+defExports.dirtyDefender = (() => {
+    let puddleProps = {
+        SHOOT_SETTINGS: combineStats([g.basic, [2.375, 0, 0, 1, 5, .125, 5, 0, 0, 12, 1e-10, 0, 5]]),
+        TYPE: [defExports.bullet, {
+            LABEL: 'Puddle',
+            NO_SPEED_CALCULATION: true,
+            ON_DEFINED: me => {
+                me.x += (me.source.size - me.size) * (Math.random() * 2.4 - 1.2);
+                me.y += (me.source.size - me.size) * (Math.random() * 2.4 - 1.2);
+            },
+            ON_DEALT_DAMAGE: (me, them) => ice(them, 1.5, 5/3)
+        }],
+        COLOR_OVERRIDE: getAsset('dirtyDefenderDarkBrown'),
+        SKIN: 15
+    }
+    return {
+        PARENT: [defExports.genericTank],
+        LABEL: 'MUD3_806',
+        DANGER: 10,
+        SHAPE: 3,
+        COLOR: getAsset('dirtyDefenderBrown'),
+        SIZE: 24,
+        BODY: {
+            FOV: base.FOV * 1.1375,
+            HEALTH: 720,
+            SHIELD: 200,
+            REGEN: base.REGEN * .5,
+            SPEED: base.SPEED * .4,
+            ACCELARATION: base.ACCEL * .45,
+            DAMAGE: 5.5
+        },
+        FACING_TYPE: 'autospin',
+        TURRETS: [{
+            POSITION: [4.85, 6.6, 0, 0, 360, 1],
+            TYPE: defExports.mudSpewer
+        }, {
+            POSITION: [4.85, 6.6, 0, 120, 360, 1],
+            TYPE: defExports.mudSpewer
+        }, {
+            POSITION: [4.85, 6.6, 0, 240, 360, 1],
+            TYPE: defExports.mudSpewer
+        }],
+        GUNS: [{
+            POSITION: [14.5, 8, 1.75, -2, 0, 60, 0],
+            PROPERTIES: { COLOR: getAsset('dirtyDefenderLightBrown') }
+        }, {
+            POSITION: [3, 14, 1.5, 12.5, 0, 60, 0],
+            PROPERTIES: {
+                SHOOT_SETTINGS: combineStats([g.trap, g.mach, g.less_range, g.less_range, g.even_smaller, g.smaller, g.double_reload, g.one_fifth_reload]),
+                TYPE: [defExports.trap, { LABEL: 'Hardened Trap' }],
+                STAT_CALCULATOR: gunCalcNames.trap,
+                COLOR: getAsset('dirtyDefenderLightBrown'),
+                COLOR_OVERRIDE: getAsset('dirtyDefenderLighterBrown')
+            }
+        }, {
+            POSITION: [14.5, 8, 1.75, -2, 0, 180, 0],
+            PROPERTIES: { COLOR: getAsset('dirtyDefenderLightBrown') }
+        }, {
+            POSITION: [3, 14, 1.5, 12.5, 0, 180, 0],
+            PROPERTIES: {
+                SHOOT_SETTINGS: combineStats([g.trap, g.mach, g.less_range, g.less_range, g.even_smaller, g.smaller, g.double_reload, g.one_fifth_reload]),
+                TYPE: [defExports.trap, { LABEL: 'Hardened Trap' }],
+                STAT_CALCULATOR: gunCalcNames.trap,
+                COLOR: getAsset('dirtyDefenderLightBrown'),
+                COLOR_OVERRIDE: getAsset('dirtyDefenderLighterBrown')
+            }
+        }, {
+            POSITION: [14.5, 8, 1.75, -2, 0, 300, 0],
+            PROPERTIES: { COLOR: getAsset('dirtyDefenderLightBrown') }
+        }, {
+            POSITION: [3, 14, 1.5, 12.5, 0, 300, 0],
+            PROPERTIES: {
+                SHOOT_SETTINGS: combineStats([g.trap, g.mach, g.less_range, g.less_range, g.even_smaller, g.smaller, g.double_reload, g.one_fifth_reload]),
+                TYPE: [defExports.trap, { LABEL: 'Hardened Trap' }],
+                STAT_CALCULATOR: gunCalcNames.trap,
+                COLOR: getAsset('dirtyDefenderLightBrown'),
+                COLOR_OVERRIDE: getAsset('dirtyDefenderLighterBrown')
+            }
+        }, {
+            POSITION: [0, 2, 1, 0, 0, 0, 0],
+            PROPERTIES: puddleProps
+        }, {
+            POSITION: [0, 3, 1, 0, 0, 120, 1/3],
+            PROPERTIES: puddleProps
+        }, {
+            POSITION: [0, 4, 1, 0, 0, 240, 2/3],
+            PROPERTIES: puddleProps
+        }]
+    }
+})();
+defExports.dirtyDefenderAI = makeBossAI(defExports.dirtyDefender, {
+    value: 6e5,
+    controllers: ['nearestDifferentMaster', 'minion', 'canRepel', 'fleeAtLowHealth'],
+    skill: setSkill(0, 5, 3, 8, 7, 7, 9, 0, 0, 3),
+    broadcastMessage: 'A Dirty Defender has been defeated!'
+});
+defExports.hindStrike = {
+    PARENT: [defExports.genericTank],
+    LABEL: 'Hind Strike',
+    DANGER: 8,
+    BODY: {
+        FOV: base.FOV * 1.5,
+        SPEED: base.SPEED * .9
+    },
+    GUNS: [{
+        POSITION: [20, 8, 1, 0, 0, 0, 0],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.flank]),
+            TYPE: defExports.bullet
+        },
+    }, {
+        POSITION: [18, 12, 1, 0, 0, 180, 0],
+    }, {
+        POSITION: [4, 12, -1.2, 8, 0, 180, 0],
+    }, {
+        POSITION: [18, 5, 1, 0, 0, 180, 0],
+        PROPERTIES: { COLOR: 8 }
+    }, {
+        POSITION: [2, 12, 1.2, 18, 0, 180, 0],
+        PROPERTIES: {
+            SHOOT_SETTINGS: combineStats([g.basic, g.pound, g.insignia]),
+            TYPE: [defExports.orbitalStrikeInsignia, { GUN_STAT_SCALE: g.flank }],
+            STAT_CALCULATOR: gunCalcNames.strike,
+            COLOR_OVERRIDE: 8
+        },
+    }, {
+        POSITION: [9, 9, .01, 7, 0, 20, 0],
+        PROPERTIES: { COLOR: 3 }
+    }, {
+        POSITION: [9, 9, .01, 7, 0, 340, 0],
+        PROPERTIES: { COLOR: 3 }
+    }, {
+        POSITION: [7, 11, .01, 7, 0, 40, 0],
+        PROPERTIES: { COLOR: 8 }
+    }, {
+        POSITION: [7, 11, .01, 7, 0, 320, 0],
+        PROPERTIES: { COLOR: 8 }
+    }, {
+        POSITION: [7, 11, .01, 8, 0, 0, 0],
+        PROPERTIES: { COLOR: 8 }
+    }]
+};
 /*
 defExports.pndNomad = {};
 defExports.pndNomad = {};
@@ -206341,13 +207141,18 @@ defExports.pentagonNestDeityAI = makeBossAI(defExports.pentagonNestDeity, {
 */
 //for (let i = 0; i < 999; i++) defExports[`blankEntity${i}`] = {};
 
-/* TO DO:
-Boss of DT-8
-AWP-1 Lite (by Reinbo).
-Iron Shapes (by Mr.tugboat).
-Carrier branches
-Make an S-Assassin then make S-Ranger and Hitman branch from it instead of Lumberjack
-Make Sawtooth
+/*
+TO DO:
+    Iron Shapes (by Mr.tugboat).
+    AWP-1 Lite (by Reinbo).
+    Oriental Battle Square (by Null).
+    Turn DT-8 into a boss.
+    Add/re-add more AWPs.
+
+OLD TO DO:
+    Carrier branches
+    Make an S-Assassin then make S-Ranger and Hitman branch from it instead of Lumberjack
+    Make Sawtooth
 */
 
 
@@ -206383,14 +207188,14 @@ branch("testbed_bosses_main", "General Bosses", [
     defExports.jetBoss, defExports.testingthing, defExports.rod1, defExports.spreaderBoss, defExports.battlegon, defExports.king, defExports.kioskBoss, defExports.orangicus, defExports.ultimateMothership, defExports.eliteDirector, defExports.greenGuardian, defExports.carbonfras, defExports.alphaSentry,
     defExports.heptazoid0, defExports.eliteXyv, defExports.eliteBattleship, defExports.nestKeeper, defExports.magnetar, defExports.elitePelleter, defExports.ekAnim0, defExports.dropshipBoss, defExports.mladicBoss, defExports.eliteEngie, defExports.beggarsBane, defExports.awpPound, defExports.tealGuardian,
     defExports.blackGuardian, defExports.crimsonGuardian, defExports.eliteMinesweeper, defExports.hz0, defExports.applicus, defExports.lemonicus, defExports.gegenschein, defExports.ek1WithAShotgun, defExports.eliteCarpenter, defExports.worldDestroyer, defExports.eggBossTier1Face, defExports.thunderstorm, defExports.hollowCenter, defExports.fuckahedron,
-    defExports.confidential, defExports.morningstar, defExports.enragedMorningstar, defExports.treasury, defExports.greendeltrablade, defExports.icecollider, defExports.voidPentagon, defExports.neutronStarBoss, defExports.legacyAC, defExports.quasar, defExports.icemessenger, defExports.cometbetter, defExports.ultimatebetter, defExports.moonBoss,
+    defExports.confidential, defExports.morningstar, defExports.enragedMorningstar, defExports.treasury, defExports.greendeltrablade, defExports.iceCollider, defExports.voidPentagon, defExports.neutronStarBoss, defExports.legacyAC, defExports.quasar, defExports.iceMessenger, defExports.cometbetter, defExports.ultimatebetter, defExports.moonBoss,
     defExports.bigVoidPenta, defExports.sorcerer, defExports.enchantress, defExports.exorcistor, defExports.triguardian, defExports.polyamorous, defExports.polyamorous2, defExports.burntMorningstar, defExports.scorchedMorningstar, defExports.pentaguardian, defExports.mariahCarey, defExports.colossusBoss, defExports.blueStar, defExports.sliderBoss,
     defExports.grudgeBoss, defExports.eliteSanctuary, defExports.roguemothership, defExports.vivisection, defExports.redsection, defExports.greensection, defExports.yellowsection, defExports.bluesection, defExports.vivisectionempty, defExports.orbitalSpaceBoss, defExports.curveplexBoss, defExports.PCU, defExports.purifierBoss, defExports.streakBoss,
     defExports.goldenstreakBoss, defExports.leshy, defExports.leshyred, defExports.eliteShrapnel, defExports.redistribution, defExports.bigRedBoss, defExports.lavendicus, defExports.leaferBoss, defExports.greenGearBoss, defExports.eliteDustbowl, defExports.moonCore, defExports.moonShardA, defExports.moonShardB, defExports.serpentTest,
     defExports.turretAssistedSummoner, defExports.metalCrasherBoss, defExports.icePalisade, defExports.anniversaryGuardian, defExports.anniversarySummoner, defExports.anniversaryDefender, defExports.ultSwissToolset, defExports.swarmCannonBoss, defExports.gaisenblaster, defExports.youkaiBossFrame31, defExports.moonRabbitFrame0, defExports.protNestKeeper, defExports.sassasade, defExports.terminatorBoss,
     defExports.carryingGunship, defExports.shaman, defExports.invoke, defExports.occult, defExports.arcanist, defExports.runecast, defExports.spellbind, defExports.squareNestKeeper, defExports.triangleNestKeeper, defExports.hexagonNestKeeper, defExports.heptagonNestKeeper, defExports.octagonNestKeeper, defExports.reversedGuardian, defExports.guardianJet,
     defExports.heptadecagonBoss, defExports.wallerBoss, defExports.walletBoss, defExports.armorboatBoss, defExports.disrupterBoss, defExports.kinderbumper, defExports.treeTopper, defExports.ultimateSpray, defExports.minioneer, defExports.polyamorousMarkTwo, defExports.superCooler, defExports.glacier, defExports.hoarfrost, defExports.umbra,
-    defExports.battleCarrier, defExports.gunnerSquare, defExports.cocaColaArchivist, defExports.spritement, defExports.fantaShop, defExports.shiningVessel, defExports.battleSpider, defExports.battlezoid, defExports.floralia, defExports.aussterben, defExports.eggKingQueenSpiritTier1
+    defExports.battleCarrier, defExports.gunnerSquare, defExports.cocaColaArchivist, defExports.spritement, defExports.fantaShop, defExports.shiningVessel, defExports.battleSpider, defExports.battlezoid, defExports.floralia, defExports.aussterben, defExports.eggKingQueenSpiritTier1, defExports.dirtyDefender
 ]);
 branch("testbed_bosses_fallens", "Fallen Bosses", [
     defExports.fallenBooster, defExports.fallenOverlord, defExports.fallenPiston, defExports.fallenAutoTank, defExports.fallenCavalcade, defExports.fallenHybrid, defExports.fallenOcto, defExports.fallenUzi, defExports.fallenFighter, defExports.fallenDrifter, defExports.fallenDirigible, defExports.fallenScaler, defExports.fallenPenta, defExports.fallenRanger, defExports.fallenFlamethrower,
@@ -206415,6 +207220,8 @@ branch("testbed_bosses_X_K_X", "K-X-K Bosses", [
     defExports.eggBossTier1, defExports.eggQueenTier1, defExports.eggSpiritTier1, defExports.squareBossTier1, defExports.triangleBossTier1, defExports.pentagonBossTier1, defExports.hexagonBossTier1, defExports.heptagonBossTier1, defExports.obp1, defExports.obt1, defExports.rocketBossTier1, defExports.chk1, defExports.greenBossTier1, defExports.nk1, defExports.soulless1,
     defExports.redStarTier1, defExports.chillerBossTier1, defExports.meteorKingTier1, defExports.towerKingTier1, defExports.towerQueenTier1
 ]);
+defExports.nk6.UPGRADES_TIER_4 = [defExports.nk6Alt];
+defExports.nk6Alt.UPGRADES_TIER_4 = [defExports.nk6];
 branch("testbed_bosses_AWPs", "AWPs", [
     defExports.AWP_1, /*defExports.AWP_log24, defExports.AWP_cos39, defExports.AWP_sin16, defExports.AWP_tan54,*/ defExports.awpsqrt3, defExports.AWP_6, defExports.AWP_7, defExports.AWP_8, defExports.AWP_11, defExports.AWP_12, defExports.AWP_14, defExports.AWP_21, defExports.awp24, defExports.awp28, defExports.awp30, defExports.awp39_2, defExports.awp_33, /*defExports.AWP_69,*/ defExports.awp_neph, defExports.awp_snipe, defExports.awp_machine, defExports.awpIce, /*defExports.AWP_Ring,*/ defExports.AWP_cos5, defExports.AWP_ps, /*defExports.awp26, /*/defExports.awpOrchestra1,
     defExports.awpOrchestra2, defExports.awpOrchestratan33, defExports.awpOrchestra3, defExports.awpOrchestra4, defExports.awpOrchestra5, defExports.awpWadafa
@@ -206469,7 +207276,7 @@ branch("testbed_misc", "Misc", [
 ]);
 // Removed Tanks
 branch("testbed_removed", "Removed Tanks", [
-    defExports.uziItself, defExports.trashCompactor, defExports.buildwark, defExports.bulwarkArsenal, defExports.trainWreck, defExports.voidwalker, defExports.sixShot, defExports.miniFlankCruiser, defExports.chaingun0, defExports.aegis, defExports.minimod, defExports.overfire, defExports.twinRailgun, defExports.twinSideFighter, defExports.trapGuardPredator, defExports.megaHuntguard,
+    defExports.backwardsConq, defExports.uziItself, defExports.trashCompactor, defExports.buildwark, defExports.bulwarkArsenal, defExports.trainWreck, defExports.voidwalker, defExports.sixShot, defExports.miniFlankCruiser, defExports.chaingun0, defExports.aegis, defExports.minimod, defExports.overfire, defExports.twinRailgun, defExports.twinSideFighter, defExports.trapGuardPredator, defExports.megaHuntguard,
     defExports.swarmHuntguard, defExports.fielder, defExports.twinSingle, defExports.sniperSingle, defExports.machineSingle, defExports.flankSingle, defExports.autoSingle, defExports.hybridSingle, defExports.bartizan, defExports.marauder, defExports.mortarMarauder, defExports.longFalcon, defExports.stalkFalcon, defExports.boostFalcon,
     defExports.surferFalcon, defExports.rocketFalcon, defExports.autoFalcon, defExports.predatorEagle, defExports.bentBlaster, defExports.pentaBlaster, defExports.flankSeeker, defExports.seekerHybrid, defExports.pentaSeeker, defExports.assassinSeeker, defExports.flankMachine, defExports.half, defExports.quadGuard, defExports.quadMachine,
     defExports.quadHalf, defExports.halfhalf, defExports.doubleInsect, defExports.quadDestroy, defExports.heavyQuad, defExports.oldInsect, defExports.biohazard, defExports.destroyerInsect, defExports.spider, defExports.boomer3, defExports.quadBuilder, defExports.megafort, defExports.engineer3, defExports.constructor3,
@@ -206586,11 +207393,55 @@ branch("dreadnoughts", "Dreadnoughts", [
 
 // Featured Tanks
 branch("featured_tanks", "Featured Tanks", [
+    defExports.littleSkimmer,
+    defExports.foamGun,
     defExports.icegun,
-    defExports.firepower, defExports.littleTriRocket, defExports.jarona, defExports.trapperFactory, defExports.overlordMoneko, defExports.chinook, defExports.blastceptioner, defExports.underseer, defExports.expedient, defExports.ionizer, defExports.recycler, defExports.pebbler, defExports.detCruiser, defExports.motionMachine, defExports.packageBomb,
-    defExports.gunnerPound, defExports.hellraiser, defExports.spraygun, defExports.pelletMiniSwarm, defExports.nicotine, defExports.iceHurricane, defExports.gatlingTrapper, defExports.shotgun, defExports.inject0, defExports.phosphorous, defExports.warshipSail, defExports.heavierDirector, defExports.flameblazer, defExports.fireMachine, defExports.sword,
-    defExports.zeppelin, defExports.bulwark, defExports.aka0, defExports.guitar, defExports.propellerSlice, defExports.heavyGunner, defExports.snipehive, defExports.trapbang, defExports.playableBisectorBullet, defExports.newAcidTriplet, defExports.wovenBasic, defExports.factory, defExports.littleMortar, defExports.vulcan, defExports.propellerHelix,
-    defExports.tankRandomizer, defExports.basic
+    defExports.firepower,
+    defExports.littleTriRocket,
+    defExports.jarona,
+    defExports.trapperFactory,
+    defExports.overlordMoneko,
+    defExports.chinook,
+    defExports.blastceptioner,
+    defExports.underseer,
+    defExports.ionizer,
+    defExports.recycler,
+    defExports.pebbler,
+    defExports.detCruiser,
+    defExports.motionMachine,
+    defExports.packageBomb,
+    defExports.gunnerPound,
+    defExports.hellraiser,
+    defExports.spraygun,
+    defExports.pelletMiniSwarm,
+    defExports.nicotine,
+    defExports.iceHurricane,
+    defExports.gatlingTrapper,
+    defExports.shotgun,
+    defExports.inject0,
+    defExports.phosphorous,
+    defExports.warshipSail,
+    defExports.heavierDirector,
+    defExports.flameblazer,
+    defExports.fireMachine,
+    defExports.sword,
+    defExports.zeppelin,
+    defExports.bulwark,
+    defExports.aka0,
+    defExports.guitar,
+    defExports.propellerSlice,
+    defExports.heavyGunner,
+    defExports.snipehive,
+    defExports.trapbang,
+    defExports.playableBisectorBullet,
+    defExports.newAcidTriplet,
+    defExports.wovenBasic,
+    defExports.factory,
+    defExports.littleMortar,
+    defExports.vulcan,
+    defExports.propellerHelix,
+    defExports.tankRandomizer,
+    defExports.basic
 ], "testbed_parent");
 
 branch("testbed_admin", "Admin Testbed", [
@@ -206780,7 +207631,7 @@ defExports.sniper.UPGRADES_TIER_2 = [defExports.assassin, defExports.hunter, def
 defExports.sniper.UPGRADES_TIER_3 = [defExports.snipeGuard, defExports.oscilloscope, defExports.crowbar, defExports.fume, defExports.cager];
 defExports.assassin.UPGRADES_TIER_3 = [defExports.ranger, defExports.autoAssassin, defExports.hybridAssassin, defExports.stalk, defExports.swarmAssassin, defExports.silo, defExports.newRailgun, defExports.twinAssassin, defExports.buttbuttin, defExports.carnivore, defExports.fastGatling, defExports.bulldozer, defExports.sniperRifle, defExports.flankAssassin, defExports.assessor, defExports.excalibur, defExports.incognito, defExports.longBorer, defExports.minishotAssassin, defExports.longClicker, defExports.assinin, defExports.freezer, defExports.disintegrator, defExports.irritator];
 defExports.hunter.UPGRADES_TIER_3 = [defExports.predator, defExports.poach, defExports.shift, defExports.carnivore, defExports.devastator, defExports.nightseeker, defExports.dual, defExports.spreadHunter, defExports.miniHunter, defExports.autoHunter, defExports.gunHunter, defExports.rifleHunter, defExports.trapperHunter, defExports.gunnerHunter, defExports.zoomHunter, defExports.hunter2, defExports.noobTube, defExports.flankHunter];
-defExports.mini.UPGRADES_TIER_3 = [defExports.stream, defExports.nailgun, defExports.hybridMini, defExports.autoMini, defExports.autoMaton, defExports.hotshot, defExports.silo, defExports.flooder, defExports.minitrap, defExports.miniClicker, defExports.puntMini, defExports.miniRifle, defExports.miniHunter, defExports.miniTwin, defExports.oldLaser, defExports.accelMini, defExports.flankMini, defExports.minigun2, defExports.invisiMini, defExports.singleMini, defExports.newInferno, defExports.sword, defExports.minimach, defExports.poisonMini, defExports.icegun, defExports.miniMiniSwarmer];
+defExports.mini.UPGRADES_TIER_3 = [defExports.stream, defExports.nailgun, defExports.hybridMini, defExports.autoMini, defExports.autoMaton, defExports.hotshot, defExports.silo, defExports.flooder, defExports.minitrap, defExports.miniClicker, defExports.puntMini, defExports.miniRifle, defExports.miniHunter, defExports.miniTwin, defExports.oldLaser, defExports.accelMini, defExports.flankMini, defExports.minigun2, defExports.invisiMini, defExports.singleMini, defExports.newInferno, defExports.sword, defExports.minimach, defExports.poisonMini, defExports.icegun, defExports.miniMiniSwarmer, defExports.foamMini];
 defExports.rifle.UPGRADES_TIER_3 = [defExports.gunRifle, defExports.heavyRifle, defExports.spreadRifle, defExports.assaultRifle, defExports.sniperRifle, defExports.stalkRifle, defExports.rifleClicker, defExports.autoRifle, defExports.hybridRifle, defExports.twinRifle, defExports.pistol, defExports.miniRifle, defExports.rifleHunter, defExports.flankRifle, defExports.singleRifle, defExports.pissRifle];
 defExports.clicker.UPGRADES_TIER_3 = [defExports.rifleClicker, defExports.megaClicker, defExports.longClicker, defExports.miniClicker, defExports.trapClicker, defExports.autoClicker, defExports.twinClicker, defExports.clickbrid];
 defExports.hybridSniper.UPGRADES_TIER_3 = [defExports.hybridAssassin, defExports.poach, defExports.hybridMini, defExports.hybridRifle, defExports.underSniper, defExports.crusher, defExports.hybridBorer, defExports.woodhick, defExports.chillbrid, defExports.clickbrid];
@@ -206822,10 +207673,10 @@ defExports.trapperHunter.UPGRADES_TIER_4 = [defExports.hybridContraband, defExpo
 defExports.hybridSniper.UPGRADES_TIER_4 = [defExports.swarmSniper];
 defExports.assassin.UPGRADES_TIER_4 = [defExports.assassinTrapGuard, defExports.longOsci, defExports.contagionAssassin];
 defExports.ranger.UPGRADES_TIER_4 = [defExports.twinRanger, defExports.longRanger, defExports.stalkRanger, defExports.autoRanger, defExports.assassinSilo, defExports.rangerGatling, defExports.rangerHunter, defExports.rangerObliterator, defExports.hybridRanger, defExports.longSniperRifle, defExports.newImpactor, defExports.zoomRanger, defExports.flankRanger, defExports.assegai, defExports.broadsword, defExports.whirlyRanger, defExports.hybranger62, defExports.castano48, defExports.basicRanger0, defExports.ragner, defExports.navalRanger, defExports.armsman];
-defExports.stream.UPGRADES_TIER_4 = [defExports.streamTrap, defExports.hottershot, defExports.hybridStream, defExports.smother, defExports.siloStream, defExports.floodStream, defExports.puntStream, defExports.streamClicker, defExports.autoStream, defExports.streamRifle, defExports.autoMatonStream, defExports.streamLaser, defExports.streamHunter, defExports.twinStream, defExports.accelStream, defExports.flankStream, defExports.streamliner2, defExports.invisStream, defExports.chlorine, defExports.skateliner, defExports.streamMiniSwarmer];
+defExports.stream.UPGRADES_TIER_4 = [defExports.streamTrap, defExports.hottershot, defExports.hybridStream, defExports.smother, defExports.siloStream, defExports.floodStream, defExports.puntStream, defExports.streamClicker, defExports.autoStream, defExports.streamRifle, defExports.autoMatonStream, defExports.streamLaser, defExports.streamHunter, defExports.twinStream, defExports.accelStream, defExports.flankStream, defExports.streamliner2, defExports.invisStream, defExports.chlorine, defExports.skateliner, defExports.streamMiniSwarmer, defExports.foamStream];
 defExports.minitrap.UPGRADES_TIER_4 = [defExports.streamTrap, defExports.miniBuilder, defExports.megaBarricade, defExports.hybridBarricade, defExports.arsenalBarricade, defExports.flooderBarricade, defExports.spiker, defExports.avalanche, defExports.barriSword, defExports.ionizer];
 defExports.hotshot.UPGRADES_TIER_4 = [defExports.hottershot, defExports.longHotshot, defExports.destroyMini, defExports.hotshotArtillery, defExports.hybridHotshot, defExports.autoHotshot, defExports.twinHotshot, defExports.hotshotAutoMaton, defExports.miniBuilder, defExports.accelHotshot, defExports.flankHotshot, defExports.miniPuncher, defExports.hotshotLaser, defExports.miniMultishot, defExports.compound, defExports.megaBarricade, defExports.hotshotSword, defExports.hotboom];
-defExports.hybridMini.UPGRADES_TIER_4 = [defExports.hybridStream, defExports.hybridBarricade, defExports.hybridFlooder, defExports.hybridSilo, defExports.hybridLaser, defExports.hybridHotshot, defExports.miniSidekick, defExports.cropdust2, defExports.hybridAccelMini, defExports.cropdustDrive, defExports.apiculturist, defExports.underMini, defExports.hybridSword];
+defExports.hybridMini.UPGRADES_TIER_4 = [defExports.hybridStream, defExports.hybridBarricade, defExports.hybridFlooder, defExports.hybridSilo, defExports.hybridLaser, defExports.hybridHotshot, defExports.miniSidekick, defExports.cropdust2, defExports.hybridAccelMini, defExports.cropdustDrive, defExports.apiculturist, defExports.underMini, defExports.hybridSword, defExports.foamStream];
 defExports.silo.UPGRADES_TIER_4 = [defExports.siloStream, defExports.hybridSilo, defExports.longHotshot, defExports.assassinSilo, defExports.autoSilo, defExports.flooderSilo, defExports.automatic, defExports.siloLaser, defExports.accelSilo, defExports.miniSilo, defExports.invisiSilo, defExports.siloTwin, defExports.siloFlankLance, defExports.newAdonis, defExports.miniClipper, defExports.whatever0, defExports.cryogenic, defExports.drillgun, defExports.siloMiniSwarmer, defExports.siloSword];
 defExports.predator.UPGRADES_TIER_4 = [defExports.xPredator, defExports.predatorDual, defExports.xCarnivore, defExports.predaNightseeker, defExports.xSpreadHunter, defExports.hybridPredator, defExports.gunnerPredator, defExports.riflePreda, defExports.zoomPredator, defExports.predator2, defExports.ticktick, defExports.fatPredator, defExports.predatorStack, defExports.triPredator, defExports.misitor31, defExports.gunPredator, defExports.bounty0, defExports.compiler, defExports.nicotine];
 defExports.snipeGuard.UPGRADES_TIER_4 = [defExports.snipewark, defExports.assassinTrapGuard, defExports.huntguard, defExports.rifleTrap, defExports.swarmSnipeguard, defExports.stalkTrapGuard, defExports.accuator, defExports.adventurer, defExports.sniperNest];
@@ -206891,11 +207742,11 @@ defExports.minishotAssassin.UPGRADES_TIER_4 = [defExports.recruitAssassin, defEx
 defExports.machine.UPGRADES_TIER_2 = [defExports.mini, defExports.gunner, defExports.blaster, defExports.gatling, defExports.triMachine, defExports.autoMachine, defExports.spray, defExports.zoomMachineSingle, defExports.machTrapper, defExports.miniVulc, defExports.inferno, defExports.foamGun, defExports.twinMachine, defExports.newAssult, defExports.naturalist, defExports.machine2, defExports.littleShifter, defExports.multishot, defExports.machineMinishot, defExports.machIntercept];
 defExports.machine.UPGRADES_TIER_3 = [defExports.fireMachine];
 defExports.spray.UPGRADES_TIER_3 = [defExports.autoSpray, defExports.blasterSpray, defExports.gatlingSpray, defExports.volcano, defExports.xSpray, defExports.spraygun, defExports.dualMachine, defExports.twinSpray, defExports.quarry, defExports.zoomSprayer, defExports.spray2, defExports.flankSpray, defExports.thrower, defExports.miniHunter];
-defExports.spray.UPGRADES_TIER_4 = [defExports.vomiter0, defExports.fireSpray];
+defExports.spray.UPGRADES_TIER_4 = [defExports.vomiter0, defExports.fireSpray, defExports.bubbleSpray];
 defExports.gunner.UPGRADES_TIER_3 = [defExports.autoGunner, defExports.autoTank, defExports.nailgun, defExports.machineGunner, defExports.newGunborer, defExports.overgunner, defExports.hurricane, defExports.battery, defExports.newScaler, defExports.hewnGunner, defExports.gunCruiser, defExports.trapGunner, defExports.sunburst, defExports.gunnerHunter, defExports.doubleGunner, defExports.heavyGunner, defExports.twinNaturalist, defExports.punter, defExports.mecha, defExports.barrage, defExports.homingGunner, defExports.guitar, defExports.poundDeflater];
 defExports.blaster.UPGRADES_TIER_3 = [defExports.blasterSpray, defExports.blasterTrapper, defExports.hotshot, defExports.pyro, defExports.twinBlaster, defExports.flankBlaster, defExports.autoBlaster, defExports.flamethrow, defExports.vibrancy, defExports.heavyGunner, defExports.megaBlaster, defExports.machBuilder, defExports.plow, defExports.backburner, defExports.machMegaTrapper, defExports.blaster2, defExports.flamegunTank, defExports.donutBlaster, defExports.assBlaster, defExports.blastceptioner, defExports.coingun, defExports.motionMachine];
 defExports.gatling.UPGRADES_TIER_3 = [defExports.charger, defExports.fastGatling, defExports.gatlingSpray, defExports.gatlingTrapper, defExports.silo, defExports.shift, defExports.twinGatling, defExports.plow, defExports.flankGatling, defExports.autoGatling, defExports.claymore, defExports.flooder, defExports.firenado, defExports.assaultRifle, defExports.nailgun, defExports.deadeye, defExports.bipod0, defExports.rng];
-defExports.foamGun.UPGRADES_TIER_3 = [defExports.bubbleGun, defExports.spark, defExports.newInferno, defExports.bomb];
+defExports.foamGun.UPGRADES_TIER_3 = [defExports.bubbleGun, defExports.foamMini, defExports.downerFoamGun, defExports.spark, defExports.newInferno, defExports.bomb];
 defExports.twinMachine.UPGRADES_TIER_3 = [defExports.twinGatling, defExports.twinBlaster, defExports.bentMachine, defExports.twinFlankMach, defExports.autoMachTwin, defExports.aresTank, defExports.twinNaturalist, defExports.twinSpray, defExports.miniTwin, defExports.twinferno, defExports.machineGunner, defExports.hexaMachine];
 defExports.triMachine.UPGRADES_TIER_3 = [defExports.hexaMachine, defExports.triSubMach, defExports.machine3, defExports.flankGatling, defExports.flankBlaster, defExports.machInsect, defExports.autoFlankMach, defExports.flankSpray, defExports.boomstick, defExports.flankMini, defExports.woodpeck2, defExports.flankNaturalist, defExports.culprit];
 defExports.newAssult.UPGRADES_TIER_3 = [defExports.invisiMini];
@@ -206906,7 +207757,7 @@ defExports.coingun.UPGRADES_TIER_4 = [defExports.megaInferno, defExports.dimegun
 defExports.autoMachineMinishot.UPGRADES_TIER_4 = [defExports.magmachception, defExports.trainee];
 defExports.foamGun.UPGRADES_TIER_4 = [defExports.smolFoamGun, defExports.randomizer];
 defExports.newInferno.UPGRADES_TIER_4 = [defExports.flameBurst, defExports.combustor, defExports.flankNewInferno, defExports.firetrap, defExports.overflame, defExports.megaInferno, defExports.infernoGunner, defExports.hellfire, defExports.smother, defExports.megaBattery, defExports.val31, defExports.autoFlamethrower, defExports.flamethrowerBlizzard, defExports.cremator, defExports.flamemaker];
-defExports.bomb.UPGRADES_TIER_4 = [defExports.corroder, defExports.rpgRocketLauncher, defExports.nuclearBomb, defExports.bomb2];
+defExports.bomb.UPGRADES_TIER_4 = [defExports.corroder, defExports.rpgRocketLauncher, defExports.nuclearBomb, defExports.bomb2, defExports.timeBomb];
 defExports.fastGatling.UPGRADES_TIER_4 = [defExports.rangerGatling, defExports.twinFastGatling, defExports.chargerReloader, defExports.typhoon, defExports.drillgun, defExports.flankChain, defExports.shackler];
 defExports.rng.UPGRADES_TIER_4 = [defExports.randomizer];
 defExports.machineGunner.UPGRADES_TIER_4 = [defExports.gatlingMachGunner, defExports.blasterMachGunner, defExports.autoMachGunner, defExports.trapMachGunner, defExports.superMachGunner, defExports.subgunner, defExports.doubleMachGunner, defExports.hybridMachGunner, defExports.tripletNaturalist, defExports.blitz, defExports.gunnermecha];
@@ -206921,8 +207772,8 @@ defExports.machineAutoMachine.UPGRADES_TIER_4 = [defExports.gunnerception, defEx
 defExports.blasterSpray.UPGRADES_TIER_4 = [defExports.dualBlaster, defExports.pyroContagion, defExports.splasher2, defExports.crucible];
 defExports.gatlingSpray.UPGRADES_TIER_4 = [defExports.bufferer, defExports.xGatlingSpray, defExports.twinSearcher, defExports.searcher2, defExports.hybridSearcher, defExports.huntInferno, defExports.miniSilo, defExports.devourer, defExports.dualGatling, defExports.traffic];
 defExports.volcano.UPGRADES_TIER_4 = [defExports.megaBattery, defExports.muncher, defExports.gunnerDual];
-defExports.bubbleGun.UPGRADES_TIER_4 = [defExports.corroder, defExports.rpgRocketLauncher, defExports.foamSpraygun, defExports.megaInferno];
-defExports.spraygun.UPGRADES_TIER_4 = [defExports.foamSpraygun, defExports.xSpraygun, defExports.disperser, defExports.autoSpraygun];
+defExports.bubbleGun.UPGRADES_TIER_4 = [defExports.corroder, defExports.rpgRocketLauncher, defExports.bubbleSpray, defExports.downerBubbleGun, defExports.megaInferno];
+defExports.spraygun.UPGRADES_TIER_4 = [defExports.xSpraygun, defExports.disperser, defExports.autoSpraygun];
 defExports.pyro.UPGRADES_TIER_4 = [defExports.pyroContagion];
 defExports.twinGatling.UPGRADES_TIER_4 = [defExports.bentGatling, defExports.twinFastGatling, defExports.doubleGatling, defExports.twinSearcher, defExports.gatlingMachGunner, defExports.twinFlooder, defExports.hexaGatling, defExports.half2, defExports.enhancer];
 defExports.twinBlaster.UPGRADES_TIER_4 = [defExports.bentBlasterHybrid, defExports.doubleBlaster, defExports.twinHotshot, defExports.blasterMachGunner, defExports.hexaBlaster, defExports.half2, defExports.heavymecha, defExports.cocktail, defExports.blastTrencher, defExports.napalmceptioner];
@@ -206942,6 +207793,8 @@ defExports.gatling.UPGRADES_TIER_4 = [defExports.snipeVulcan, defExports.underGa
 defExports.blaster2.UPGRADES_TIER_4 = [defExports.splasher2, defExports.blaster3];
 defExports.deadeye.UPGRADES_TIER_4 = [defExports.bentGatling];
 defExports.fireMachine.UPGRADES_TIER_4 = [defExports.strongerFireMachine, defExports.longerFireMachine, defExports.showstop, defExports.petawatt, defExports.fireGatling, defExports.fireSpray, defExports.fireMiniVulc, defExports.fafnir, defExports.fireNaturalist, defExports.fireMachineMinishot];
+defExports.downerFoamGun.UPGRADES_TIER_4 = [defExports.downerBubbleGun, defExports.downerFoamMini, defExports.timeBomb];
+defExports.foamMini.UPGRADES_TIER_4 = [defExports.foamStream, defExports.hybridFoamMini, defExports.downerFoamMini];
 // FLANK GUARD
 defExports.flank.UPGRADES_TIER_2 = [defExports.hexa, defExports.tri, defExports.auto3, defExports.flankTrap, defExports.zoomFlankSingle, defExports.triPellet, defExports.triTrapper, defExports.flankSniper, defExports.triMachine, defExports.flankPound, defExports.autoFlank, defExports.triLancer, defExports.basicInsect, defExports.flankCruiser, defExports.backShield, defExports.miniHurricane, defExports.flankSubduer, defExports.flankMiniGrower, defExports.colony, defExports.flankBasicIntercept, defExports.thief];
 defExports.flank.UPGRADES_TIER_3 = [defExports.tripleTwin];
@@ -207083,7 +207936,7 @@ defExports.securityPounder.UPGRADES_TIER_3 = [defExports.securityDestroyer, defE
 defExports.kinetic.UPGRADES_TIER_3 = [defExports.shockRifle, defExports.blastMultishot, defExports.packageBomb, defExports.miniNukeShooter, defExports.ionTank, defExports.detCruiser, defExports.motionMachine, defExports.zeppelin];
 defExports.blastMultishot.UPGRADES_TIER_4 = [defExports.clusterbomber, defExports.fracture];
 defExports.shockRifle.UPGRADES_TIER_4 = [defExports.antimatRifle, defExports.icbm, defExports.sprite, defExports.hotboom, defExports.pneumaticRifle];
-defExports.littleSkimmer.UPGRADES_TIER_3 = [defExports.skimmer, defExports.fatLittleSkimmer, defExports.autoLauncher, defExports.twister, defExports.fieldGun, defExports.rocketeer, defExports.trapLittleSkimmer, defExports.torpedoer, defExports.scythe, defExports.sidewind, defExports.miniTrebuchet, defExports.twinLauncher, defExports.miniNukeShooter, defExports.launcher2, defExports.fastLittleSkimmer, defExports.launcherShield, defExports.dustbowl, defExports.securityLauncher, defExports.flankLauncher, defExports.tankthing, defExports.harp, defExports.beretta, defExports.launchbrid, defExports.miniGuardianLauncher, defExports.surgeon, defExports.bombadier, defExports.spark, defExports.expedient];
+defExports.littleSkimmer.UPGRADES_TIER_3 = [defExports.skimmer, defExports.fatLittleSkimmer, defExports.autoLauncher, defExports.twister, defExports.fieldGun, defExports.rocketeer, defExports.trapLittleSkimmer, defExports.torpedoer, defExports.scythe, defExports.sidewind, defExports.miniTrebuchet, defExports.twinLauncher, defExports.miniNukeShooter, defExports.launcher2, defExports.fastLittleSkimmer, defExports.launcherShield, defExports.dustbowl, defExports.securityLauncher, defExports.flankLauncher, defExports.tankthing, defExports.harp, defExports.beretta, defExports.launchbrid, defExports.miniGuardianLauncher, defExports.surgeon, defExports.bombadier, defExports.spark, defExports.expedient, defExports.bomb];
 defExports.obliterator.UPGRADES_TIER_3 = [defExports.bulldozer, defExports.crusher, defExports.heavyRifle, defExports.plow, defExports.steamroll, defExports.hotshot, defExports.snipeBuilder, defExports.flankObliterator, defExports.heavyTwinSniper, defExports.autoObliterator, defExports.nunchuck, defExports.buckshot, defExports.sidewind, defExports.devastator, defExports.aagun, defExports.scorpion, defExports.megaClicker, defExports.claymore, defExports.obliterator2, defExports.shatter, defExports.ouch, defExports.shockRifle, defExports.snipehive];
 defExports.multishot.UPGRADES_TIER_3 = [defExports.shotgun, defExports.buckshot, defExports.machshot, defExports.musket, defExports.manyshot, defExports.autoMultishot, defExports.claymore, defExports.quarry, defExports.vibrancy, defExports.hybridMultishot, defExports.swarmShotgun, defExports.blastMultishot, defExports.multigunner];
 defExports.hybridPound.UPGRADES_TIER_3 = [defExports.hybrid, defExports.hybridBuilder, defExports.crusher, defExports.hybridArtillery, defExports.spreadguard, defExports.poundOverdrive, defExports.underPounder, defExports.hybridMultishot, defExports.hybridHeavyTwin, defExports.ecchymosis, defExports.launchbrid, defExports.megaTrapbrid];
@@ -207107,7 +207960,7 @@ defExports.hybridMultishot.UPGRADES_TIER_4 = [defExports.sidekickMultishot, defE
 defExports.tailgatorAuto3.UPGRADES_TIER_4 = [defExports.tailgatorAuto5, defExports.auto4Shooter, defExports.poltergust3000];
 defExports.spreadguard.UPGRADES_TIER_4 = [defExports.consummate, defExports.sidekickSpreadling, defExports.scalerHybrid];
 defExports.fastLittleSkimmer.UPGRADES_TIER_4 = [defExports.giffard, defExports.strainer];
-defExports.megaBlaster.UPGRADES_TIER_4 = [defExports.destroyMini, defExports.destroyGunner, defExports.megaFlamethrow, defExports.machConstruct, defExports.blasterBuilder, defExports.machGigaTrapper, defExports.crucible, defExports.tyrant, defExports.oven, defExports.reverberator, defExports.knockback];
+defExports.megaBlaster.UPGRADES_TIER_4 = [defExports.destroyMini, defExports.destroyGunner, defExports.megaFlamethrow, defExports.machConstruct, defExports.blasterBuilder, defExports.machGigaTrapper, defExports.crucible, defExports.tyrant, defExports.oven, defExports.dimegun, defExports.reverberator, defExports.knockback];
 defExports.flamethrow.UPGRADES_TIER_4 = [defExports.megaFlamethrow, defExports.growingRoadblock];
 defExports.claymore.UPGRADES_TIER_4 = [defExports.claymoreContagion, defExports.m18a1];
 defExports.quarry.UPGRADES_TIER_4 = [defExports.claymoreContagion, defExports.quaker, defExports.gunnerQuarry];
@@ -207122,7 +207975,7 @@ defExports.steamroll.UPGRADES_TIER_4 = [defExports.anniSteamroll, defExports.wre
 defExports.bulldozer.UPGRADES_TIER_4 = [defExports.rangerObliterator, defExports.fastSteamroll, defExports.newColossus, defExports.assassinBuilder, defExports.hybridBulldozer, defExports.artyBulldozer, defExports.bulldozer2, defExports.longHotshot, defExports.blackout, defExports.carver, defExports.disposer, defExports.excavator, defExports.antimatRifle, defExports.assassinhive];
 defExports.trapLittleSkimmer.UPGRADES_TIER_4 = [defExports.rewinder, defExports.blockSkimmer, defExports.trapSkimmer, defExports.contagionLittleSkimmer, defExports.barbarossa, defExports.esplanade, defExports.trapColonist, defExports.galleria];
 defExports.griefer.UPGRADES_TIER_4 = [defExports.invisianni, defExports.anhalt, defExports.deposer, defExports.gravedigger];
-defExports.conq.UPGRADES_TIER_4 = [defExports.anniConq, defExports.mountain, defExports.propConq, defExports.backwardsConq, defExports.warEngineer, defExports.beheader, defExports.deposer, defExports.autoConqueror, defExports.tyrant, defExports.directorConqueror, defExports.conqPlasterer];
+defExports.conq.UPGRADES_TIER_4 = [defExports.anniConq, defExports.mountain, defExports.propConq, defExports.warEngineer, defExports.beheader, defExports.deposer, defExports.autoConqueror, defExports.tyrant, defExports.directorConqueror, defExports.conqPlasterer];
 defExports.autoDestroy.UPGRADES_TIER_4 = [defExports.destroyception, defExports.autoAnni, defExports.autoConstruct, defExports.hexaDestroy, defExports.autoConqueror, defExports.autoHeavierDirector, defExports.autoShotgun];
 defExports.poundception.UPGRADES_TIER_4 = [defExports.destroyception, defExports.obliteratorception, defExports.artilleryception, defExports.flankPoundception, defExports.blasterception, defExports.megaTrapception, defExports.launchception, defExports.multishotception, defExports.homingPounderCeption, defExports.buildception, defExports.miniSpreadception];
 defExports.twinDestroyer.UPGRADES_TIER_4 = [defExports.extraHeavyDouble, defExports.twinAnni, defExports.bentDestroyer, defExports.hybridTwinDestroyer, defExports.destroyGunner, defExports.twinGigaTrapper, defExports.hexaDestroy, defExports.champion, defExports.twinMiniGuardianLauncher, defExports.fatterCruiser, defExports.twinCompressor];
@@ -207144,7 +207997,7 @@ defExports.buckshot.UPGRADES_TIER_4 = [defExports.driveBuckshot, defExports.gunn
 defExports.machshot.UPGRADES_TIER_4 = [defExports.miniMultishot, defExports.homingMachshot, defExports.overpowerArty, defExports.overdone];
 defExports.torpedoer.UPGRADES_TIER_4 = [defExports.heatRocketeer, defExports.clickerMotolov, defExports.molotovAuto, defExports.autoMolotov, defExports.barbarossa, defExports.chelyabinsk, defExports.cocktail, defExports.machShrapnel, defExports.molotovBeretta, defExports.immolator];
 defExports.twister.UPGRADES_TIER_4 = [defExports.demoman, defExports.megaTwister, defExports.laserTwister, defExports.trapColonist, defExports.twister2, defExports.vympel32, defExports.fireWhirl, defExports.twistbrid, defExports.antecedent, defExports.haiyan];
-defExports.mxgun.UPGRADES_TIER_4 = [defExports.cavalry, defExports.combustor, defExports.hybridMxgun, defExports.fatDevastator, defExports.gigaContagion, defExports.constructContagion, defExports.matulaTree6, defExports.bounty31, defExports.axgun, defExports.ruse, defExports.heavyProbationerContagion, defExports.quaker];
+defExports.mxgun.UPGRADES_TIER_4 = [defExports.cavalry, defExports.combustor, defExports.hybridMxgun, defExports.fatDevastator, defExports.gigaContagion, defExports.constructContagion, defExports.matulaTree6, defExports.bounty31, defExports.ruse, defExports.heavyProbationerContagion, defExports.quaker];
 defExports.spreadbow.UPGRADES_TIER_4 = [defExports.stackSpreadbow];
 defExports.refractor.UPGRADES_TIER_4 = [defExports.stackRefractor, defExports.securityRefractor];
 defExports.spreadTrap.UPGRADES_TIER_4 = [defExports.blockSpreadling, defExports.arsenalTrapling, defExports.contagionTrapling];
@@ -207155,13 +208008,13 @@ defExports.autoFlankPound.UPGRADES_TIER_4 = [defExports.autoPoundAngle, defExpor
 defExports.hexaPound.UPGRADES_TIER_4 = [defExports.hexaDestroy, defExports.octoPound, defExports.autoHexaPound, defExports.hexaObliterator, defExports.hexaBuilder, defExports.hexaBlaster, defExports.heavy5];
 defExports.flankObliterator.UPGRADES_TIER_4 = [defExports.hexaObliterator, defExports.obliteratorInsect, defExports.obliterator3, defExports.goose, defExports.flankBuckshot, defExports.disposer, defExports.flankPlow];
 defExports.hexaSniper.UPGRADES_TIER_4 = [defExports.hexaObliterator, defExports.hexaAssassin, defExports.autoHexaSniper, defExports.octoSniper, defExports.hexaGatling, defExports.hexaMini, defExports.hexaRifle, defExports.sniperHurricane, defExports.hexaHunter, defExports.sniper5];
-defExports.fatLittleSkimmer.UPGRADES_TIER_4 = [defExports.fatBumper, defExports.fatSkimmer, defExports.batteringRam, defExports.grudge, defExports.megaMiniNukeShooter, defExports.guardianLauncher, defExports.megaRocketeer, defExports.heaver, defExports.meganomiinae, defExports.shellshock, defExports.trundler, defExports.dustdevil, defExports.trepanner, defExports.abasement];
+defExports.fatLittleSkimmer.UPGRADES_TIER_4 = [defExports.fatBumper, defExports.fatSkimmer, defExports.batteringRam, defExports.grudge, defExports.megaMiniNukeShooter, defExports.guardianLauncher, defExports.megaRocketeer, defExports.heaver, defExports.meganomiinae, defExports.shellshock, defExports.trundler, defExports.dustdevil, defExports.trepanner, defExports.abasement, defExports.nuclearBomb];
 defExports.heavyTwinSniper.UPGRADES_TIER_4 = [defExports.heavyDoubleSniper, defExports.twinHotshot, defExports.megaSounder, defExports.compactor, defExports.dilator, defExports.sniperTrencher];
 defExports.autoObliterator.UPGRADES_TIER_4 = [defExports.obliteratorception, defExports.autoSnipeBuilder, defExports.butcherMinishot, defExports.carver, defExports.dilator, defExports.flatter];
 defExports.autoArtillery.UPGRADES_TIER_4 = [defExports.artilleryception, defExports.autoHybridArtillery, defExports.autoSpread, defExports.butcherMinishot, defExports.marshall];
 defExports.flankBlaster.UPGRADES_TIER_4 = [defExports.hexaBlaster, defExports.blaster3, defExports.flankVibrancy, defExports.triMachBuilder, defExports.blasterWoodpeck, defExports.blasterAuto4, defExports.newGravityWell, defExports.convincer, defExports.emblazoner, defExports.feller, defExports.flankPlow];
 defExports.vibrancy.UPGRADES_TIER_4 = [defExports.flankVibrancy, defExports.reverberator];
-defExports.miniNukeShooter.UPGRADES_TIER_4 = [defExports.nukeShooter, defExports.rpgRocketLauncher, defExports.heatNukeShooter, defExports.deroShrapnel, defExports.newCorps, defExports.machShrapnel, defExports.hybridShrapnel, defExports.shrapnel2, defExports.twinShrapnel, defExports.flankShrapnel, defExports.flashbang, defExports.megaMiniNukeShooter, defExports.akita, defExports.icbm, defExports.clusterbomber, defExports.jukeNuke, defExports.boomZeppeli, defExports.inoculist, defExports.euclidShrapnel, defExports.warmecha, defExports.triAngleShrapnel, defExports.cryoMissile, defExports.guidedMissileLauncher, defExports.butane, defExports.nukeBeretta, defExports.barren];
+defExports.miniNukeShooter.UPGRADES_TIER_4 = [defExports.nukeShooter, defExports.rpgRocketLauncher, defExports.heatNukeShooter, defExports.deroShrapnel, defExports.newCorps, defExports.machShrapnel, defExports.hybridShrapnel, defExports.shrapnel2, defExports.twinShrapnel, defExports.flankShrapnel, defExports.flashbang, defExports.megaMiniNukeShooter, defExports.akita, defExports.icbm, defExports.clusterbomber, defExports.jukeNuke, defExports.boomZeppeli, defExports.inoculist, defExports.IED, defExports.euclidShrapnel, defExports.warmecha, defExports.triAngleShrapnel, defExports.cryoMissile, defExports.guidedMissileLauncher, defExports.butane, defExports.nukeBeretta, defExports.barren];
 defExports.rocketeer.UPGRADES_TIER_4 = [defExports.steambump, defExports.rpgRocketLauncher, defExports.rocketTrebuchet, defExports.rocketeerScythe, defExports.megaRocketeer, defExports.autoRocketeer, defExports.homingRocketeer, defExports.swarmRocketeer, defExports.vympel16, defExports.blowback, defExports.chelyabinsk, defExports.blackHoleThrower, defExports.cannoneer];
 defExports.crusher.UPGRADES_TIER_4 = [defExports.overmatcher, defExports.hybridSteamroll, defExports.hybridBulldozer, defExports.hybridHotshot, defExports.hybridCarbine, defExports.bridwinder, defExports.collector, defExports.compactor];
 defExports.flankPound.UPGRADES_TIER_4 = [defExports.tripleHeavyTwin];
@@ -207169,7 +208022,7 @@ defExports.destroyer2.UPGRADES_TIER_4 = [defExports.giga3, defExports.annihilato
 defExports.autoLauncher.UPGRADES_TIER_4 = [defExports.launchception, defExports.autoRocketeer, defExports.autoOxy];
 defExports.homingAutoPounder.UPGRADES_TIER_4 = [defExports.homingPounderCeption, defExports.homingBoomingPounder, defExports.homingAutoHomingPounder];
 defExports.obliterator2.UPGRADES_TIER_4 = [defExports.obliterator3, defExports.bulldozer2, defExports.steam2, defExports.devastator2];
-defExports.bombadier.UPGRADES_TIER_4 = [defExports.nukeShooter, defExports.sidewindBoom];
+defExports.bombadier.UPGRADES_TIER_4 = [defExports.nukeShooter, defExports.sidewindBoom, defExports.downgradeBombadier];
 defExports.kev0.UPGRADES_TIER_4 = [defExports.castano0, defExports.hybranger0, defExports.kevinsBees0];
 defExports.kev31.UPGRADES_TIER_4 = [defExports.castano48, defExports.hybranger62, defExports.kevinsBees31];
 defExports.kinetic.UPGRADES_TIER_4 = [defExports.underKinetic];
@@ -207252,9 +208105,9 @@ defExports.hewnPellet.UPGRADES_TIER_4 = [defExports.hewnPelletMiniSwarm];
 // TRAPPER
 defExports.trapper.UPGRADES_TIER_2 = [defExports.builder, defExports.triTrapper, defExports.flankTrap, defExports.autoTrapper, defExports.contagion, defExports.megaTrapper, defExports.packer, defExports.swarmTrapper, defExports.twinTrapper, defExports.machTrapper, defExports.arsenal, defExports.foghorn, defExports.hybridTrapper, defExports.singleTrapper, defExports.minelayer, defExports.trapper2, defExports.traprang];
 defExports.trapper.UPGRADES_TIER_3 = [defExports.rngTrapper];
-defExports.builder.UPGRADES_TIER_3 = [defExports.construct, defExports.autoBuilder, defExports.hybridBuilder, defExports.engineer, defExports.boomer, defExports.twinTrapperConq, defExports.twinBuilder, defExports.fort, defExports.flankBuilder, defExports.swarmBuilder, defExports.conq, defExports.machBuilder, defExports.builderArtillery, defExports.snipeBuilder, defExports.invisibuilder, defExports.foghornBuilder, defExports.blockLayer, defExports.triBuilder, defExports.singleBuilder, defExports.builder2, defExports.migrator, defExports.splitBuilder, defExports.dualBuilder, defExports.plasterer, defExports.orbitalstrike];
+defExports.builder.UPGRADES_TIER_3 = [defExports.construct, defExports.autoBuilder, defExports.hybridBuilder, defExports.engineer, defExports.boomer, defExports.twinTrapperConq, defExports.twinBuilder, defExports.fort, defExports.flankBuilder, defExports.swarmBuilder, defExports.conq, defExports.machBuilder, defExports.builderArtillery, defExports.snipeBuilder, defExports.invisibuilder, defExports.foghornBuilder, defExports.blockLayer, defExports.triBuilder, defExports.singleBuilder, defExports.builder2, defExports.migrator, defExports.splitBuilder, defExports.dualBuilder, defExports.plasterer, defExports.orbitalStrike];
 defExports.builder.UPGRADES_TIER_4 = [defExports.workshop];
-defExports.orbitalstrike.UPGRADES_TIER_4 = [defExports.thunderstrike, defExports.flankorbitalstrike, defExports.patriot, defExports.nuclearfallout, defExports.armaggedon, defExports.pyrotechnician, defExports.cloneStrike, defExports.directorConqueror];
+defExports.orbitalStrike.UPGRADES_TIER_4 = [defExports.thunderstrike, defExports.heavenBeam, defExports.patriot, defExports.nuclearFallout, defExports.armaggedon, defExports.pyroTechnician, defExports.cloneStrike, defExports.directorConqueror, defExports.hindStrike];
 defExports.plasterer.UPGRADES_TIER_4 = [defExports.gunbuilder, defExports.barrierGunner, defExports.puntPlasterer, defExports.hewnPlasterer, defExports.drywaller, defExports.engiPlasterer, defExports.boomerPlasterer, defExports.twinPlasterer, defExports.fortPlasterer, defExports.flankPlasterer, defExports.swarmPlasterer, defExports.conqPlasterer];
 defExports.triTrapper.UPGRADES_TIER_3 = [defExports.fortress, defExports.hexaTrap, defExports.shuriken, defExports.triContagion, defExports.diver, defExports.flankTriTrap, defExports.triArsenal, defExports.triMachTrapper, defExports.triFlankTrap, defExports.autoTriTrap, defExports.trapper3, defExports.triBuilder, defExports.triMegaTrapper, defExports.trapInsect, defExports.flankTrapperang];
 defExports.contagion.UPGRADES_TIER_3 = [defExports.triContagion, defExports.autoContagion, defExports.droneTrapper, defExports.fort, defExports.megaContagion, defExports.swarmContagion, defExports.thrower, defExports.longContagion, defExports.twinContagion, defExports.diver, defExports.xContagion, defExports.trapperHunter, defExports.trapeze0, defExports.treatment, defExports.sporulator];
@@ -207321,8 +208174,8 @@ defExports.triFlankTrap.UPGRADES_TIER_4 = [defExports.clover, defExports.overlor
 defExports.twinBuilder.UPGRADES_TIER_4 = [defExports.doubleBuilder, defExports.bentBuilder, defExports.twinBoomer, defExports.invariable, defExports.hexaBuilder, defExports.hybridTwinBuilder, defExports.newBuildwark, defExports.twinPlasterer];
 defExports.swarmTwinTrapper.UPGRADES_TIER_4 = [defExports.bentSwarmTrapper, defExports.arbitrator, defExports.biologist];
 defExports.snipeBuilder.UPGRADES_TIER_4 = [defExports.fastEngineer, defExports.snipeConstruct, defExports.miniBuilder, defExports.triSnipeBuilder, defExports.assassinBuilder, defExports.autoSnipeBuilder, defExports.snipeBoomer, defExports.producer2, defExports.invisiSnipeBuilder, defExports.singleSnipeBuilder, defExports.blockClicker, defExports.major, defExports.collector, defExports.fortifier, defExports.closure];
-defExports.triBuilder.UPGRADES_TIER_4 = [defExports.builder3, defExports.triBoomer, defExports.triEngineer, defExports.triSnipeBuilder, defExports.triConstruct, defExports.triMachBuilder, defExports.triInvisibuilder, defExports.hexaBuilder, defExports.newSpider, defExports.flankSplitBuilder, defExports.quadBuilder1, defExports.singleTriBuilder];
-defExports.flankBuilder.UPGRADES_TIER_4 = [defExports.flankBoomer, defExports.flankConstruct, defExports.gunbuilder, defExports.backwardsConq, defExports.builderSwitchblade, defExports.buildTrapperHunter, defExports.fart, defExports.flankEngineer, defExports.flankMailman, defExports.flankPlanter, defExports.newBuildwark, defExports.swordBuilder, defExports.flankPlasterer];
+defExports.triBuilder.UPGRADES_TIER_4 = [defExports.builder3, defExports.triBoomer, defExports.triEngineer, defExports.triSnipeBuilder, defExports.triConstruct, defExports.triMachBuilder, defExports.triInvisibuilder, defExports.hexaBuilder, defExports.newSpider, defExports.flankSplitBuilder, defExports.quadBuilder1, defExports.singleTriBuilder, defExports.heavenBeam];
+defExports.flankBuilder.UPGRADES_TIER_4 = [defExports.flankBoomer, defExports.flankConstruct, defExports.gunbuilder, defExports.builderBomber, defExports.builderSwitchblade, defExports.buildTrapperHunter, defExports.fart, defExports.flankEngineer, defExports.flankMailman, defExports.flankPlanter, defExports.newBuildwark, defExports.swordBuilder, defExports.flankPlasterer, defExports.hindStrike];
 defExports.invisibuilder.UPGRADES_TIER_4 = [defExports.triInvisibuilder, defExports.invisiSnipeBuilder, defExports.invisSplitBuilder, defExports.shiftLeader, defExports.deposer, defExports.gravedigger];
 defExports.triMegaTrapper.UPGRADES_TIER_4 = [defExports.triConstruct, defExports.megaTrapper3, defExports.megaTrapInsect, defExports.feller, defExports.triGigaTrapper];
 defExports.trapbang.UPGRADES_TIER_4 = [defExports.fracker, defExports.flashbang, defExports.flanklock, defExports.machTrapbang, defExports.megaTrapbang, defExports.arsenalTrapbang, defExports.traprangbang, defExports.foglock];
@@ -207453,7 +208306,7 @@ defExports.aagun.UPGRADES_TIER_4 = [defExports.azgun, defExports.shellerAAGun, d
 defExports.swarmArtillery.UPGRADES_TIER_4 = [defExports.swarmMortar, defExports.swarmsmanHybrid, defExports.hummel, defExports.bumbler, defExports.flanksman, defExports.miniAsteroid];
 defExports.newHewnDouble.UPGRADES_TIER_4 = [defExports.doubleHewnDouble, defExports.hewnDoubleGuard, defExports.hewnDoubleLofi, defExports.copilot];
 defExports.autoAuto3.UPGRADES_TIER_4 = [defExports.autoAutoAuto3, defExports.eggBossTank, defExports.miniOrangicus, defExports.userdrive, defExports.miniAsteroid, defExports.miniApplicus, defExports.aerostat];
-defExports.launcher2.UPGRADES_TIER_4 = [defExports.skimmer2, defExports.scythe2, defExports.shrapnel2, defExports.twister2, defExports.squad, defExports.launcherCeptionist];
+defExports.launcher2.UPGRADES_TIER_4 = [defExports.skimmer2, defExports.scythe2, defExports.shrapnel2, defExports.twister2, defExports.bomb2, defExports.squad, defExports.launcherCeptionist];
 defExports.autillery.UPGRADES_TIER_4 = [defExports.cannonry, defExports.autwillery, defExports.aupellery, defExports.mortauto, defExports.infrared, defExports.precisionPounder, defExports.lieutenauto, defExports.aubridery, defExports.auminery, defExports.miniAsteroid];
 defExports.fieldGun.UPGRADES_TIER_4 = [defExports.precisionPounder, defExports.fieldGunHybrid, defExports.machFieldGun, defExports.fieldGunner];
 defExports.megaHewnTwin.UPGRADES_TIER_4 = [defExports.chain, defExports.doubleHewnDouble, defExports.hybridMegaHewnTwin, defExports.hepta, defExports.twinTwin];
@@ -207682,15 +208535,18 @@ defExports.gunCalcNames = gunCalcNames;
 defExports.base = base;
 defExports.tagMode = {
     PARENT: [defExports.genericTank],
-    LABEL: "Players"
+    LABEL: "Players",
+    SHAPE: 277
 };
 defExports.soccerMode = {
     PARENT: [defExports.genericTank],
-    LABEL: "Goals"
+    LABEL: "Goals",
+    SHAPE: 277
 };
 defExports.rankedBattle = {
     PARENT: [defExports.genericTank],
-    LABEL: "Selecting Tank"
+    LABEL: "Selecting Tank",
+    SHAPE: 277
 };
 defExports.bossRushMode = {
     PARENT: [defExports.genericTank],
@@ -207861,26 +208717,20 @@ defExports.bunsen = {
         POSITION: [12, 10, 1.4, 8, 0, 0, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.mach, g.bunsen, g.slow, g.half_speed, g.less_damage, g.more_reload]),
-            TYPE: [defExports.bullet, {
-                MOTION_TYPE: 'accelerate'
-            }]
+            TYPE: [defExports.bullet, { MOTION_TYPE: 'accelerate' }]
         }
     }, {
         POSITION: [6, 12, 1.2, 14, 0, 0, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.mach, g.bunsen, g.slow, g.half_speed, g.less_damage, g.more_reload, g.fake, g.no_recoil]),
-            TYPE: [defExports.bullet, {
-                MOTION_TYPE: 'accelerate'
-            }],
+            TYPE: [defExports.bullet, { MOTION_TYPE: 'accelerate' }],
             COLOR: 188
         }
     }, {
         POSITION: [3, 13, 1.1, 17, 0, 0, 0],
         PROPERTIES: {
             SHOOT_SETTINGS: combineStats([g.basic, g.mach, g.bunsen, g.slow, g.half_speed, g.less_damage, g.more_reload, g.fake, g.no_recoil]),
-            TYPE: [defExports.bullet, {
-                MOTION_TYPE: 'accelerate'
-            }],
+            TYPE: [defExports.bullet, { MOTION_TYPE: 'accelerate' }],
             COLOR: 12
         }
     }]
