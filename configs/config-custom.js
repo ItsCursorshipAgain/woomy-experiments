@@ -683,50 +683,6 @@ let developer = (options = {}) => {
         "PLAYER_SPAWN_TILES": ['norm', 'nest', 'roid', 'rock']
     }
 },
-    protectThePlexus = {
-    "MODE": "tdm",
-    "IS_BOSS_RUSH": true,
-    "HAS_PLEXUS": true,
-    "displayName": "Protect The Plexus",
-    "displayDesc": "Similar to Siege, but instead of protecting multiple Sanctuaries, you protect one massive one called a “Plexus”\n\nEvery 10 waves, the Plexus will change classes.\nIf the Plexus is captured at any point, the game immediately results in a loss.\n\nThis mode is beta, so the gameplay is not final.\nRoom by Fuzz.",
-    "TEAM_AMOUNT": 1,
-    "WIDTH": 7500,
-    "HEIGHT": 7500,
-    "X_GRID": 9,
-    "Y_GRID": 9,
-    "MAXBOSSES": 10,
-    "MINBOSSES": 5,
-    "MAX_BOSS_INCREMENT": 5,
-    "MAX_BOSS_INCREMENT_INTERVAL": 5,
-    "MIN_BOSS_INCREMENT": 5,
-    "MIN_BOSS_INCREMENT_INTERVAL": 10,
-    "MAX_BOSS_CAP": 50,
-    "MIN_BOSS_CAP": 25,
-    "ROOM_SETUP": [
-        ["B B B B B B B B B"],
-        ["B N N N N N N N B"],
-        ["B N N N N N N N B"],
-        ["B N N N N N N N B"],
-        ["B N N N P N N N B"],
-        ["B N N N N N N N B"],
-        ["B N N N N N N N B"],
-        ["B N N N N N N N B"],
-        ["B B B B B B B B B"]
-    ].map(row => row[0].split(" ").map(cell => {
-        switch (cell) {
-            case "N": return "norm";
-            case "P": return "bas1";
-            case "B": return "bas2";
-            default: throw new TypeError(cell + " is not a valid cell type!");
-        }
-    })),
-    "MAX_FOOD": 0,
-    "MAX_NEST_FOOD": 0,
-    "MAX_CRASHERS": 0,
-    "MAX_SANCS": 0,
-    "BOSS_SPAWN_TIMER": 0,
-    "CANNOT_SHOOT_IN_BASE": false
-},
     sixTDM = (options = {}) => {
     let hasDominator = options.hasDominator ?? false;
 
