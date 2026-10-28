@@ -8291,19 +8291,6 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                 if (this.control.alt && this.onAlt) this.onAlt(this, entities);
                 if (!this.control.alt && this.onNotAlt) this.onNotAlt(this, entities);
                 if (this.onTick) this.onTick(this, entities);
-                players.forEach(player => {
-                    let commands = ['right', 'left', 'up', 'down', 'lmb', 'mmb', 'rmb'];
-                    if (
-                        player.socket.betaData.permissions < 3 &&
-                        player.socket.inactivityTimeout == null &&
-                        (player.socket.status.deceased || commands.every(command => !player.command[command]))
-                    ) player.socket.beginTimeout();
-                    else if (
-                        player.socket.inactivityTimeout != null &&
-                        !player.socket.status.deceased &&
-                        commands.some(command => player.command[command])
-                    ) player.socket.endTimeout();
-                });
             }
             addController(newIO) {
                 if (Array.isArray(newIO)) this.controllers = newIO.concat(this.controllers);
@@ -9561,7 +9548,6 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                 let TAU = 2 * Math.PI;
                 this.facing = (this.facing % TAU + TAU) % TAU;
                 this.vfacing = util.angleDifference(oldFacing, this.facing) * room.speed;
-                if (this.isPlayer && this.socket.inactivityTimeout != null && this.facing !== oldFacing) this.socket.endTimeout();
             }
             physics() {
                 this.velocity.x += this.accel.x * room.lagComp;
@@ -10816,14 +10802,12 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                         isCompeting: false,
                         eliminated: false
                     };
+                    this.inactiveMouseScore = 0;
                     this._socket.binaryType = "arraybuffer";
                     this._socket.on("message", message => {
                         this.incoming(protocol.decode(message))
                     });
                     this._socket.on("close", () => {
-                        if ("loops" in this) {
-                            this.loops.terminate();
-                        }
                         this.close();
                     });
                     this._socket.on("error", e => {
@@ -10892,13 +10876,6 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                 } catch(error) {
                     util.warn("Unable to fetch from proxyDB!");
                 }*/
-                    api.apiConnection.talk({
-                        type: "checkIp",
-                        data: {
-                            ip: this.ip
-                        }
-                    })
-
                     /*let ban = bans.find(instance => instance.ip === this.ip);
                     if (ban) {
                         this.lastWords("P", "You have been banned from the server. Reason: " + ban.reason);
@@ -10906,36 +10883,8 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                         return;
                     }*/
                     this.nextAllowedRespawnData = 0;
-                    this.loops = (() => {
-                        let nextUpdateCall = null,
-                            trafficMonitoring = setInterval(() => traffic(this), 1500);
-                        return {
-                            setUpdate: timeout => {
-                                nextUpdateCall = timeout;
-                            },
-                            cancelUpdate: () => {
-                                clearTimeout(nextUpdateCall);
-                            },
-                            terminate: () => {
-                                clearTimeout(nextUpdateCall);
-                                clearTimeout(trafficMonitoring);
-                            }
-                        };
-                    })();
                     this.spawnCount = 0;
                     this.name = undefined;
-                    this.inactivityTimeout = null;
-                    this.beginTimeout = () => {
-                        if (this.betaData.permissions === 3) return;
-                        this.inactivityTimeout = setTimeout(() => {
-                            this.talk("P", "You were disconnected for inactivity.");
-                            this.kick("Kicked for inactivity!");
-                        }, 120_000);
-                    };
-                    this.endTimeout = () => {
-                        clearTimeout(this.inactivityTimeout);
-                        this.inactivityTimeout = null;
-                    };
                     this.backlogData = new BacklogData(this.id, this.ip);
                     this.animationsInterval = setInterval(this.animationsUpdate.bind(this), 1000 / 5);// 5 fps animations
                     clients.push(this);
@@ -11040,7 +10989,6 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                                 else body.kill();
                             }
                         }, below5000 ? 1 : c.disconnectDeathTimeout);
-                        if (this.inactivityTimeout != null) this.endTimeout();
                         if (room.eliminationMode && room.underThirtySeconds && room.lastPlacers.length === 1 && room.lastPlacers.includes(player)) {
                             sockets.broadcast(`${trimName(this.name)} has forfeited the round!`, '#FFE46B');
                             room.underThirtySeconds = false;
@@ -11401,6 +11349,9 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                                 y: m[1],
                             },
                                 commands = m[2]
+
+                            this.inactiveMouseScore += Math.abs(player.target.x - target.x)
+
                             // Verify data
                             if (typeof target.x !== 'number' || typeof target.y !== 'number' || isNaN(target.x) || isNaN(target.y) || typeof commands !== 'number') {
                                 this.kick('Weird downlink.');
@@ -13064,8 +13015,12 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                 }
                 const slowLoop = () => {
                     let time = util.time();
-                    for (let socket of clients)
+                    for (let socket of clients) {
                         if (time - socket.statuslastHeartbeat > c.maxHeartbeatInterval) socket.kick("Lost heartbeat!");
+                        if (socket.betaData.permissions < 3 && socket.inactiveMouseScore < 1) socket.closeWithReason("Inactive for too long! If you believe this was a mistake or too sensitive let us know.")
+                        socket.inactiveMouseScore = (socket.inactiveMouseScore ** .8) - 2;
+                        console.log(socket.inactiveMouseScore)
+                    }
                 };
                 setInterval(slowLoop, 8000);
 
