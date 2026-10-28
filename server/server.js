@@ -2525,7 +2525,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                 this.randomColors = config.RANDOM_COLORS;
                 this.speed = config.gameSpeed;
                 this.timeUntilShutdown = config.shutdowns.interval;
-                this.maxBots = botAmountOverride ?? c.BOTS;
+                this.maxBots = botAmountOverride;
                 this.maxFood = config.MAX_FOOD;
                 this.maxAllNestFood = config.MAX_NEST_FOOD ?? config.MAX_COMBINED_NEST_FOOD;
                 this.maxTriNestFood = config.MAX_TRI_NEST_FOOD;
