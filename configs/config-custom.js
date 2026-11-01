@@ -82,7 +82,8 @@ let developer = (options = {}) => {
     let survival = options.survival ?? false,
         blackout = options.blackout ?? false,
         randomColors = options.randomColors ?? false,
-        lottery = options.lottery ?? false;
+        lottery = options.lottery ?? false,
+        size = options.size ?? 8500;
     return {
         "SURVIVAL": survival,
         "BLACKOUT": blackout,
@@ -97,8 +98,8 @@ let developer = (options = {}) => {
                        (randomColors) ? "Everyone for themselves, now with unique colors for each player and bot! Die and respawn for your color to be refreshed." :
                        (lottery) ? "Everyone for themselves, but you start as a random tank and become another one whenever you respawn." :
                        "Self-explanatory.",
-        "WIDTH": 8500,
-        "HEIGHT": 8500,
+        "WIDTH": size,
+        "HEIGHT": size,
         "ROOM_SETUP": [
             ["R N N N G N N N R R N N N G N N N R"],
             ["N N N N N N N N N N N N N N N N N N"],
@@ -529,7 +530,8 @@ let developer = (options = {}) => {
     "MIN_BOSS_INCREMENT_INTERVAL": 10,
     "MAX_BOSS_CAP": 20,
     "MIN_BOSS_CAP": 10,
-    "CANNOT_SHOOT_IN_BASE": false
+    "CANNOT_SHOOT_IN_BASE": false,
+    "HEALTH_FROM_SCORE": false
 },
     openTDM = (options = {}) => {
     let teamAmount = options.teamAmount ?? 2;

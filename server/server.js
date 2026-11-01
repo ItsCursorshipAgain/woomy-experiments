@@ -2853,53 +2853,41 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
         const room = new Room(c);
         room.presentNests = nestList[1].filter(t => room[t]?.length);
 
-        // This class is horrible
-        // Theres been a long standing NaN bug
-        // It naturally spreads
-        // Gameplay would be much worse without these safeguards
-        // The problem runs deeper than the time I have available
         class Vector {
-            constructor(x, y) {
+            constructor(x = 0, y = 0) {
                 this.x = x;
                 this.y = y;
             }
-            get x() {
-                return this.X;
+        
+            get x() { return this.X; }
+        
+            set x(value) { this.X = Number.isFinite(value) ? value : 0; }
+        
+            get y() { return this.Y; }
+        
+            set y(value) { this.Y = Number.isFinite(value) ? value : 0; }
+        
+            null() { // dis resets the vector
+                this.X = 0;
+                this.Y = 0;
             }
-            get y() {
-                return this.Y
-            }
-            set x(value) {
-                if (isNaN(value) || value === Infinity || value === -Infinity) {
-                    return;
-                }
-                this.X = value || c.MIN_SPEED;
-            }
-            set y(value) {
-                if (isNaN(value) || value === Infinity || value === -Infinity) {
-                    return;
-                }
-                this.Y = value || c.MIN_SPEED;
-            }
-            null() {
-                this.X = c.MIN_SPEED;
-                this.Y = c.MIN_SPEED;
-            }
-            update() {
+        
+            get length() { return Math.hypot(this.x, this.y); }
+        
+            get direction() { return Math.atan2(this.y, this.x); }
+        
+            isShorterThan(d) { return this.x * this.x + this.y * this.y <= d * d; }
+        
+            update() { // this is an unused class
                 this.len = this.length;
                 this.dir = this.direction;
             }
-            isShorterThan(d) {
-                return this.x * this.x + this.y * this.y <= d * d;
-            }
+
             unit() {
-                return new Vector(this.x / this.length, this.y / this.length);
-            }
-            get length() {
-                return Math.sqrt(this.x * this.x + this.y * this.y);
-            }
-            get direction() {
-                return Math.atan2(this.y, this.x);
+                const len = this.length;
+                //we avoid 0/0 here because it creates NaNs
+                if (len === 0) return new Vector(0, 0);
+                return new Vector(this.x / len, this.y / len);
             }
         }
 
@@ -3525,17 +3513,11 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
         let botTanks = (function () {
             let output = [];
             function add(my, skipAdding = false) {
-                if (output.includes(my)) {
-                    return;
-                }
-                if (!skipAdding) {
-                    output.push(my);
-                }
-                for (let key in my) {
-                    if (key.startsWith("UPGRADES_TIER")) {
-                        my[key].forEach(add);
-                    }
-                }
+                if (output.includes(my)) return;
+                if (!skipAdding) output.push(my);
+                for (let key in my) 
+                    if (key.startsWith("UPGRADES_TIER")) 
+                        for (const tank of my[key]) add(tank);
             }
             if (c.serverName === "Squidward's Tiki Land") add(Class.playableAC);
             else add(Class.basic);
@@ -5580,7 +5562,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                     x: -this.player.target.x,
                     y: -this.player.target.y
                 };
-                if (this.body.invuln && !this.body.grantedInvuln && (this.player.command.right || this.player.command.left || this.player.command.up || this.player.command.down || this.player.command.lmb)) this.body.invuln = false;
+                if (this.body.invuln && !this.body.effects.invulnerability && (this.player.command.right || this.player.command.left || this.player.command.up || this.player.command.down || this.player.command.lmb)) this.body.invuln = false;
                 this.body.autoOverride = this.body.passive || this.player.command.override;
                 if (this.body.aiSettings.isDigger) {
                     let av = Math.sqrt(targ.x * targ.x, targ.y * targ.y);
@@ -5656,7 +5638,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                         y: 275 * Math.sin(kk)
                     };
                 }
-                if (this.body.invuln && !this.body.grantedInvuln && (this.player.command.right || this.player.command.left || this.player.command.up || this.player.command.down || this.player.command.lmb)) this.body.invuln = false;
+                if (this.body.invuln && !this.body.effects.invulnerability && (this.player.command.right || this.player.command.left || this.player.command.up || this.player.command.down || this.player.command.lmb)) this.body.invuln = false;
                 this.body.autoOverride = this.body.passive || this.player.command.override;
                 return {
                     target: (this.body.effects.emp) ? null : targ,
@@ -6063,7 +6045,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                     // Filter chain ordered from cheapest to most expensive checks to fail fast.
                     if (entity === body || entity === master) return;
                     if ((entity.master.master.team === myTeam && !ONLY_TARGETS_TEAM) || (entity.master.master.team !== myTeam && ONLY_TARGETS_TEAM) || entity.team === -101) return;
-                    if (entity.isDead() || entity.passive || (entity.invuln && !entity.grantedInvuln)) return;
+                    if (entity.isDead() || entity.passive || (entity.invuln && !entity.effects.invulnerability)) return;
                     if (!FARMER && !entity.dangerValue) return;
                     if (entity.alpha < .5 && !canSeeInvis) return;
                     if (c.SANDBOX && entity.sandboxId !== body.sandboxId) return;
@@ -6146,7 +6128,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                     (this.body.master.master.isRogue && this.body.master.caretaker?.autoOverride) ||
                     this.body.master.autoOverride ||
                     this.body.master.master.passive ||
-                    (this.body.master.master.invuln && !this.body.master.master.grantedInvuln)) {
+                    (this.body.master.master.invuln && !this.body.master.master.effects.invulnerability)) {
                     return {};
                 }
 
@@ -7259,7 +7241,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                     }
                     let sk = this.body.skill,
                         shootPermission = this.countsOwnKids ? (this.countsOwnKids + this.destroyOldestChild) > this.childrenMap.size * (this.calculator === 7 ? sk.rld : 1) : this.body.maxChildren ? this.body.maxChildren > this.body.childrenMap.size * (this.calculator === 7 ? sk.rld : 1) : true;
-                    if (this.body.master.invuln && !this.body.master.grantedInvuln) {
+                    if (this.body.master.invuln && !this.body.master.effects.invulnerability) {
                         shootPermission = false;
                     }
                     if ((shootPermission || !this.waitToCycle) && this.cycle < 1) {
@@ -7363,24 +7345,16 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                 o.diesToTeamBase = !this.body.master.godmode;
                 o.passive = this.body.master.passive;
                 for (let type of this.bulletTypes) o.define(type);
-                /*
-                    o.define({ // Define is slow as heck
-                        BODY: this.interpret(),
-                        SKILL: this.getSkillRaw(),
-                        SIZE: this.body.size * this.width * this.settings.size / 2,
-                        LABEL: this.master.label + (this.label ? " " + this.label : "") + " " + o.label
-                    });
-                */
                 // Define body
-                let settings = this.interpret()
+                let settings = this.interpret();
                 for (let set in settings) {
                     if (set === "HETERO") {
-                        o.heteroMultiplier = settings[set]
+                        o.heteroMultiplier = settings[set];
                         continue;
                     }
-                    o[set] = settings[set]
+                    o[set] = settings[set];
                 }
-                o.refreshBodyAttributes()
+                o.refreshBodyAttributes();
                 // Define skills
                 o.skill.set(this.getSkillRaw());
                 // Define size
@@ -7594,9 +7568,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                 }
             }
             set(health, regen = 0) {
-                if (health <= 0) {
-                    health = .01;
-                }
+                if (health <= 0) health = .01;
                 this.amount = (this.max) ? this.amount / this.max * health : health;
                 this.max = health;
                 this.regen = regen;
@@ -7606,10 +7578,10 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
             }
             getDamage(amount, capped = true) {
                 switch (this.type) {
-                    case "dynamic":
-                        return capped ? Math.min(amount * this.permeability, this.amount) : amount * this.permeability;
                     case "static":
                         return capped ? Math.min(amount, this.amount) : amount;
+                    case "dynamic":
+                        return capped ? Math.min(amount * this.permeability, this.amount) : amount * this.permeability;
                 }
             }
             regenerate(boost = false) {
@@ -7924,6 +7896,8 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
         class Entity {
             constructor(position, master = this) {
                 this.isGhost = false;
+                this.isTurret = false;
+                this.isServerTurret = false;
                 this.spectating = null;
                 this.killCount = {
                     solo: 0,
@@ -8017,18 +7991,22 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                 this.aiSettings = {};
                 this.variables = {};
                 this.effects = {
-                    ice: false,
+                    ice: 1,
                     paralysis: false,
                     emp: false,
                     poison: false,
                     fire: false,
+                    swell: 1,
+                    shrivel: 1,
                     pepperspray: false,
                     lsd: false,
                     addition: [1, 1],
                     strength: [1, 1],
                     absorption: [1, 1, 1],
+                    invulnerability: false,
                     vulnerability: false,
-                    rejuvenation: false
+                    rejuvenation: false,
+                    forged: false
                 };
                 this.blend = {
                     color: "#FFFFFF",
@@ -8065,7 +8043,6 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                 this.collisionArray = [];
                 this.collisionArray.lastUpdate = -1;
                 this.invuln = false;
-                this.grantedInvuln = false;
                 this.godmode = false;
                 this.passive = false;
                 this.bail = false;
@@ -8246,53 +8223,23 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                 if (this.settings.attentionCraver && !faucet.main && this.range > 1) this.range--;
                 for (let i = 0, l = this.controllers.length; i < l; i++) {
                     let output = this.controllers[i].think(control);
-                    if (!output) {
-                        continue;
-                    }
+                    if (!output) continue;
                     if (this.controllers[i].acceptsFromTop) {
-                        if (output.target != null) {
-                            control.target = output.target;
-                        }
-                        if (output.goal != null) {
-                            control.goal = output.goal;
-                        }
-                        if (output.fire != null) {
-                            control.fire = output.fire;
-                        }
-                        if (output.main != null) {
-                            control.main = output.main;
-                        }
-                        if (output.alt != null) {
-                            control.alt = output.alt;
-                        }
-                        if (output.altOverride != null) {
-                            control.altOverride = output.altOverride;
-                        }
-                        if (output.power != null) {
-                            control.power = output.power;
-                        }
+                        if (output.target != null) control.target = output.target;
+                        if (output.goal != null) control.goal = output.goal;
+                        if (output.fire != null) control.fire = output.fire;
+                        if (output.main != null) control.main = output.main;
+                        if (output.alt != null) control.alt = output.alt;
+                        if (output.altOverride != null) control.altOverride = output.altOverride;
+                        if (output.power != null) control.power = output.power;
                     } else {
-                        if (output.target != null && !control.target) {
-                            control.target = output.target;
-                        }
-                        if (output.goal != null && !control.goal) {
-                            control.goal = output.goal;
-                        }
-                        if (output.fire != null && !control.fire) {
-                            control.fire = output.fire;
-                        }
-                        if (output.main != null && !control.main) {
-                            control.main = output.main;
-                        }
-                        if (output.alt != null && !control.alt) {
-                            control.alt = output.alt;
-                        }
-                        if (output.altOverride != null) {
-                            control.altOverride = output.altOverride;
-                        }
-                        if (output.power != null && !control.power) {
-                            control.power = output.power;
-                        }
+                        if (output.target != null && !control.target) control.target = output.target;
+                        if (output.goal != null && !control.goal) control.goal = output.goal;
+                        if (output.fire != null && !control.fire) control.fire = output.fire;
+                        if (output.main != null && !control.main) control.main = output.main;
+                        if (output.alt != null && !control.alt) control.alt = output.alt;
+                        if (output.altOverride != null) control.altOverride = output.altOverride;
+                        if (output.power != null && !control.power) control.power = output.power;
                     }
                 }
                 this.control.target = control.target == null ? this.control.target : control.target;
@@ -8307,7 +8254,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                 if (this.invuln && this.invulnTime[1] > -1) {
                     if (Date.now() - this.invulnTime[0] > this.invulnTime[1]) {
                         this.invuln = false;
-                        this.grantedInvuln = false;
+                        this.effects.invulnerability = false;
                         this.sendMessage("Your invulnerability has expired.");
                     }
                 }
@@ -8585,6 +8532,9 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                         for (let ioName of set.CONTROLLERS) {
                             if (Array.isArray(ioName)) {
                                 switch (ioName[0]) {
+                                    case 'listenToPlayer':
+                                        if (this.socket) toAdd.push(new ioTypes[ioName[0]](this, this.socket.player));
+                                        break;
                                     case 'animateOnDistance':
                                         toAdd.push(new ioTypes[ioName[0]](this, ioName[1], ioName[2]));
                                         break;
@@ -8695,10 +8645,12 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                     this.onQ = set.ON_Q || null;
                     this.qCooldown = set.Q_COOLDOWN || 0;
                     this.onNotAlt = set.ON_NOT_ALT || null;
-                    this.onDead = set.ON_DEAD || null
+                    this.onDead = set.ON_DEAD || null;
                     this.isObserver = set.IS_OBSERVER;
                     this.onOverride = set.ON_OVERRIDE;
-                    this.settings.nameplate = set.HAS_NAMEPLATE || null;
+                    this.settings.nameplate = set.HAS_NAMEPLATE;
+                    this.mainWeaponColor = set.WEAPON_COLOR;
+                    this.mainWeaponAlpha = set.WEAPON_ALPHA;
                     if (set.IS_SENTRY != null) this.isSentry = set.IS_SENTRY;
                     if (set.IS_DOMINATOR != null) this.isDominator = set.IS_DOMINATOR;
                     if (set.LEASHED) {
@@ -8788,7 +8740,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                     if (set.COUNTS_OWN_KIDS != null) this.countsOwnKids = set.COUNTS_OWN_KIDS;
                     if (set.BODY != null) {
                         if (set.BODY.ACCELERATION != null) this.ACCELERATION = set.BODY.ACCELERATION;
-                        else if (this.type === 'food') this.ACCELERATION = .015 / (this.SIZE * .2);
+                            else if (this.type === 'food') this.ACCELERATION = .015 / (this.SIZE * .2);
                         if (set.BODY.SPEED != null) this.SPEED = set.BODY.SPEED;
                         if (set.BODY.HEALTH != null) this.HEALTH = set.BODY.HEALTH;
                         if (set.BODY.RESIST != null) this.RESIST = set.BODY.RESIST;
@@ -8797,7 +8749,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                         if (set.BODY.DAMAGE != null) this.DAMAGE = set.BODY.DAMAGE;
                         if (set.BODY.PENETRATION != null) this.PENETRATION = set.BODY.PENETRATION;
                         if (set.BODY.FOV != null) this.FOV = set.BODY.FOV;
-                        if (room.eliminationMode && room.eliminationsStarted && (!this.socket?.status.isCompeting || this.socket?.status.isCompeting && this.socket?.status.eliminated)) this.FOV *= 1.2;
+                            if (room.eliminationMode && room.eliminationsStarted && (!this.socket?.status.isCompeting || this.socket?.status.isCompeting && this.socket?.status.eliminated)) this.FOV *= 1.2;
                         if (set.BODY.RANGE != null) this.RANGE = set.BODY.RANGE;
                         if (set.BODY.SHOCK_ABSORB != null) this.SHOCK_ABSORB = set.BODY.SHOCK_ABSORB;
                         if (set.BODY.DENSITY != null) this.DENSITY = set.BODY.DENSITY;
@@ -8806,7 +8758,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                         if (set.BODY.HETERO != null) this.heteroMultiplier = set.BODY.HETERO;
                         this.refreshBodyAttributes();
                     }
-                    if (this.isTurret && this.master.master.isShiny && this.color === this.master.master.color) this.color = -1;
+                    if (this.isTurret && this.master.isShiny && this.color === this.master.color) this.color = -1;
                     if (set.TURRETS != null) {
                         for (let o of this.turrets) o.destroy();
                         this.turrets = [];
@@ -8816,14 +8768,13 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                             if (Array.isArray(def.TYPE)) for (let type of def.TYPE) o.define(type);
                             else o.define(def.TYPE);
                             o.bindToMaster(def.POSITION, this);
-                            o.weaponColor ??= this.weaponColor;
+                            o.settings.hasNoRecoil ??= this.settings.hasNoRecoil;
                             if (!def.TARGETABLE_TURRET) o.dangerValue = 0;
                             else if (def.TARGETABLE_TURRET > 0) o.dangerValue = def.TARGETABLE_TURRET;
                         }
                     }
                     if (set.ICE_IMMUNE != null) this.immuneToIce = set.ICE_IMMUNE;
                     if (set.ABILITY_IMMUNE != null) this.immuneToAbilities = set.ABILITY_IMMUNE;
-                    if (set.SPAWNS_DECA != null) this.define(Class.decagon);
                     if (set.ALWAYS_ACTIVE != null) this.alwaysActive = set.ALWAYS_ACTIVE;
                     if (set.MISC_IDENTIFIER != null) this.miscIdentifier = set.MISC_IDENTIFIER;
                     if (set.IS_ARENA_CLOSER != null) {
@@ -8835,8 +8786,6 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                     this.onVarsCleared = set.ON_VARIABLES_CLEARED || false;
                     this.animations = [];
                     this.setEvolution(set.EVOLUTIONS ?? []);
-                    this.mainWeaponColor = set.WEAPON_COLOR;
-                    this.mainWeaponAlpha = set.WEAPON_ALPHA;
                     if (set.BYPASS_BASE_RESTRICTIONS != null) this.shootsInBaseAnyway = set.BYPASS_BASE_RESTRICTIONS;
                     if (set.GOES_IN_PREVIOUS_CLASS != null) this.settings.storeAfterUpgrade = set.GOES_IN_PREVIOUS_CLASS;
                     if (this.isShiny) {
@@ -8855,38 +8804,46 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
             }
             refreshBodyAttributes() {
                 let speedReduce = Math.pow(this.size / this.SIZE, 1);
-                this.acceleration = c.runSpeed * this.ACCELERATION / speedReduce;
+                this.acceleration = c.runSpeed * this.ACCELERATION / speedReduce / this.effects.ice;
                 if (this.settings.reloadToAcceleration) this.acceleration *= this.skill.acl;
-                this.topSpeed = c.runSpeed * this.SPEED * this.skill.mob / speedReduce;
+                this.topSpeed = c.runSpeed * this.SPEED * this.skill.mob / speedReduce / this.effects.ice;
                 if (this.settings.reloadToAcceleration) this.topSpeed /= Math.sqrt(this.skill.acl) || c.MIN_SPEED;
-                this.health.set(((this.settings.healthWithLevel ? 1.5 /* 1.8 */ * this.skill.level : 0) + this.HEALTH) * (this.settings.reloadToAcceleration ? this.skill.hlt * 0.95 /*1.025*/ : this.skill.hlt));
+                this.health.set(((this.settings.healthWithLevel ? 1.65 * this.skill.level : 0) + this.HEALTH));
                 this.health.resist = 1 - 1 / (Math.max(1, this.RESIST + this.skill.brst) / 1.15);
-                this.shield.set(((this.settings.healthWithLevel ? .6 * this.skill.level : 0) + this.SHIELD) * this.skill.shi * (this.settings.reloadToAcceleration ? .85 : 1), Math.max(0, (((this.settings.healthWithLevel ? .006 * this.skill.level : 0) + 1) * this.REGEN) * this.skill.rgn) * (this.settings.reloadToAcceleration ? 0.9 : 1));
-                this.damage = this.DAMAGE * (this.settings.reloadToAcceleration ? this.skill.atk * 1.1 /*1.1*/ /*1.25*/ : this.skill.atk);
-                this.penetration = this.PENETRATION + 1.5 * (this.skill.brst /*+ 0.8 * (this.skill.atk - 1)*/);
+                this.shield.set(((this.settings.healthWithLevel ? .65 * this.skill.level : 0) + this.SHIELD) * this.skill.shi, Math.max(0, (((this.settings.healthWithLevel ? .006 * this.skill.level : 0) + 1) * this.REGEN) * this.skill.rgn));
+                this.damage = this.DAMAGE * (this.settings.reloadToAcceleration ? this.skill.atk * 1.35 : this.skill.atk);
+                this.penetration = this.PENETRATION + 1.5 * this.skill.brst * (this.settings.reloadToAcceleration ? 1.55 : 1);
                 this.range = this.RANGE;
                 this.fov = 250 * this.FOV * Math.sqrt(this.size) * (1 + .003 * this.skill.level);
-                this.density = (1 + 0.08 * this.skill.level) * this.DENSITY;//(1 + .08 * this.skill.level) * this.DENSITY * 2.334;//(this.settings.reloadToAcceleration ? 5 : 1);
+                this.density = (1 + 0.08 * this.skill.level) * this.DENSITY;
                 this.stealth = this.STEALTH;
-                this.pushability = this.PUSHABILITY;
+                this.pushability = this.PUSHABILITY * (this.settings.reloadToAcceleration ? .75 : 1);
+            }
+            refreshSpeed() {
+                let speedReduce = Math.pow(this.size / this.SIZE, 1);
+                this.acceleration = c.runSpeed * this.ACCELERATION / speedReduce / this.effects.ice;
+                if (this.settings.reloadToAcceleration) this.acceleration *= this.skill.acl;
+                this.topSpeed = c.runSpeed * this.SPEED * this.skill.mob / speedReduce / this.effects.ice;
+                if (this.settings.reloadToAcceleration) this.topSpeed /= Math.sqrt(this.skill.acl) || c.MIN_SPEED;
             }
             refreshFOV() {
                 this.fov = 250 * this.FOV * (this.size ** .5) * (1 + .003 * this.skill.level);
             }
-            clearChildren() {
-                this.childrenMap.forEach(o => { if (o.settings.clearOnMasterUpgrade && o.master.id === this.id && o.id !== this.id && o !== this) o.kill(); });
-                this.laserMap.forEach(laser => { if (laser.clearOnMasterUpgrade) laser.destroy(); });
+            clearChildren(forceClear = false) {
+                this.childrenMap.forEach(o => { if ((!forceClear && o.settings.clearOnMasterUpgrade || forceClear) && o.master.id === this.id && o.id !== this.id && o !== this) o.kill(); });
+                this.laserMap.forEach(laser => { if (!forceClear && laser.clearOnMasterUpgrade || forceClear) laser.destroy(); });
             }
-            bindToMaster(position, bond) {// size, x, y, angle (deg), turn range, layer
+            bindToMaster(position, bond, serverOnly = false) {// size, x, y, angle (deg), turn range, layer
                 this.bond = bond;
                 this.source = bond;
-                this.bond.turrets.push(this);
+                if (!serverOnly) this.bond.turrets.push(this);
                 this.skill = bond.skill;
                 this.label = bond.label + (bond.label && this.label ? " " : "") + this.label;
-                this.neverInGrid = this.settings.hitsOwnType !== "shield";
-                //if (this.settings.hitsOwnType !== "shield") this.removeFromGrid();
-                this.settings.drawShape = false;
+                this.neverInGrid = !serverOnly && this.settings.hitsOwnType !== "shield";
+                this.settings.drawShape = serverOnly;
                 this.settings.hasNoRecoil = Class[exportNames[this.index]].HAS_NO_RECOIL ?? bond.settings.hasNoRecoil;
+                this.mainWeaponColor ??= bond.mainWeaponColor;
+                this.mainWeaponAlpha ??= bond.mainWeaponAlpha;
                 this.bound = {};
                 this.bound.size = .05 * position[0];
                 let offset = new Vector(position[1], position[2]);
@@ -8907,7 +8864,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
             get size() {
                 // 1. Calculate this entity's own standalone base size
                 const levelFactor = (this.settings.sizeWithLevel) ? 1 + (this.skill.level > c.SKILL_CAP ? c.SKILL_CAP : this.skill.level) / 60 : 1;
-                const ownBaseSize = this.SIZE * levelFactor + ((this.isShiny) ? 3 : 0);
+                const ownBaseSize = this.SIZE * levelFactor * this.effects.swell / this.effects.shrivel + ((this.isShiny) ? 3 : 0);
 
                 // 2. Fast path: If not a sub-turret, return own base size immediately (O(1), zero recursion)
                 if (!this.bond || !this.bound) return ownBaseSize;
@@ -8930,7 +8887,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
 
                 // 4. Calculate root tank's base size directly
                 const rootLevelFactor = (curr.settings.sizeWithLevel) ? 1 + (curr.skill.level > c.SKILL_CAP ? c.SKILL_CAP : curr.skill.level) / 60 : 1;
-                const rootBaseSize = (curr.SIZE) * rootLevelFactor + ((curr.isShiny) ? 3 : 0);
+                const rootBaseSize = curr.SIZE * rootLevelFactor * curr.effects.swell / curr.effects.shrivel + ((curr.isShiny) ? 3 : 0);
 
                 return rootBaseSize * multiplier;
             }
@@ -8989,19 +8946,19 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                 if (this.scoped) {
                     if (!this.control.alt) {
                         if (this.hasScoped) {
-                            this.fov = this.currentScopedFOV / this.scopedMult
-                            this.hasScoped = false
+                            this.fov = this.currentScopedFOV / this.scopedMult;
+                            this.hasScoped = false;
                         }
                         this.cameraShiftFacing = null;
                         this.altCameraSource = null;
                     } else {
                         this.cameraShiftFacing = true
                         if (!this.hasScoped) {
-                            this.currentScopedFOV = this.fov * this.scopedMult
-                            this.fov = this.currentScopedFOV
-                            this.hasScoped = true
+                            this.currentScopedFOV = this.fov * this.scopedMult;
+                            this.fov = this.currentScopedFOV;
+                            this.hasScoped = true;
                         }
-                        if (!this.altCameraSource) this.altCameraSource = []
+                        if (!this.altCameraSource) this.altCameraSource = [];
                         this.altCameraSource[0] = this.x + this.fov * Math.cos(this.facing) / 3;
                         this.altCameraSource[1] = this.y + this.fov * Math.sin(this.facing) / 3;
                     }
@@ -9748,7 +9705,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                     } else if (room[`por${-this.team}`] && myCell === `por${-this.team}` && !this.passive && !this.settings.goThruObstacle && !this.isTurret) {
                         if (this.motionType === "crockett") return this.kill();
                         if (this.settings.isHelicopter) {
-                            if (!this.godmode && !this.invuln && !this.grantedInvuln) this.health.amount -= 1;
+                            if (!this.godmode && !this.invuln) this.health.amount -= 1;
                             return;
                         }
                         let myRoom = room.isAt(loc),
@@ -11723,7 +11680,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                         case "CTB":
                             if (room.eliminationMode && (!this.status.isCompeting || this.status.isCompeting && this.status.eliminated)) return body.sendMessage("You cannot use this keybind during the competition.");
                             if (c.TANK_LOTTERY) return body.sendMessage("You cannot use this keybind in this gamemode.");
-                            if (body.resettingToBasic === true) return;
+                            if (body.resettingToBasic) return;
                             if (!body.confirmingReset) {
                                 body.confirmingReset = true;
                                 body.sendMessage("Press U again to reset, wait 5 seconds to cancel.", '#FFE46B');
@@ -11732,21 +11689,30 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                                     body.sendMessage("Reset cancelled.");
                                     body.confirmingReset = false;
                                     body.resettingToBasic = false;
+                                    body.resetCancellationTimeout = undefined;
                                 }, 5000)
                             } else {
                                 clearTimeout(body.resetCancellationTimeout);
+                                body.resetCancellationTimeout = undefined;
                                 body.confirmingReset = false;
                                 body.resettingToBasic = true;
                                 body.sendMessage("Resetting your tank to Basic in 3 seconds…", '#E03E41');
                                 setTimeout(() => {
                                     if (!isAlive || body.underControl) return;
                                     const oldScore = body.skill.score;
+                                    body.controllers = [];
+                                    body.define(Class.genericTank);
                                     body.upgradeTank(Class.basic);
-                                    body.skill.score = (room.survivalMode) ? oldScore : 59212;
-                                    let i;
-                                    while (i = body.skill.maintain()) if (i === false) break;
-                                    body.refreshBodyAttributes();
                                     body.resettingToBasic = false;
+                                    setTimeout(() => {
+                                        if (body.isAlive()) {
+                                            body.skill.score = (room.survivalMode) ? oldScore : 59212;
+                                            let i;
+                                            while (i = body.skill.maintain()) if (i === false) break;
+                                            body.refreshBodyAttributes();
+                                            body.addController(new ioTypes.listenToPlayer(body, player));
+                                        }
+                                    }, room.cycleSpeed);
                                 }, 3000)
                             }
                             break;
@@ -11775,7 +11741,6 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                             if (room.eliminationMode && [0, 2].includes(m[0]) || c.TANK_LOTTERY && [0, 2].includes(m[0])) return body.sendMessage("You cannot use this beta-tester key in this gamemode.");
                             switch (m[0]) {
                                 case 0: { // Upgrade to TESTBED
-                                    body.define(Class.genericTank);
                                     body.define(Class.basic);
                                     switch (this.betaData.permissions) {
                                         case 1: {
@@ -11800,7 +11765,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                                     util.info(trimName(body.name) + " used K to suicide. Token: " + this.betaData.username || "Unknown Token");
                                 } break;
                                 case 2: { // Reset to Basic
-                                    body.define(Class.genericTank);
+                                    body.controllers = [];
                                     body.upgradeTank(Class.basic);
                                     if (this.betaData.permissions === 3) {
                                         body.health.amount = body.health.max;
@@ -11809,6 +11774,15 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                                         body.invulnTime = [Date.now(), (room.gameMode !== "tdm" || !room["bas1"].length) ? 18e4 : 6e4];
                                     }
                                     body.color = player.color;
+                                    setTimeout(() => {
+                                        if (body.isAlive()) {
+                                            body.skill.score = 59212;
+                                            let i;
+                                            while (i = body.skill.maintain()) if (i === false) break;
+                                            body.refreshBodyAttributes();
+                                            body.addController(new ioTypes.listenToPlayer(body, player));
+                                        }
+                                    }, room.cycleSpeed);
                                 } break;
                                 case 4: { // Passive mode
                                     if (room.arenaClosed) return body.sendMessage("Passive Mode is disabled when the arena is closed.");
@@ -11919,12 +11893,12 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                                                     o.define(Class[body.keyFEntity[0]]);
                                                 }
                                             }
-                                            o.roomLayer = body.roomLayer
-                                            o.roomLayerless = body.roomLayerless
+                                            o.roomLayer = body.roomLayer;
+                                            o.roomLayerless = body.roomLayerless;
                                             setTimeout(() => {
                                                 o.velocity.null();
                                                 o.accel.null();
-                                            }, 50)
+                                            }, room.cycleSpeed)
                                             if (o.type === "food") o.ACCELERATION = .015 / (o.size * 0.2);
                                             if (body.sandboxId) o.sandboxId = body.sandboxId;
                                             if (body.keyFEntity[2]) {
@@ -12350,10 +12324,12 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
 
                             if (text.startsWith('$') && this.betaData.permissions === 3) {
                                 let n = text.slice(1).split(' ');
-                                for (let i = 0; i < n.length; i++) n[i] = n[i].replaceAll('_', ' ');
-                                let target = ((id) => {
+                                for (let i = 0; i < n.length; i++) {
+                                    if (['ban', 'mute', 'rename', 'unban', 'unmute'].includes(n[0])) n[i] = n[i].replaceAll('_', ' ');
+                                }
+                                let target = ((id, out) => {
                                     if (id === 'me') return player;
-                                    let out = players.find(player => String(player.socket.id) === id || player.socket.woomyOnlineSocketId === id);
+                                    out = players.find(player => String(player.socket.id) === id || player.socket.woomyOnlineSocketId === id);
                                     return out;
                                 })(n[1]);
                                 switch (n[0]) {
@@ -12380,6 +12356,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                                             '$kick [ID] (reason: text)',
                                             '$mute [ID] (reason: text)',
                                             '$rename [ID] [name]',
+                                            '$resizeRoom [length] [width]',
                                             '$setClass [ID] [codename]',
                                             '$setColor [ID] [#hex or number]',
                                             '$setMaxBots [number] (kill current bots: true or false)',
@@ -12398,7 +12375,12 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                                         break;
                                     case 'ids':
                                         let list = players.map(player => `${trimName(player.socket.name)} ⟶ ${player.socket.id} | ${player.socket.woomyOnlineSocketId}`).join('\n');
-                                        this.talk('Z', 'Player and Socket IDs:\n\n' + list);
+                                        this.talk('Z',
+                                            'Player and Socket IDs:\n\n' +
+                                            list +
+                                            '\n\nNOTE:' +
+                                            '\n- Using “me” as the ID will make the command only affect you.'
+                                        );
                                         body.sendMessage('All player and socket IDs have been sent to the console!');
                                         break;
                                     case 'kick':
@@ -12439,6 +12421,24 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                                         target.socket.name = newName;
                                         if (target.body?.isAlive()) target.body.name = newName;
                                         target.socket.talk('m', `Your name has been changed to ${trimName(newName)}.`);
+                                        break;
+                                    case 'resizeRoom':
+                                        if (n.length < 3) {
+                                            body.sendMessage("Invalid command.");
+                                            break;
+                                        }
+                                        let width = Number(n[1]),
+                                            height = Number(n[2]);
+                                        if (isNaN(width) || width === 0) {
+                                            body.sendMessage("Invalid room width.");
+                                            break;
+                                        }
+                                        if (isNaN(height) || height === 0) {
+                                            body.sendMessage("Invalid room height.");
+                                            break;
+                                        }
+                                        room.resize(width, height);
+                                        body.sendMessage(`You have changed the room's size to ${width}x${height}.`);
                                         break;
                                     case 'setClass':
                                         if (n.length < 3) {
@@ -12533,12 +12533,12 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                                             break;
                                         }
                                         let score = parseInt(n[2]);
-                                        if (isNaN(maxBots)) {
+                                        if (isNaN(score)) {
                                             body.sendMessage("Invalid score.");
                                             break;
                                         }
                                         target.body.skill.score = score;
-                                        target.body.sendMessage('m', `Your score has been set to ${score}.`);
+                                        target.body.sendMessage(`Your score has been set to ${score}.`);
                                         if (target.body !== body) body.sendMessage(`You have set ${util.addBelonging(trimName(target.socket.name))} score to '${score}'.`);
                                         break;
                                     case 'setSize':
@@ -12568,7 +12568,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                                             body.sendMessage("Invalid target player.");
                                             break;
                                         }
-                                        let teamId = parseInt(n[2]),
+                                        let teamId = (n[2] === 'id') ? entitiesIdLog : parseInt(n[2]),
                                             doColor = n[3] || false,
                                             fallbackColor = n[4] ?? 13;
                                         if (isNaN(teamId)) {
@@ -12577,7 +12577,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                                         }
                                         target.team = target.socket.rememberedTeam = teamId;
                                         if (doColor) target.color = target.socket.rememberedColor = getTeamColor(teamId, fallbackColor);
-                                        if (target?.body?.isAlive()) {
+                                        if (target.body?.isAlive()) {
                                             target.body.team = teamId;
                                             if (doColor) target.body.color = getTeamColor(teamId, fallbackColor);
                                         }
@@ -13086,9 +13086,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
             })();
             return {
                 talkToAll: function () {
-                    for (let socket of clients) {
-                        socket.talk(...arguments)
-                    }
+                    for (let socket of clients) socket.talk(...arguments);
                 },
                 broadcast: (message, color = "") => {
                     for (let socket of clients) socket.talk("m", message, color);
@@ -13503,8 +13501,8 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                                 let speedDmgMultiplier = speedToDamageFunction(Math.abs(getSpeed(my) - getSpeed(n)))
                                 let resistDiff = my.health.resist - n.health.resist,
                                     damage = {
-                                        _me: c.DAMAGE_CONSTANT * my.damage * Math.max(((n.settings.noResistCaps) ? Number.MIN_SAFE_INTEGER : minResistBuff), Math.min(((n.settings.noResistCaps) ? Number.MAX_SAFE_INTEGER : maxResistBuff), (1 + resistDiff))) * (1 + n.heteroMultiplier * (my.settings.damageClass === n.settings.damageClass)) * ((my.settings.buffVsFood && n.settings.damageType === 1) ? 3 : 1) * my.damageMultiplier() * (my.settings.speedNoEffect ? 1 : speedDmgMultiplier) * (n.effects.vulnerability ? 1024 : 1), //Math.min(2, 1),
-                                        _n: c.DAMAGE_CONSTANT * n.damage * Math.max(((my.settings.noResistCaps) ? Number.MIN_SAFE_INTEGER : minResistBuff), Math.min(((my.settings.noResistCaps) ? Number.MAX_SAFE_INTEGER : maxResistBuff), (1 - resistDiff))) * (1 + my.heteroMultiplier * (my.settings.damageClass === n.settings.damageClass)) * ((n.settings.buffVsFood && my.settings.damageType === 1) ? 3 : 1) * n.damageMultiplier() * (n.settings.speedNoEffect ? 1 : speedDmgMultiplier) * (my.effects.vulnerability ? 1024 : 1) //Math.min(2, 1)
+                                        _me: c.DAMAGE_CONSTANT * my.damage * (n.settings.noResistCaps ? (1 + resistDiff) : Math.max(minResistBuff, Math.min(maxResistBuff, (1 + resistDiff)))) * (1 + n.heteroMultiplier * (my.settings.damageClass === n.settings.damageClass)) * ((my.settings.buffVsFood && n.settings.damageType === 1) ? 3 : 1) * my.damageMultiplier() * (my.settings.speedNoEffect ? 1 : speedDmgMultiplier) * (n.effects.vulnerability ? 1024 : 1), //Math.min(2, 1),
+                                        _n: c.DAMAGE_CONSTANT * n.damage * (my.settings.noResistCaps ? (1 - resistDiff) : Math.max(minResistBuff, Math.min(maxResistBuff, (1 - resistDiff)))) * (1 + my.heteroMultiplier * (my.settings.damageClass === n.settings.damageClass)) * ((n.settings.buffVsFood && my.settings.damageType === 1) ? 3 : 1) * n.damageMultiplier() * (n.settings.speedNoEffect ? 1 : speedDmgMultiplier) * (my.effects.vulnerability ? 1024 : 1) //Math.min(2, 1)
                                     };
 
                                 if (!my.settings.speedNoEffect) damage._me *= Math.min(2, Math.max(speedFactor._me, 1) * speedFactor._me);
@@ -13540,11 +13538,11 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                                 if (n.master && n.master.onDealtDamageUniv) n.master.onDealtDamageUniv(n.master, my, finalDmg.my);
 
                                 if (n.hitsOnlyTeam) {
-                                    if (n.type !== 'drone' && n.type !== 'swarm' && n.type !== 'minion') finalDmg.n = 0;
+                                    if (!'drone swarm minion'.includes(n.type)) finalDmg.n = 0;
                                     finalDmg.my *= (n.team === my.team && !my.isDominator) ? -1 : 0;
                                 }
                                 if (my.hitsOnlyTeam) {
-                                    if (my.type !== 'drone' && my.type !== 'swarm' && my.type !== 'minion') finalDmg.my = 0;
+                                    if (!'drone swarm minion'.includes(my.type)) finalDmg.my = 0;
                                     finalDmg.n *= (my.team === n.team && !n.isDominator) ? -1 : 0;
                                 }
                                 if (n.invuln && my.type === n.type) finalDmg.my = 0;
@@ -15102,7 +15100,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                             setTimeout(() => {
                                 for (let n = 0; n < amount; n++) {
                                     let spot, max = 150;
-                                    do spot = (Array.isArray(location)) ? room.randomType(ran.choose(location)) : (location === 'random') ? room.randomType(['norm', 'nest', 'roid', 'rock']) : room.randomType(location);
+                                    do spot = (Array.isArray(location)) ? room.randomType(ran.choose(location)) : (location === 'random') ? room.randomType(ran.choose(['norm', 'nest', 'roid', 'rock'])) : room.randomType(location);
                                     while (dirtyCheck(spot, 500) && max-- > 0);
 
                                     let boss = new Entity(spot);
@@ -15434,9 +15432,9 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                 const FoodSpawner = new Spawner([
                     // Normal
                     "egg",
-                    "square",
-                    "triangle",
-                    "pentagon"
+                    ["betaEgg", "square"][ran.chooseChance(35, 65)],
+                    ["alphaEgg", "betaSquare", "triangle"][ran.chooseChance(15, 25, 60)],
+                    ["alphaSquare", "betaTriangle", "pentagon"][ran.chooseChance(10, 20, 70)]
                 ])
                 function spawnFood(id) {
                     let location,
@@ -15460,8 +15458,14 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                     }
                 }
 
-                const triNestSpawner = new Spawner(["nestTriangle"]);
-                const squareNestSpawner = new Spawner(["nestSquare"]);
+                const triNestSpawner = new Spawner([
+                    ["nestTriangle", 2],
+                    "nestBetaTriangle"
+                ]);
+                const squareNestSpawner = new Spawner([
+                    ["nestSquare", 2],
+                    "nestBetaSquare"
+                ]);
                 const pentaNestSpawner = new Spawner((room.isHell) ? [
                     ["nestPentagon", 9],
                     ["nestBetaPentagon", 6],
@@ -16020,7 +16024,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                     }
 
                     numberInView++
-                    flatten(entity.camera(entity.isTurret), visible, playerContext);
+                    flatten(entity.camera(entity.isTurret && !entity.isServerTurret), visible, playerContext);
                 })
 
                 if (body != null && body.displayText !== socket.oldDisplayText) {
