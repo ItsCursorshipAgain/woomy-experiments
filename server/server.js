@@ -2476,8 +2476,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                     finalTank.AI = {}
                     //finalTank.MOTION_TYPE = 'motor'
                     //finalTank.FACING_TYPE = 'toTarget'
-                    finalTank.RANDOM_TYPE = 'None'
-                    finalTank.MISC_IDENTIFIER = "None"
+                    finalTank.MISC_IDENTIFIERS = []
                     finalTank.MAX_CHILDREN = (CONFIG.usedTanks * CONFIG.gunsPerTank * CONFIG.maxChildren) * 0.5
 
                     let exportName = `${Date.now()}-${Math.random()}`
@@ -3807,7 +3806,6 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                         Class.hurriDominatorAI,
                         Class.shotgunDominatorAI
                     ]));
-                    if (room.gameMode === "tdm") dominator.miscIdentifier = "appearOnMinimap"; // Buggy behavior with FFA Domination.
                     dominator.SIZE = 70;
                     if (!room.canClose) {
                         dominator.skill.set([9, 5, 5, 5, 5, 0, 0, 0, 0, 0]);
@@ -3955,7 +3953,6 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                 teamColors = ["#00B0E1", "#F04F54", "#00E06C", "#BE7FF5", "#FFEB8E", "#F37C20", "#E85DDF", "#8EFFFB"];
             o.define(Class.mothership);
             o.isMothership = true;
-            o.miscIdentifier = "appearOnMinimap";
             o.alwaysActive = true;
             o.team = -team;
             o.controllers.push(new ioTypes.nearestDifferentMaster(o), new ioTypes.mapTargetToGoal(o), new ioTypes.roamWhenIdle(o));
@@ -3990,8 +3987,8 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                     y: room.height / 2
                 });
                 o.define(Class.soccerBall);
-                o.miscIdentifier = "appearOnMinimap";
-                o.settings.noNameplate = true;
+                o.settings.showsOnMap = true;
+                o.settings.nameplate = true;
                 o.settings.acceptsScore = false;
                 o.team = -100;
                 o.alwaysActive = true;
@@ -5525,21 +5522,22 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
         }
         const quartPI = Math.PI / 4;
         ioTypes.moveInCircles = class extends IO {
-            constructor(b) {
+            constructor(b, o = {}) {
                 super(b);
                 this.acceptsFromTop = false;
                 this.timer = ran.irandom(10) + 3;
+                this.radius = o.radius ?? 7.5;
                 this.goal = {
-                    x: this.body.x + 7.5 * Math.cos(-this.body.facing),
-                    y: this.body.y + 7.5 * Math.sin(-this.body.facing)
+                    x: this.body.x + this.radius * Math.cos(-this.body.facing),
+                    y: this.body.y + this.radius * Math.sin(-this.body.facing)
                 };
             }
             think() {
                 if (!(this.timer--)) {
                     this.timer = 10;
                     this.goal = {
-                        x: this.body.x + 7.5 * Math.cos(-this.body.facing),
-                        y: this.body.y + 7.5 * Math.sin(-this.body.facing)
+                        x: this.body.x + this.radius * Math.cos(-this.body.facing),
+                        y: this.body.y + this.radius * Math.sin(-this.body.facing)
                     };
                 }
                 return {
@@ -5651,6 +5649,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
         ioTypes.mapTargetToGoal = class extends IO {
             constructor(b, o = {}) {
                 super(b);
+                this.power = o.power ?? 1;
             }
             think(input) {
                 if ((input.main || input.alt) && !this.body.effects.paralysis && !this.body.effects.emp) return {
@@ -5658,7 +5657,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                         x: input.target.x + this.body.x,
                         y: input.target.y + this.body.y
                     },
-                    power: 1
+                    power: this.power
                 };
             }
         }
@@ -6020,7 +6019,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                 const master = body.master.master;
                 const pos = body.aiSettings.SKYNET ? body : master;
                 const myTeam = master.team;
-                const { FARMER, IGNORE_SHAPES, FULL_VIEW, TARGET_EVERYTHING, IGNORE_WEAPONS, ONLY_TARGETS_TEAM } = body.aiSettings;
+                const { FARMER, IGNORE_SHAPES, FULL_VIEW, TARGET_EVERYTHING, IGNORE_WEAPONS, ONLY_TARGETS_TEAM, NO_LOCK } = body.aiSettings;
                 const { seeInvisible, isArenaCloser, firingArc } = body;
                 const canSeeInvis = seeInvisible || isArenaCloser;
 
@@ -6090,7 +6089,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                     }
 
                     // Our current target is still valid at this point
-                    if (this.targetLock === entity && body.type !== 'miniboss') {
+                    if (this.targetLock === entity && (body.type !== 'miniboss' || !NO_LOCK)) {
                         foundLockedTarget = true;
                         return;
                     }
@@ -6115,7 +6114,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                     }
                 });
 
-                if (foundLockedTarget && body.type !== 'miniboss') this.targetLock = this.targetLock;
+                if (foundLockedTarget && (body.type !== 'miniboss' || !NO_LOCK)) this.targetLock = this.targetLock;
                 else {
                     this.targetLock = bestTarget;
                     this.tick = room.cycleSpeed + 1;
@@ -7293,16 +7292,21 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                 this.childrenMap.values().next().value?.kill?.();
             }
             syncChildren() {
-                if (this.syncsSkills) {
-                    let self = this;
-                    this.childrenMap.forEach((child) => {
-                        child.define({
-                            BODY: self.interpret(),
-                            SKILL: self.getSkillRaw()
-                        });
+                let self = this;
+                if (self.syncsSkills) {
+                    self.childrenMap.forEach((child) => {
+                        let settings = self.interpret();
+                        for (let set in settings) {
+                            if (set === "HETERO") {
+                                child.heteroMultiplier = settings[set];
+                                continue;
+                            }
+                            child[set] = settings[set];
+                        }
                         child.refreshBodyAttributes();
+                        child.skill.set(self.getSkillRaw());
                     })
-                    this.laserMap.forEach((laser) => {
+                    self.laserMap.forEach((laser) => {
                         laser.refreshStats()
                     })
                 }
@@ -8175,7 +8179,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                 this.isRogue = false;
                 this.underControl = false;
                 this.stealthMode = false;
-                this.miscIdentifier = "None";
+                this.miscIdentifiers = [];
                 this.necromizable = true;
                 this.gunIndex = undefined;
                 this.motionTypeSettings = {};
@@ -8255,7 +8259,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                     if (Date.now() - this.invulnTime[0] > this.invulnTime[1]) {
                         this.invuln = false;
                         this.effects.invulnerability = false;
-                        this.sendMessage("Your invulnerability has expired.");
+                        if (!this.variables.lives) this.sendMessage("Your invulnerability has expired.");
                     }
                 }
                 for (let i = 0, l = this.guns.length; i < l; i++) {
@@ -8282,7 +8286,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                 }
                 if (this.invisible[1]) {
                     this.alpha = Math.max(this.invisible[2] || 0, this.alpha - this.invisible[1]);
-                    if (this.miscIdentifier === 'Umbra') {
+                    if (this.miscIdentifiers.includes('Umbra')) {
                         if (this.control.fire || this.control.main) this.alpha = Math.min(1, this.alpha + this.invisible[0]);
                     } else if (!this.velocity.isShorterThan(.15)) this.alpha = Math.min(1, this.alpha + this.invisible[0]);
                 }
@@ -8406,12 +8410,13 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                 }
             }
 
-            setEvolution(evolutionArray) {
+            setEvolution(evolutionArray, firstCheck = true) {
                 if (this.evolutionTimeout) clearTimeout(this.evolutionTimeout);
                 if (evolutionArray?.length) {
                     this.evolutionTimeout = setTimeout(() => {
                         try {
-                            if (!this.isAlive() || ran.chance(c.EVOLVE_HALT_CHANCE) && this.miscIdentifier !== 'Rogue Egg') return;
+                            if (firstCheck)
+                                if (!this.isAlive() || ran.chance(c.EVOLVE_HALT_CHANCE) && !this.miscIdentifiers.includes('Rogue Egg')) return;
                             let options = [],
                                 chances = [];
                             for (let arr of evolutionArray) {
@@ -8425,8 +8430,8 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                             }
                             let choice = options[ran.chooseChance(...chances)];
                             if (Array.isArray(choice)) choice = ran.choose(choice);
-                            if (choice === '' || (choice.endsWith('estKeeperAI') && room.census.nesters >= room.maxNesters)) this.setEvolution(evolutionArray);
-                            else if (this.miscIdentifier === 'Rogue Egg') {
+                            if (choice === '' || (choice.endsWith('estKeeperAI') && room.census.nesters >= room.maxNesters)) this.setEvolution(evolutionArray, false);
+                            else if (this.miscIdentifiers.includes('Rogue Egg')) {
                                 const savedName = this.name,
                                     savedColor = this.color;
                                 if (this.variables.savedMaster != null) this.caretaker = this.variables.savedMaster;
@@ -8438,7 +8443,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                                 this.name ||= savedName;
                                 this.isRogue = true;
                             } else if (Class[choice].IS_EVOLUTION) {
-                                this.miscIdentifier = 'Evolution Miniboss';
+                                this.miscIdentifiers.push('Evolution Miniboss');
                                 Class[choice].ON_DEFINED(this, entities, sockets);
                             } else {
                                 const savedLabel = this.label,
@@ -8454,18 +8459,19 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                                         case (choice === 'ascendedPentagonAI'):
                                             this.name = ran.chooseBossName('b', 1)[0];
                                             sockets.broadcast(`${util.addArticle(savedLabel, true)} has evolved into ${util.addArticle(this.label)}!`, '#E03E41');
-                                            this.miscIdentifier = 'Evolution Miniboss';
+                                            this.miscIdentifiers = ['Evolution Miniboss'];
                                             break;
                                         case (choice.endsWith('estKeeperAI')):
                                             for (let key in this) if (key.endsWith('NestFood')) this[key] = undefined;
                                             this.name = ran.chooseBossName('b', 1)[0];
                                             sockets.broadcast(`${util.addArticle(this.label, true)} has hatched out of ${util.addArticle(savedLabel)}!`, '#E03E41');
+                                            this.miscIdentifiers.push('Evolution Miniboss');
                                             break;
                                     }
                                 }
                             }
                         } catch (err) { util.error("Error while trying to evolve " + global.exportNames[this.index]) }
-                    }, (c.EVOLVE_TIME + ran.irandom(c.EVOLVE_TIME_RAN_ADDER)) * ((this.type === "crasher" || this.isSentry) ? .5 : (this.type === "miniboss") ? 2 : (["Rogue Egg", "Golden Nonagon"].includes(this.miscIdentifier)) ? 3 : 1))
+                    }, (c.EVOLVE_TIME + ran.irandom(c.EVOLVE_TIME_RAN_ADDER)) * ((this.type === "crasher" || this.isSentry) ? .5 : (this.type === "miniboss") ? 2 : (this.miscIdentifiers.some(s => ['Golden Nonagon', 'Rogue Egg'].includes(s))) ? 3 : 1))
                 }
             }
             define(set, extra, addExtraToParents = false) {
@@ -8569,6 +8575,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                     if (set.HEALTH_WITH_LEVEL != null) this.settings.healthWithLevel = set.HEALTH_WITH_LEVEL;
                     if (set.SIZE_WITH_LEVEL != null) this.settings.sizeWithLevel = set.SIZE_WITH_LEVEL;
                     if (set.ACCEPTS_SCORE != null) this.settings.acceptsScore = set.ACCEPTS_SCORE;
+                    if (set.ACCEPTS_HEALTH != null) this.settings.acceptsHealth = set.ACCEPTS_HEALTH;
                     if (set.GIVES_SCORE != null) this.settings.givesScore = set.GIVES_SCORE;
                     if (set.GIVES_HEALTH != null) this.settings.givesHealth = set.GIVES_HEALTH;
                     if (set.GETS_NEGATIVE_SCORE != null) this.settings.getsNegativeScore = set.GETS_NEGATIVE_SCORE;
@@ -8578,6 +8585,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                     if (set.DAMAGE_CLASS != null) this.settings.damageClass = set.DAMAGE_CLASS;
                     if (set.BUFF_VS_FOOD != null) this.settings.buffVsFood = set.BUFF_VS_FOOD;
                     if (set.CAN_BE_ON_LEADERBOARD != null) this.settings.leaderboardable = set.CAN_BE_ON_LEADERBOARD;
+                    if (set.SHOWS_ON_MAP != null) this.settings.showsOnMap = set.SHOWS_ON_MAP;
                     if (set.IS_SMASHER != null) this.settings.reloadToAcceleration = set.IS_SMASHER;
                     if (set.IS_DIGGER != null) this.aiSettings.isDigger = set.IS_DIGGER;
                     if (set.DIES_BY_OBSTACLES != null) this.settings.diesByObstacles = set.DIES_BY_OBSTACLES;
@@ -8755,7 +8763,8 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                             if (Array.isArray(def.TYPE)) for (let type of def.TYPE) o.define(type);
                             else o.define(def.TYPE);
                             o.bindToMaster(def.POSITION, this);
-                            o.settings.hasNoRecoil ??= this.settings.hasNoRecoil;
+                            if (this.settings.hasNoRecoil)
+                                if (!Array.isArray(def.TYPE) || Array.isArray(def.TYPE) && def.TYPE[1].HAS_NO_RECOIL == null) o.settings.hasNoRecoil = this.settings.hasNoRecoil;
                             if (!def.TARGETABLE_TURRET) o.dangerValue = 0;
                             else if (def.TARGETABLE_TURRET > 0) o.dangerValue = def.TARGETABLE_TURRET;
                         }
@@ -8763,7 +8772,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                     if (set.ICE_IMMUNE != null) this.immuneToIce = set.ICE_IMMUNE;
                     if (set.ABILITY_IMMUNE != null) this.immuneToAbilities = set.ABILITY_IMMUNE;
                     if (set.ALWAYS_ACTIVE != null) this.alwaysActive = set.ALWAYS_ACTIVE;
-                    if (set.MISC_IDENTIFIER != null) this.miscIdentifier = set.MISC_IDENTIFIER;
+                    if (set.MISC_IDENTIFIERS != null) this.miscIdentifiers = set.MISC_IDENTIFIERS;
                     if (set.IS_ARENA_CLOSER != null) {
                         this.isArenaCloser = set.IS_ARENA_CLOSER;
                         if (this.isArenaCloser) this.immuneToAbilities = true;
@@ -8828,7 +8837,6 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                 this.label = bond.label + (bond.label && this.label ? " " : "") + this.label;
                 this.neverInGrid = !serverOnly && this.settings.hitsOwnType !== "shield";
                 this.settings.drawShape = serverOnly;
-                this.settings.hasNoRecoil = Class[exportNames[this.index]].HAS_NO_RECOIL ?? bond.settings.hasNoRecoil;
                 this.mainWeaponColor ??= bond.mainWeaponColor;
                 this.mainWeaponAlpha ??= bond.mainWeaponAlpha;
                 this.bound = {};
@@ -8900,7 +8908,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
             }
             camera(tur = false) {
                 let out = {
-                    type: tur * 0x01 + this.settings.drawHealth * 0x02 + (this.settings.nameplate || (["Sanctuary", "Rogue Egg"].includes(this.miscIdentifier) || this.type === "tank" || this.type === "miniboss" || this.type === "utility") && !this.settings.noNameplate) * 0x04 + (this.invuln || (this.type === "food" || this.type === "crasher") && !this.necromizable) * 0x08,
+                    type: tur * 0x01 + this.settings.drawHealth * 0x02 + (this.settings.nameplate || this.type === "tank" || this.type === "miniboss" || this.type === "utility") * 0x04 + (this.invuln || (this.type === "food" || this.type === "crasher") && !this.necromizable) * 0x08,
                     id: this.id,
                     masterId: this.master.id,
                     index: this.index,
@@ -9253,10 +9261,6 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                         this.SIZE += .25;
                         this.DAMAGE -= .175;
                         break;
-                    case "fastcrockett":
-                        this.SIZE += 2;//+6
-                        this.DAMAGE += 2;//+6
-                        break;
                     case "bigcrockett":
                         this.SIZE += 4.2;
                         this.DAMAGE += 2.75;
@@ -9364,18 +9368,22 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                         if (this.SIZE <= 1) this.kill();
                         this.maxSpeed = this.topSpeed;
                         break;
+                    case "colorthingy1":
+                        this.color = 1;
+                        this.SIZE += 5;
+                        if (this.SIZE >= 40) this.SIZE = 40;
+                        this.maxSpeed = this.topSpeed;
+                        break;
                     case "colorthingy4":
                         this.color = 23;
                         this.SIZE += 5;
                         if (this.SIZE >= 40) this.SIZE = 40;
-                        this.guns.color = 4;
                         this.maxSpeed = this.topSpeed;
                         break;
                     case "welder":
                         this.color = 276;
                         this.SIZE += 5;
                         if (this.SIZE >= 40) this.SIZE = 40;
-                        this.guns.color = 4;
                         this.maxSpeed = this.topSpeed;
                         break;
                     case "fallenFlamegun":
@@ -9437,8 +9445,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                         if (this.master.control.fire) this.facing += .0375 / room.speed;
                         break;
                     case "turnWithSpeed":
-                        let slowness = this.facingTypeSettings.SLOWNESS ?? 1;
-                        this.facing += this.velocity.length / 90 * Math.PI / (slowness / room.speed);
+                        this.facing += this.velocity.length / 90 * Math.PI / ((this.facingTypeSettings.SLOWNESS ?? 1) / room.speed);
                         break;
                     case "turnWithSpeedFood":
                         if (!(this.id % 2)) this.facing -= this.velocity.length / 90 * Math.PI / room.speed;
@@ -9925,13 +9932,13 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                         let gun = this.guns[i];
                         if (gun.shootOnDeath && !gun.hasShotOnDeath) {
                             gun.hasShotOnDeath = true;
-                            gun.fire(gun.body.skill);
+                            for (let i = 0; i < gun.timesToFire; i++) gun.fire(gun.body.skill);
                         }
                     }
                     // Explosions, phases and whatnot
                     if (this.onDead != null && !this.hasDoneOnDead) {
                         this.hasDoneOnDead = true;
-                        this.onDead({ sockets, ran, Entity, me: this, them: this.collisionArray[0] });
+                        this.onDead({ sockets, ran, Entity, room, me: this, them: this.collisionArray[0] });
                     }
                     // Boss Rush Kill Race thing here since it's complicated.
                     if (room.bossRush && room.killRace && this.type === 'miniboss' && !this.hasDoneKillRaceDeath) {
@@ -9973,7 +9980,8 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                                 if (master.type === "tank" || master.type === "miniboss") notJustFood = true;
                                 if (master.settings.getsNegativeScore) jackpot *= -1;
                                 master.skill.score += jackpot;
-                                if (c.HEALTH_FROM_SCORE && this.settings.givesHealth && !master.settings.getsNegativeScore) {
+                                if (master.variables.lives != null && master.variables.lives < 5) master.variables.scoreAmount += util.clamp(jackpot, 0, master.variables.scoreThreshold);
+                                if (c.HEALTH_FROM_SCORE && this.settings.givesHealth && master.settings.acceptsHealth) {
                                     if (this.type === "food") {
                                         master.health.amount += jackpot * .03;
                                         master.shield.amount += jackpot * .01;
@@ -9986,7 +9994,8 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                             } else if (o.settings.acceptsScore) {
                                 if (o.settings.getsNegativeScore) jackpot *= -1;
                                 o.skill.score += jackpot;
-                                if (c.HEALTH_FROM_SCORE && this.settings.givesHealth && !o.settings.getsNegativeScore) {
+                                if (o.variables.lives != null && o.variables.lives < 5) o.variables.scoreAmount += util.clamp(jackpot, 0, o.variables.scoreThreshold);
+                                if (c.HEALTH_FROM_SCORE && this.settings.givesHealth && o.settings.acceptsHealth) {
                                     if (this.type === "food") {
                                         o.health.amount += jackpot * .03;
                                         o.shield.amount += jackpot * .01;
@@ -10028,7 +10037,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                                     killText += " and ";
                                 }
                                 if (giveKillMessage) {
-                                    o.sendMessage("You" + (killers.length > 1 ? " assist-" : " ") + ((this.miscIdentifier === 'Youkai') ? "scared off " : (this.effects.fire) ? "scorched " : "killed ") + name + ".");
+                                    o.sendMessage("You" + (killers.length > 1 ? " assist-" : " ") + ((this.miscIdentifiers.includes('Youkai')) ? "scared off " : (this.effects.fire) ? "scorched " : "killed ") + name + ".");
                                 }
                             }
                             killText = killText.slice(0, -4);
@@ -10234,12 +10243,12 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                         let gun = this.guns[i];
                         if (gun.shootOnDeath && !gun.hasShotOnDeath) {
                             gun.hasShotOnDeath = true;
-                            gun.fire(gun.body.skill);
+                            for (let i = 0; i < gun.timesToFire; i++) gun.fire(gun.body.skill);
                         }
                     }
                     if (this.onDead != null && !this.hasDoneOnDead) {
                         this.hasDoneOnDead = true;
-                        this.onDead({ sockets, ran, Entity, me: this, them: this.collisionArray[0] });
+                        this.onDead({ sockets, ran, Entity, room, me: this, them: this.collisionArray[0] });
                     }
                     // Boss Rush Kill Race thing here since it's complicated.
                     if (room.bossRush && room.killRace && this.type === 'miniboss' && !this.hasDoneKillRaceDeath) {
@@ -11350,7 +11359,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                             },
                                 commands = m[2]
 
-                            this.inactiveMouseScore += Math.abs(player.target.x - target.x)
+                            this.inactiveMouseScore += Math.abs(player.target.x - target.x);
 
                             // Verify data
                             if (typeof target.x !== 'number' || typeof target.y !== 'number' || isNaN(target.x) || isNaN(target.y) || typeof commands !== 'number') {
@@ -11527,7 +11536,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                                     body.passive = false;
                                     setTimeout(() => {
                                         if (body != null) {
-                                            body.miscIdentifier = "No Death Log";
+                                            body.miscIdentifiers.includes("No Death Log");
                                             body.kill();
                                         }
                                     }, 5000);
@@ -11569,7 +11578,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                                     body.passive = false;
                                     setTimeout(() => {
                                         if (body != null) {
-                                            body.miscIdentifier = "No Death Log";
+                                            body.miscIdentifiers.includes("No Death Log");
                                             body.kill();
                                         }
                                     }, 1000);
@@ -12157,7 +12166,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                                         if (!body.multibox.enabled) return this.talk("Z", "[ERROR] Multiboxing is already disabled for you.");
                                         this.talk("Z", "[INFO] You have disabled multiboxing for yourself.");
                                         body.multibox.enabled = false;
-                                        body.onDead({ sockets, ran, Entity, me: body, them: body.collisionArray[0] });
+                                        body.onDead({ sockets, ran, Entity, room, me: body, them: body.collisionArray[0] });
                                         return body.onDead = null;
                                     }
                                     this.talk("Z", "[INFO] You are now controlling " + m[1] + " new " + (m[1] > 1 ? "entities" : "entity") + ".");
@@ -12670,7 +12679,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                                 do loc = room.gaussInverse(5);
                                 while (dirtyCheck(loc, 50) && i--);
                                 entities.forEach(o => {
-                                    if ((o.miscIdentifier === 'Rogue Egg' || o.isRogue) && o.team === player.team) {
+                                    if ((o.miscIdentifiers.includes('Rogue Egg') || o.isRogue) && o.team === player.team) {
                                         if (o.isRogue) loc = room.near(o, o.size * 3);
                                         if (room.randomColors) {
                                             if (o.isRogue) o.childrenMap.forEach(function (c) {
@@ -12780,7 +12789,6 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                                 "Welcome to sandbox! Hold N to level up."
                             ].forEach(body.sendMessage);
                         } else {
-                            body.sendMessage("Don't stay idle for any longer than 2 minutes, otherwise you will be kicked out for inactivity!", teamBroadcastColors[1]);
                             body.sendMessage("To see what custom tanks are in this mod, check out Featured Tanks.");
                             body.sendMessage("You will remain invulnerable until you move, shoot, or your timer runs out.");
                             body.sendMessage("You have spawned! Welcome to the game. Hold N to level up.");
@@ -12894,7 +12902,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                         if (my.type === "bullet" || my.type === "swarm" || my.type === "drone" || my.type === "minion" || my.type === "trap") {
                             return;
                         }
-                        if (!my.isOutsideRoom && my.alpha > .2 && (my.type === 'wall' || my.type === "mazeWall" || my.showsOnMap || my.type === 'miniboss' || (my.type === 'tank' && my.lifetime) || my.isMothership || my.miscIdentifier === "appearOnMinimap")) {
+                        if (!my.isOutsideRoom && my.alpha > .2 && (my.type === 'wall' || my.type === "mazeWall" || my.settings.showsOnMap || my.type === 'miniboss' || (my.type === 'tank' && my.lifetime) || my.isDominator || my.isMothership)) {
                             if (output.minimapSandboxes[my.sandboxId] != null) {
                                 output.minimapSandboxes[my.sandboxId].push(
                                     my.id,
@@ -13017,9 +13025,9 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                     let time = util.time();
                     for (let socket of clients) {
                         if (time - socket.statuslastHeartbeat > c.maxHeartbeatInterval) socket.kick("Lost heartbeat!");
-                        if (socket.betaData.permissions < 3 && socket.inactiveMouseScore < 1) socket.closeWithReason("Inactive for too long! If you believe this was a mistake or too sensitive let us know.")
+                        if (socket.betaData.permissions < 3 && socket.inactiveMouseScore < 1) socket.kick("You were inactive for too long! If you believe this was a mistake or too sensitive, let us know.");
                         socket.inactiveMouseScore = (socket.inactiveMouseScore ** .8) - 2;
-                        console.log(socket.inactiveMouseScore)
+                        //console.log(socket.inactiveMouseScore);
                     }
                 };
                 setInterval(slowLoop, 8000);
@@ -13494,11 +13502,11 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
 
                                 if (n.hitsOnlyTeam) {
                                     if (!'drone swarm minion'.includes(n.type)) finalDmg.n = 0;
-                                    finalDmg.my *= (n.team === my.team && !my.isDominator) ? -1 : 0;
+                                    finalDmg.my *= (n.team === my.team && my.settings.acceptsHealth) ? -1 : 0;
                                 }
                                 if (my.hitsOnlyTeam) {
                                     if (!'drone swarm minion'.includes(my.type)) finalDmg.my = 0;
-                                    finalDmg.n *= (my.team === n.team && !n.isDominator) ? -1 : 0;
+                                    finalDmg.n *= (my.team === n.team && n.settings.acceptsHealth) ? -1 : 0;
                                 }
                                 if (n.invuln && my.type === n.type) finalDmg.my = 0;
                                 if (my.invuln && n.type === my.type) finalDmg.n = 0;
@@ -13959,7 +13967,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                             rectWallCollide(wall, entity);
                         } break;
                         // Crasher and Polygon collisions (except Rogue Eggs)
-                        case (instance.type === "crasher" && other.type === "food" && other.miscIdentifier !== "Rogue Egg" || other.type === "crasher" && instance.type === "food" && instance.miscIdentifier !== "Rogue Egg"): {
+                        case (instance.type === "crasher" && other.type === "food" && !other.miscIdentifiers.includes("Rogue Egg") || other.type === "crasher" && instance.type === "food" && !instance.miscIdentifiers.includes("Rogue Egg")): {
                             firmCollide(instance, other);
                         } break;
                         // Player collision
@@ -13967,18 +13975,25 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                             !isSameTeam &&
                             !instance.hitsOnlyTeam &&
                             !other.hitsOnlyTeam &&
-                            instance.settings.hitsOwnType !== "neverWeapons" &&
-                            other.settings.hitsOwnType !== "neverWeapons"
+                            instance.settings.hitsOwnType != "neverWeapons" &&
+                            other.settings.hitsOwnType != "neverWeapons" &&
+                            !instance.miscIdentifiers.includes("Phantom Polygon") &&
+                            !other.miscIdentifiers.includes("Phantom Polygon")
                         ):
                         case (
                             !isSameTeam &&
-                            (instance.settings.hitsOwnType === "neverWeapons" || other.settings.hitsOwnType === "neverWeapons") &&
+                            (instance.settings.hitsOwnType == "neverWeapons" || other.settings.hitsOwnType == "neverWeapons") &&
                             (!"bullet trap swarm drone minion".includes(instance.type) || !"bullet trap swarm drone minion".includes(other.type))
+                        ):
+                        case (
+                            !isSameTeam &&
+                            (instance.miscIdentifiers.includes("Phantom Polygon") || other.miscIdentifiers.includes("Phantom Polygon")) &&
+                            (!"bullet trap swarm drone minion".includes(instance.type) && !"bullet trap swarm drone minion".includes(other.type))
                         ):
                         case (
                             isSameTeam &&
                             (instance.hitsOnlyTeam || other.hitsOnlyTeam) &&
-                            (instance.type === 'tank' || other.type === 'tank')
+                            (instance.type == 'tank' || other.type == 'tank')
                         ): {
                                 advancedCollide(instance, other, true, false);
                             } break;
@@ -14009,8 +14024,8 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                                     if (
                                         (
                                             (instance.type === "tank" && other.type === "tank") ||
-                                            instance.miscIdentifier === 'Rogue Egg' ||
-                                            other.miscIdentifier === 'Rogue Egg'
+                                            instance.miscIdentifiers.includes('Rogue Egg') ||
+                                            other.miscIdentifiers.includes('Rogue Egg')
                                         ) &&
                                         !instance.isDominator &&
                                         !other.isDominator &&
@@ -14835,7 +14850,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                             Class.reanimArsonistAI,
                             Class.reanimBent3AI,
                             Class.reanimBiohazardAI,
-                            Class.reanimCacheAI,
+                            //Class.reanimCacheAI,
                             Class.reanimChevronAI,
                             Class.reanimCorpsAI,
                             Class.reanimFabricatorAI,
@@ -15063,7 +15078,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                                     boss.define(ran.choose(bosses));
                                     boss.currentClass = exportNames[boss.index];
                                     boss.name ||= util.handleSpecialName(bossNames[n], boss.label);
-                                    if (boss.miscIdentifier === "None") boss.miscIdentifier = "Natural Miniboss";
+                                    boss.miscIdentifiers.push("Natural Miniboss");
                                     arrivalNames.push(boss.name);
                                 }
                                 sockets.broadcast(buildArrival(arrivalNames, amount, arrival), '#F04F54');
@@ -15107,7 +15122,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                     };
                     o.roomLayerless = true;
                     o.sandboxId = id;
-                    o.miscIdentifier = "Sanctuary";
+                    o.miscIdentifiers = ["Sanctuary"];
                     sockets.broadcast(`${util.addArticle(o.label, true)} has spawned!`);
                 }
             }
@@ -15387,9 +15402,9 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                 const FoodSpawner = new Spawner([
                     // Normal
                     "egg",
-                    ["betaEgg", "square"][ran.chooseChance(35, 65)],
-                    ["alphaEgg", "betaSquare", "triangle"][ran.chooseChance(15, 25, 60)],
-                    ["alphaSquare", "betaTriangle", "pentagon"][ran.chooseChance(10, 20, 70)]
+                    ["betaEgg", "square"][ran.chooseChance(20, 80)],
+                    ["alphaEgg", "betaSquare", "triangle"][ran.chooseChance(5, 15, 80)],
+                    ["alphaSquare", "betaTriangle", "pentagon"][ran.chooseChance(5, 10, 85)]
                 ])
                 function spawnFood(id) {
                     let location,
@@ -15726,7 +15741,6 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                                 button.averageDps = [];
                                 button.lastHitTime = Date.now();
                                 button.sandboxId = room.id;
-                                button.settings.noNameplate = false;
                                 button.type = "utility";
                                 button.hitsOwnType = "never";
                                 button.settings.leaderboardable = false;
@@ -15773,7 +15787,6 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                                 button.averageDps = [];
                                 button.lastHitTime = Date.now();
                                 button.sandboxId = room.id;
-                                button.settings.noNameplate = false;
                                 button.type = "utility";
                                 button.hitsOwnType = "never";
                                 button.settings.leaderboardable = false;
@@ -15803,7 +15816,6 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                                 button.averageDps = [];
                                 button.lastHitTime = Date.now();
                                 button.sandboxId = room.id;
-                                button.settings.noNameplate = false;
                                 button.type = "utility";
                                 button.hitsOwnType = "never";
                                 button.settings.leaderboardable = false;
@@ -15833,7 +15845,6 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                                 button.averageDps = [];
                                 button.lastHitTime = Date.now();
                                 button.sandboxId = room.id;
-                                button.settings.noNameplate = false;
                                 button.type = "utility";
                                 button.hitsOwnType = "never";
                                 button.settings.leaderboardable = false;
@@ -15853,10 +15864,10 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                     }
                 } else {
                     for (let n of nestList[0]) room.census.crasher[n] = entities.map(e => e[`${n}NestCrasher`]).filter(o => o === true).length;
-                    room.census.sancs = entities.map(e => e.miscIdentifier).filter(o => o === "Sanctuary").length;
-                    room.census.naturalMiniboss = entities.map(e => e.miscIdentifier).filter(o => o === "Natural Miniboss").length;
-                    room.census.evolutionMiniboss = entities.map(e => e.miscIdentifier).filter(o => o === "Evolution Miniboss").length;
-                    room.census.nesters = entities.map(e => e.miscIdentifier).filter(o => o === "Nest Keeper").length;
+                    room.census.sancs = entities.map(e => e.miscIdentifiers).filter(o => o.includes("Sanctuary")).length;
+                    room.census.naturalMiniboss = entities.map(e => e.miscIdentifiers).filter(o => o.includes("Natural Miniboss")).length;
+                    room.census.evolutionMiniboss = entities.map(e => e.miscIdentifiers).filter(o => o.includes("Evolution Miniboss")).length;
+                    room.census.nesters = entities.map(e => e.miscIdentifiers).filter(o => o.includes("Nest Keeper")).length;
                     for (let type in room.census) {
                         if (type === "crasher" || type === "sancs" || type === "naturalMiniboss" || type === "evolutionMiniboss" || type === "nesters") continue;
                         room.census[type] = entities.map(e => e.type).filter(o => o === type).length;
@@ -16019,7 +16030,7 @@ async function startServer(configSuffix, defExports, displyNameOverride, display
                                 timeAlive: util.formatTime(records[1] * 1000),
                             });
                         }
-                        if (body.miscIdentifier !== "No Death Log") util.info(trimName(body.name) + " has died. Final Score: " + body.skill.score + ". Tank Used: " + body.label + ". Players: " + clients.length + "."); // Assuming util.info and trimName are defined elsewhere
+                        if (!body.miscIdentifiers.includes("No Death Log")) util.info(trimName(body.name) + " has died.\n\nFinal Score: " + body.skill.score + ".\nTank Used: " + body.label + ".\nPlayers: " + clients.length + "."); // Assuming util.info and trimName are defined elsewhere
                     }
                     //player.body = null; // Dereference the dead body
                 }
